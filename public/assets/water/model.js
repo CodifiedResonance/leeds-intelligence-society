@@ -4,7 +4,7 @@
   and the check script (scripts/check-water.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.1';
+export const VERSION = '0.9.2';
 export const CHECKED = '7 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
@@ -50,7 +50,8 @@ export const SOURCES = [
   ['leeds-1852', 'Leeds Libraries', 'Utilising the city: Leeds City Council papers (waterworks and the Seven Arches)', 'https://secretlibraryleeds.net/2025/08/21/utilising-the-city-leeds-city-council-papers/'],
   ['sa-fbw', 'Department of Water Affairs and Forestry, South Africa', 'Free Basic Water implementation strategy', 'https://www.dws.gov.za/Documents/FBW/FBWImplementStrategyAug2002.pdf'],
   ['uisce', 'Uisce Éireann', 'Household conservation charge', 'https://water.ie/help/domestic-account/household-conservation-charge'],
-  ['cabinet-nov', 'Cabinet Office', 'Government unveils shift towards public control of vital utilities, 25 November 2026', 'https://www.gov.uk/government/news/government-unveils-shift-towards-public-control-of-vital-utilities']
+  ['cabinet-nov', 'Cabinet Office', 'Government unveils shift towards public control of vital utilities, 25 November 2026', 'https://www.gov.uk/government/news/government-unveils-shift-towards-public-control-of-vital-utilities'],
+  ['defra-watersure', 'Defra and DWP', 'Over half a million households to get help with water bills, 27 November 2026', 'https://www.gov.uk/government/news/over-half-a-million-households-to-get-help-with-water-bills']
 ];
 export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
 
