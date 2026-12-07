@@ -8,13 +8,13 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 function read() {
   return {
     litres: +$('litres').value, scope: document.querySelector('input[name=scope]:checked').value, standing: $('standing').checked,
-    year: +$('year').value, growth: +$('growth').value, admin: +$('admin').value,
+    year: +$('year').value, growth: +$('growth').value, admin: +$('admin').value, support: +$('support').value,
     w: { rise: +$('f-rise').value, co: +$('f-co').value, ex: +$('f-ex').value, loc: +$('f-loc').value }
   };
 }
 function write(s) {
   $('litres').value = s.litres; document.querySelector(`input[name=scope][value=${s.scope}]`).checked = true;
-  $('standing').checked = s.standing; $('year').value = s.year; $('growth').value = s.growth; $('admin').value = s.admin;
+  $('standing').checked = s.standing; $('year').value = s.year; $('growth').value = s.growth; $('admin').value = s.admin; $('support').value = s.support ?? 0;
   $('f-rise').value = s.w.rise; $('f-co').value = s.w.co; $('f-ex').value = s.w.ex; $('f-loc').value = s.w.loc;
 }
 function samePreset(s) {
@@ -58,11 +58,11 @@ function spark(s) {
 function render(push) {
   const s = read(), r = compute(s);
   $('o-litres').textContent = s.litres + ' L'; $('o-year').textContent = fmt.ty(s.year);
-  $('o-growth').textContent = s.growth.toFixed(1) + '%'; $('o-admin').textContent = s.admin + '%';
+  $('o-growth').textContent = s.growth.toFixed(1) + '%'; $('o-admin').textContent = s.admin + '%'; $('o-support').textContent = s.support + '%';
   FUNDERS.forEach(([k]) => { $('o-' + k).textContent = fmt.pct0(r.n[k]); });
   $('cost-label').textContent = 'Annual cost, ' + fmt.ty(s.year);
   $('cost').textContent = fmt.m(r.total);
-  $('cost-sub').textContent = `${s.litres} litres per person per day, free, for ${SCOPES[s.scope]}${s.standing ? ', with standing charges covered' : ''}.`;
+  $('cost-sub').textContent = `${s.litres} litres per person per day, free, for ${SCOPES[s.scope]}${s.standing ? ', with standing charges covered' : ''}${s.support ? `, after ${fmt.m(r.offsetTotal)} of existing help` : ''}.`;
   $('st-hh').textContent = fmt.int(r.households);
   $('st-val').textContent = fmt.gbp(r.perHousehold);
   $('st-share').textContent = fmt.pct(r.shareOfBills);

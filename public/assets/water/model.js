@@ -21,7 +21,10 @@ export const D = {
   povertyRate: 0.068,      // households spending >5% of income after housing costs
   atRiskRate: 0.15,        // households spending >3%
   medianGap: 337,          // £ a year above the 5% threshold, 2024/25
-  companyContribution: 2.5e6 // Yorkshire Water social-tariff contribution, 2026/27, region-wide
+  companyContribution: 2.5e6, // Yorkshire Water social-tariff contribution, 2026/27, region-wide
+  homes: 2.4e6,            // homes Yorkshire Water serves, 2025/26
+  supported: 246000,       // customers helped with their bills by Yorkshire Water, 2025/26
+  supportValue: 70e6       // £ of bill reductions and support to them, 2025/26
 };
 
 export const SOURCES = [
@@ -51,6 +54,7 @@ export const SOURCES = [
   ['sa-fbw', 'Department of Water Affairs and Forestry, South Africa', 'Free Basic Water implementation strategy', 'https://www.dws.gov.za/Documents/FBW/FBWImplementStrategyAug2002.pdf'],
   ['uisce', 'Uisce Éireann', 'Household conservation charge', 'https://water.ie/help/domestic-account/household-conservation-charge'],
   ['cabinet-nov', 'Cabinet Office', 'Government unveils shift towards public control of vital utilities, 25 November 2026', 'https://www.gov.uk/government/news/government-unveils-shift-towards-public-control-of-vital-utilities'],
+  ['yw-arfs', 'Yorkshire Water', 'Annual report and financial statements 2026', 'https://www.yorkshirewater.com/media/mwwhpzqn/48947_yw_arfs_2026.pdf'],
   ['defra-watersure', 'Defra and DWP', 'Over half a million households to get help with water bills, 27 November 2026', 'https://www.gov.uk/government/news/over-half-a-million-households-to-get-help-with-water-bills']
 ];
 export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
@@ -68,16 +72,23 @@ export const REGISTER = [
   ['At-risk rate (over 3% of income)', '15%', 'pub', 'England and Wales, 2024/25', ['ccw-poverty']],
   ['Median water-poverty gap', '£337 a year', 'pub', '2024/25, before the latest bill rises', ['ccw-poverty']],
   ['Company social-tariff contribution', '£2.5m', 'pub', 'Yorkshire Water, 2026/27, whole region', ['yw-assure']],
+  ['Homes Yorkshire Water serves', '2.4m', 'pub', '2025/26', ['yw-arfs']],
+  ['Customers helped with their bills', '246,000', 'pub', 'Yorkshire Water, 2025/26; all schemes, including WaterSure and WaterSupport', ['yw-arfs']],
+  ['Value of that help', '£70m', 'pub', 'Yorkshire Water, 2025/26', ['yw-arfs']],
   ['UN basic-needs range', '50–100 L per person per day', 'pub', 'Guide figure, not a legal standard in England', ['un']],
   ['Combined price per m³ supplied', '£5.0111', 'der', 'Water price plus 95% of the sewerage price', ['yw-meter']],
   ['Average household size', '2.38 people', 'der', 'Residents divided by households', ['census']],
   ['Leeds households in water poverty', 'c.23,200', 'der', 'National rate applied to Leeds households', ['ccw-poverty', 'census']],
   ['All Leeds household water bills', 'c.£217m a year', 'der', 'Households multiplied by the average bill', ['wateruk', 'census']],
+  ['Share of homes on a bill-support scheme', '10.25%', 'der', '246,000 of 2.4m homes, Yorkshire Water region', ['yw-arfs']],
+  ['Average help per supported household', '£285 a year', 'der', '£70m ÷ 246,000, 2025/26 prices', ['yw-arfs']],
+  ['Covered households already on a scheme', '10%', 'ass', 'Adjustable. The regional rate, rounded. Likely higher among water-poor households, and rising as WaterSure widens', ['yw-arfs', 'defra-watersure']],
   ['Bill growth after 2026/27', '5% a year', 'ass', 'Adjustable. Bills for 2030–35 are not yet set', []],
   ['Running and evaluation costs', '3% of credits', 'ass', 'Adjustable', []],
   ['Use responds to price', 'Not modelled', 'ass', 'Higher prices above the allowance would reduce use and shrink the base', []],
   ['Water poverty in Leeds', 'Unknown', 'gap', 'No published local estimate', []],
   ['Share of Leeds homes with a meter', 'Unknown', 'gap', 'Unmetered homes would need a deemed credit', []],
+  ['Leeds water-poor households on WaterSure or WaterSupport', 'Unknown', 'gap', 'Yorkshire Water holds this figure', []],
   ['Renters paying for water through rent or service charges', 'Unknown', 'gap', 'The credit must be shown to reach the resident', []]
 ];
 export const STATUS = { pub: 'Published', der: 'Derived', ass: 'Assumption', gap: 'Gap' };
@@ -90,10 +101,10 @@ export const FUNDERS = [
 ];
 
 export const PRESETS = {
-  a: { name: 'Water-poor households first', note: 'Recommended', litres: 80, scope: 'p5', standing: true, year: 2026, growth: 5, admin: 3, w: { rise: 40, co: 30, ex: 30, loc: 0 } },
-  b: { name: 'At-risk households, national funding', note: 'A national social tariff by another name', litres: 100, scope: 'p3', standing: true, year: 2026, growth: 5, admin: 3, w: { rise: 0, co: 0, ex: 100, loc: 0 } },
-  c: { name: 'Universal minimum through the tariff', note: 'Everyone, paid for by higher users', litres: 50, scope: 'all', standing: false, year: 2026, growth: 5, admin: 3, w: { rise: 100, co: 0, ex: 0, loc: 0 } },
-  d: { name: 'Universal, investor and public-stake funded', note: 'Depends on the Water Bill', litres: 80, scope: 'all', standing: true, year: 2026, growth: 5, admin: 3, w: { rise: 0, co: 70, ex: 30, loc: 0 } }
+  a: { name: 'Water-poor households first', note: 'Recommended', litres: 80, scope: 'p5', standing: true, year: 2026, growth: 5, admin: 3, support: 10, w: { rise: 40, co: 30, ex: 30, loc: 0 } },
+  b: { name: 'At-risk households, national funding', note: 'A national social tariff by another name', litres: 100, scope: 'p3', standing: true, year: 2026, growth: 5, admin: 3, support: 10, w: { rise: 0, co: 0, ex: 100, loc: 0 } },
+  c: { name: 'Universal minimum through the tariff', note: 'Everyone, paid for by higher users', litres: 50, scope: 'all', standing: false, year: 2026, growth: 5, admin: 3, support: 10, w: { rise: 100, co: 0, ex: 0, loc: 0 } },
+  d: { name: 'Universal, investor and public-stake funded', note: 'Depends on the Water Bill', litres: 80, scope: 'all', standing: true, year: 2026, growth: 5, admin: 3, support: 10, w: { rise: 0, co: 70, ex: 30, loc: 0 } }
 };
 
 export const SCOPES = {
@@ -113,8 +124,14 @@ export function compute(s, yearOverride) {
   const households = D.households * share;
   const people = households * hhSize;
   const standing = s.standing ? (D.standingWater + D.standingSewer) * f : 0;
-  const credits = people * perPerson + households * standing;
+  const gross = people * perPerson + households * standing;
+  const support = s.support ?? 0;
+  // Existing help (WaterSure, WaterSupport) stays; the allowance funds only the balance still due.
+  const helpPerHousehold = Math.min(D.supportValue / D.supported * f, perPerson * hhSize + standing);
+  const offset = households * support / 100 * helpPerHousehold;
+  const credits = gross - offset;
   const total = credits * (1 + s.admin / 100);
+  const grossTotal = gross * (1 + s.admin / 100);
   const perHousehold = perPerson * hhSize + standing;
   const allBills = D.households * D.averageBill * f;
   const aboveM3 = Math.max(0, D.averageUse - s.litres) * 365 / 1000;
@@ -125,6 +142,7 @@ export function compute(s, yearOverride) {
   const surcharge = base > 0 ? total * n.rise / base : Infinity;
   return {
     year, f, rate, m3PerPerson, perPerson, households, people, standing, total, perHousehold,
+    grossTotal, offsetTotal: grossTotal - total, helpPerHousehold,
     allBills, shareOfBills: total / allBills, gapClosed: perHousehold / (D.medianGap * f),
     aboveM3, base, n, wsum, surcharge, surchargePct: surcharge / rate,
     byFunder: Object.fromEntries(Object.keys(n).map(k => [k, total * n[k]])),
@@ -162,13 +180,15 @@ export function issues(s, r) {
   g.push(['gap', 'No Leeds figure for water poverty.', 'The model applies the England and Wales rate to Leeds.']);
   g.push(['gap', 'Unknown share of Leeds homes with a meter.', 'A volume allowance needs a reading; unmetered homes would need a deemed credit.']);
   g.push(['gap', 'Water paid through rent.', 'Where water is in the rent or a service charge, the credit must be shown to reach the resident.']);
+  if ((s.support ?? 0) > 0) g.push(['info', 'Existing help is netted off.', 'About ' + fmt.int(r.households * s.support / 100) + ' covered households are assumed to get ' + fmt.gbp(r.helpPerHousehold) + ' a year from WaterSure or WaterSupport already, which saves ' + fmt.m(r.offsetTotal) + '. Before netting off, the cost is ' + fmt.m(r.grossTotal) + '.']);
+  g.push(['gap', 'Unknown overlap with existing schemes.', 'Yorkshire Water holds how many water-poor Leeds households are on WaterSure or WaterSupport. The model uses an adjustable assumption.']);
   if (s.year > 2029) g.push(['gap', 'Prices after 2030 are not set.', 'The next price review sets bills for 2030–35. The growth rate here is an assumption.']);
   return g;
 }
 
-/* Scenario <-> URL query string, e.g. ?l=80&s=p5&st=1&y=2026&g=5&a=3&w=40-30-30-0 */
+/* Scenario <-> URL query string, e.g. ?l=80&s=p5&st=1&y=2026&g=5&a=3&e=10&w=40-30-30-0 */
 export function toQuery(s) {
-  return '?l=' + s.litres + '&s=' + s.scope + '&st=' + (s.standing ? 1 : 0) + '&y=' + s.year + '&g=' + s.growth + '&a=' + s.admin + '&w=' + [s.w.rise, s.w.co, s.w.ex, s.w.loc].join('-');
+  return '?l=' + s.litres + '&s=' + s.scope + '&st=' + (s.standing ? 1 : 0) + '&y=' + s.year + '&g=' + s.growth + '&a=' + s.admin + '&e=' + (s.support ?? 0) + '&w=' + [s.w.rise, s.w.co, s.w.ex, s.w.loc].join('-');
 }
 export function fromQuery(q) {
   const p = new URLSearchParams(q);
@@ -178,7 +198,7 @@ export function fromQuery(q) {
   const w = (p.get('w') || '40-30-30-0').split('-').map(x => Math.min(100, Math.max(0, parseInt(x, 10) || 0)));
   return {
     litres: num('l', 80, 20, 160), scope: ['p5', 'p3', 'all'].includes(p.get('s')) ? p.get('s') : 'p5',
-    standing: p.get('st') !== '0', year: num('y', 2026, 2026, 2035), growth: num('g', 5, 0, 10), admin: num('a', 3, 0, 10),
+    standing: p.get('st') !== '0', year: num('y', 2026, 2026, 2035), growth: num('g', 5, 0, 10), admin: num('a', 3, 0, 10), support: num('e', 0, 0, 100),
     w: { rise: w[0] ?? 40, co: w[1] ?? 30, ex: w[2] ?? 30, loc: w[3] ?? 0 }
   };
 }

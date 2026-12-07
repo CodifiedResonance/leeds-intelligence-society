@@ -13,6 +13,7 @@ export function value(key) {
     if (k === 'poverty') return fmt.int(D.households * D.povertyRate);
     if (k === 'atRisk') return fmt.int(D.households * D.atRiskRate);
     if (k === 'hhSize') return (D.residents / D.households).toFixed(2);
+    if (k === 'supportRate') return (D.supported / D.homes * 100).toFixed(2) + '%';
     if (k === 'rate') return '£' + (D.waterPerM3 + D.sewerShare * D.sewerPerM3).toFixed(4);
     throw new Error('Unknown city key ' + key);
   }
@@ -28,7 +29,9 @@ export function value(key) {
     shareOfBills: () => fmt.pct(r.shareOfBills), gapClosed: () => fmt.pct0(r.gapClosed),
     surcharge: () => fmt.ppm3(r.surcharge), surchargePct: () => fmt.pct0(r.surchargePct),
     rise: () => fmt.m(r.byFunder.rise), co: () => fmt.m(r.byFunder.co), ex: () => fmt.m(r.byFunder.ex), loc: () => fmt.m(r.byFunder.loc),
-    coMultiple: () => r.coMultiple.toFixed(1) + '×'
+    coMultiple: () => r.coMultiple.toFixed(1) + '×',
+    gross: () => fmt.m(r.grossTotal), offset: () => fmt.m(r.offsetTotal), help: () => fmt.gbp(r.helpPerHousehold),
+    supported: () => fmt.int(r.households * s.support / 100)
   };
   if (!map[field]) throw new Error('Unknown field ' + key);
   return map[field]();
