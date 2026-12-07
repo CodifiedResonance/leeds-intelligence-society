@@ -5,7 +5,7 @@
 */
 
 export const VERSION = '0.9.1';
-export const CHECKED = '30 November 2026';
+export const CHECKED = '7 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
 export const D = {

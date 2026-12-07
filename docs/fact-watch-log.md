@@ -2,6 +2,23 @@
 
 Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 
+## 7 December 2026
+
+- Civic Paper No. 01, still version 0.9.1. 13 claims checked. No changes on `main`; only the "Facts checked" date moved. One related announcement prepared for review on `fact-watch/2026-12-07`.
+- water-bill: unchanged. Not introduced. Still expected in 2027 (Smart Water Magazine, 1 December 2026, https://smartwatermagazine.com/news/smart-water-magazine/england-and-wales-will-get-a-stronger-water-watchdog-ahead-of-a-2027-bill-abolishing-ofwat; Capsticks briefing, 25 November 2026). Already reflected in Table 3 (25 November row). Tim Farron's Water Regulation (No. 2) Bill (bills.parliament.uk/bills/4343, ten-minute rule, 2 December 2026) is a private member's bill.
+- ten-year-plan: unchanged. Not yet published. Defra's release of 27 November still says "later this year" (https://www.gov.uk/government/news/over-half-a-million-households-to-get-help-with-water-bills). Press reports name 17 December; not confirmed by a primary source.
+- national-social-tariff: unchanged. No national or compulsory social tariff announced. Related: on 27 November Defra and DWP announced that companies will use DWP data to contact up to 250,000 more households eligible for WaterSure (about £428 a year off bills), that eligibility changes extend WaterSure to a further 53,000 low-income households, and that the Consumer Council for Water "will become the stronger, independent Water Watchdog" (same gov.uk release). This bears on para 2.5 and on how much of the allowance existing schemes already cover, so it is on the review branch, not `main`.
+- regulator: unchanged. Ofwat still operating; the 2027 Water Bill would abolish it. No successor named.
+- price-review: unchanged. No formal direction or strategic policy statement found. The 27 November release lists Dame Angela Eagle as Environment Secretary.
+- regional-councils: unchanged. The gov.uk release (last updated 6 November) still says proposals are due "by the end of the year". No West Yorkshire submission found. The deadline has not passed; Decision 1 goes out of date after 31 December.
+- kelda-ownership: unchanged. No change to the EQT/GIC/TCorp holdings found.
+- office-holders: unchanged. All three titles current.
+- tariffs, average-bill: unchanged. 2027/28 charges and averages not yet published.
+- water-poverty: unchanged. CCW 2024/25 analysis (July 2026) is still the latest. CCW is to become the "Water Watchdog"; it has not yet been renamed in its publications, so the paper keeps its current name.
+- social-tariff-count: unchanged. About 2.3 million households (5 November 2026).
+- average-use: unchanged. Environment Agency 2025/26 report is still the latest.
+- Next dates to watch: 10-year plan (reported for 17 December, before the Christmas recess); 31 December 2026 deadline for regional water council proposals (Decision 1 needs rewording after it); Water Bill introduction (2027); Yorkshire Water 2027/28 charges (February–March 2027).
+
 ## 30 November 2026
 
 - Civic Paper No. 01, now version 0.9.1. 13 claims checked. One status change published; nothing for review.
