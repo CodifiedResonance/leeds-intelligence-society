@@ -1,13 +1,14 @@
 # Leeds Intelligence Society: working in this repo
 
-leedsintelligencesociety.com. A static site: `public/` is the website, deployed by Cloudflare from `main` with no build step. Read `README.md` for the layout.
+leedsintelligencesociety.com: the home of the Leeds Civic Papers. A static site: `public/` is the website, deployed by Cloudflare from `main` with no build step. Read `README.md` for the layout.
 
 ## Rules for every change
 
 - No logins, databases or third-party scripts. Forms post to Formspree. `public/_headers` sets a strict Content Security Policy: no inline `<script>` code and no `style=""` attributes. Use the stylesheets and external scripts.
 - The author's name is **Andrew Thomas** in every paper, citation, notice and piece of metadata.
 - British English. Plain, direct sentences. No invented facts: every factual claim in a Civic Paper is cited.
-- Generated files are committed (`public/<subject>/index.html`, the PDF, the CSV). Never edit them by hand. Edit the source and run the build.
+- Generated files are committed (`public/index.html`, `public/<subject>/index.html`, the PDF, the CSV). Never edit them by hand. Edit the source (`src/home.html`, `src/papers/<subject>.html`) and run the build.
+- The site is about the papers. The home page lists every paper in `scripts/papers.json` automatically; don't add events, membership or sponsorship to it.
 
 ## Civic Papers
 

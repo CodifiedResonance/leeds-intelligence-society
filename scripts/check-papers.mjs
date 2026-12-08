@@ -17,5 +17,18 @@ for (const p of PAPERS) {
   console.log(`${p.subject}: ${n} figures checked.`);
   total += n;
 }
-console.log(bad ? `${bad} of ${total} figures do not match the model.` : `All ${total} checked figures match the model.`);
+// The home page marks its figures data-check="<subject>:<key>".
+{
+  const html = readFileSync('public/index.html', 'utf8');
+  let n = 0;
+  for (const m of html.matchAll(/data-check="(\w+):([^"]+)"[^>]*>([^<]*)</g)) {
+    n++;
+    const { value } = await import(`./${m[1]}-values.mjs`);
+    const want = value(m[2]);
+    if (m[3].trim() !== want) { bad++; console.error(`✗ public/index.html: ${m[1]}:${m[2]} shows "${m[3].trim()}", model gives "${want}"`); }
+  }
+  console.log(`home: ${n} figures checked.`);
+  total += n;
+}
+console.log(bad ?`${bad} of ${total} figures do not match the model.` : `All ${total} checked figures match the model.`);
 process.exit(bad ? 1 : 0);

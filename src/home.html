@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leeds Civic Papers · Leeds Intelligence Society</title>
+<meta name="description" content="Civic Papers are proposals for Leeds from the Leeds Intelligence Society. Each sets out a guarantee for the city, tests Leeds against it and asks the bodies that can act. Every fact sourced, every figure from an open model, facts checked every week.">
+<link rel="canonical" href="https://leedsintelligencesociety.com/">
+<meta name="theme-color" content="#101616">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Leeds Intelligence Society">
+<meta property="og:title" content="Leeds Civic Papers">
+<meta property="og:description" content="What everyone in Leeds should be able to count on. Proposals for the city, with the evidence on show and the facts checked every week.">
+<meta property="og:url" content="https://leedsintelligencesociety.com/">
+<meta property="og:image" content="https://leedsintelligencesociety.com/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leeds Civic Papers, from the Leeds Intelligence Society, beside a pencil drawing of Leeds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leeds Civic Papers">
+<meta name="twitter:description" content="What everyone in Leeds should be able to count on.">
+<meta name="twitter:image" content="https://leedsintelligencesociety.com/assets/social-card.png">
+<link rel="preload" href="/assets/leeds-in-pencil.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/assets/civic-paper.css?v=32f2e056b6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Leeds Intelligence Society","url":"https://leedsintelligencesociety.com/","logo":"https://leedsintelligencesociety.com/favicon.svg","description":"An independent society that publishes Civic Papers: sourced, costed proposals for Leeds.","foundingLocation":{"@type":"Place","name":"Leeds, West Yorkshire, United Kingdom","geo":{"@type":"GeoCoordinates","latitude":53.7997,"longitude":-1.5492}},"founder":{"@type":"Person","name":"Andrew Thomas"}}</script>
+</head>
+<body class="home">
+<svg class="sprite" aria-hidden="true"><defs><symbol id="rose" viewBox="0 0 100 100"><g id="petal"><path d="M50 48C35 39 25 29 30 19C34 11 44 13 50 20C56 13 66 11 70 19C75 29 65 39 50 48Z" fill="currentColor"/><path d="M48 39L50 27L52 39" stroke="#101616" stroke-width="1.2" fill="none"/></g><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="12" fill="#101616" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="#c8a775"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-bar">
+  <div class="in">
+    <a class="wordmark" href="/" aria-label="Leeds Intelligence Society home"><svg aria-hidden="true"><use href="#rose"/></svg><span>LEEDS INTELLIGENCE SOCIETY<small>CIVIC PAPERS</small></span></a>
+    <nav aria-label="Site"><a href="#papers">The papers</a><a href="/review/model/">The algorithm map</a><a href="#method">How they are made</a><a href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h-hero">
+  <img class="hero-draw" src="/assets/leeds-in-pencil.webp" width="1536" height="1024" alt="A pencil drawing of Leeds: the Town Hall, the Corn Exchange and Victorian brick above the River Aire, crossed by fine threads.">
+  <div class="h-wrap hero-in">
+    <div class="hero-copy">
+      <div class="series"><svg aria-hidden="true"><use href="#rose"/></svg><span class="k">Leeds Civic Papers</span></div>
+      <h1 id="h-hero">What everyone in Leeds should be able to <em>count on.</em></h1>
+      <p class="dek">Civic Papers are proposals for the city from the Leeds Intelligence Society. Each sets out one guarantee, tests Leeds against it, and asks the bodies that can act to make it real.</p>
+      <p class="hero-promise">Every fact is sourced. Every figure comes from a model you can change. The facts are checked again every week.</p>
+      <div class="hero-actions"><a class="btn" href="#papers">Read the papers <span aria-hidden="true">↓</span></a><a class="textlink" href="/review/model/">Explore the algorithm map <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<div class="ledger"><div class="h-wrap ledger-in"><span>Latest: {{latest}}</span><span>Facts checked every week</span><span>Free to read, quote and reuse</span><span>53.8° N &nbsp;1.55° W</span></div></div>
+
+<section class="h-sec" id="papers" aria-labelledby="h-papers">
+  <div class="h-wrap">
+    <div class="h-head"><p class="k">The papers</p><h2 id="h-papers">{{Count}} guarantees for Leeds, <em>made in the open.</em></h2></div>
+    <div class="pcards">
+    {{papers}}
+    </div>
+    <p class="h-note">Each paper is a draft for consultation. It gets better when people who know more correct it. <a href="/contact/?purpose=evidence">Offer evidence or a correction</a>.</p>
+  </div>
+</section>
+
+<section class="h-sec s-review" id="map" aria-labelledby="h-map">
+  <div class="h-wrap mapfeat">
+    <div class="mapfeat-copy">
+      <p class="k">From Civic Paper No. 03</p>
+      <h2 id="h-map">Every algorithm we could find that shapes decisions in Leeds, <em>on one map.</em></h2>
+      <p>We found {{n:review:map.known}} systems in use, on trial or planned, across the council, the police, the Department for Work and Pensions and the NHS. Each is rated against eight conditions, using only what is public.</p>
+      <p>Of the {{n:review:map.known}}, {{n:review:map.w.y.rec}} have a full published record. In public, a full route to challenge a system’s part in a decision is shown for {{n:review:map.w.y.chal}} of them, and a date by which use must be approved again for {{n:review:map.w.y.date}}.</p>
+      <p class="mapfeat-rule"><b>Formal presence is not review.</b> A person placed beside a system without the time, authority or understanding to overrule it is not a safeguard.</p>
+      <div class="hero-actions"><a class="btn" href="/review/model/">Open the map <span aria-hidden="true">↗</span></a><a class="textlink" href="/review/">Read the paper</a></div>
+    </div>
+    <figure class="mapbox">
+      {{figure:review:figure1}}
+      <figcaption>The Leeds algorithm map. One row per system, one square per condition. “Not found” means we could not find it in public, not that it does not exist.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="h-sec" id="method" aria-labelledby="h-method">
+  <div class="h-wrap">
+    <div class="h-head"><p class="k">How a Civic Paper is made</p><h2 id="h-method">Evidence on show. <em>Open to challenge.</em></h2></div>
+    <ol class="steps">
+      <li><b>Every fact is cited.</b><p>Each claim links to its source. The sources are listed in full, and the evidence register can be downloaded.</p></li>
+      <li><b>Every figure comes from an open model.</b><p>Change an assumption and see what moves. The paper and the model draw on the same numbers, and the build fails if they disagree.</p></li>
+      <li><b>The facts are checked every week.</b><p>A change in status is corrected automatically. A change that would move a figure or a recommendation is reviewed by the author and recorded in the paper’s version history.</p></li>
+      <li><b>Each decision is addressed to the body that can take it.</b><p>A paper names who can act, from the council to the government, and what it asks of each.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="h-sec lineage" aria-labelledby="h-lineage">
+  <div class="h-wrap">
+    <div class="h-head"><p class="k">A city of makers, on the record</p><h2 id="h-lineage">Leeds has done <em>this before.</em></h2></div>
+    <ol class="line">
+      <li><span class="yr">1758</span><p>The Middleton Railway becomes the first railway authorised by an Act of Parliament.</p></li>
+      <li><span class="yr">1767</span><p>Joseph Priestley, a minister in the city, works out how to make sparkling water beside a brewery on Meadow Lane.</p></li>
+      <li><span class="yr">1812</span><p>Matthew Murray’s <i>Salamanca</i> runs on the Middleton line, the first steam locomotive to work commercially.</p></li>
+      <li><span class="yr">1884</span><p>Michael Marks opens a penny stall in Kirkgate Market. Marks &amp; Spencer begins.</p></li>
+      <li><span class="yr">1888</span><p>Louis Le Prince films a garden in Roundhay and traffic on Leeds Bridge, among the first moving pictures ever made.</p></li>
+      <li class="next"><span class="yr">20—</span><p>The next entry is unwritten. These papers are a start on it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="h-sec" id="society" aria-labelledby="h-society">
+  <div class="h-wrap society">
+    <div>
+      <div class="h-head"><p class="k">The Society</p><h2 id="h-society">Independent, <em>and answerable.</em></h2></div>
+      <p>The Leeds Intelligence Society is independent. It is not part of any council, university, party or company, and has received no funding from any organisation named in its papers.</p>
+      <p>The papers are written by Andrew Thomas, who answers for every claim in them. Civic Paper No. 03 is adapted from a charter published by Codified Resonance, which the author also writes.</p>
+      <p>Officials, elected representatives, researchers and press can <a href="/contact/">contact the author</a> to discuss a paper, ask for a briefing or tell us where a paper has been cited.</p>
+    </div>
+    <div class="box follow">
+      <form id="follow-form" action="https://formspree.io/f/xjygzpjk" method="POST" novalidate>
+        <p class="k">Follow the papers</p>
+        <h3>Get each new paper when it is published.</h3>
+        <p class="note">One email when a new Civic Paper is published or a paper changes its recommendation. Nothing else.</p>
+        <input type="hidden" name="_subject" value="New follower: Leeds Civic Papers">
+        <input type="hidden" name="form" value="Follow the papers">
+        <input type="hidden" name="consent" value="Email me when a new Civic Paper is published (notice v5, 8 Dec 2026)">
+        <div class="field"><label for="f-email">Email address</label><input id="f-email" type="email" name="email" autocomplete="email" required maxlength="254"></div>
+        <div class="field"><label for="f-name">Your name <span class="optional">optional</span></label><input id="f-name" name="name" autocomplete="name" maxlength="120"></div>
+        <div class="honey" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn" id="f-submit">Email me new papers <span aria-hidden="true">↗</span></button>
+        <p class="note">You can stop at any time by replying to any email. <a href="/privacy/">How we use your details</a>.</p>
+      </form>
+      <div class="follow-done" id="follow-done" tabindex="-1" role="status" hidden>
+        <p class="k">Thank you</p>
+        <h3>You’ll hear when the next paper is out.</h3>
+        <p class="note">Your address goes only to the author.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="h-foot">
+  <div class="h-wrap h-foot-in">
+    <a class="wordmark" href="/" aria-label="Leeds Intelligence Society home"><svg aria-hidden="true"><use href="#rose"/></svg><span>LEEDS INTELLIGENCE SOCIETY<small>CIVIC PAPERS</small></span></a>
+    <nav aria-label="Footer"><a href="#papers">The papers</a><a href="/review/model/">The algorithm map</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
+    <p>Leeds, West Yorkshire &nbsp;·&nbsp; Papers published under a Creative Commons Attribution licence</p>
+  </div>
+</footer>
+
+<script src="/assets/home.js?v=1d79e9462f" defer></script>
+</body>
+</html>

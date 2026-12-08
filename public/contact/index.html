@@ -11,15 +11,15 @@
 <meta property="og:title" content="Contact the author · Leeds Intelligence Society">
 <meta property="og:description" content="For officials, elected representatives, researchers and press.">
 <meta property="og:image" content="https://leedsintelligencesociety.com/assets/social-card.png">
-<link rel="stylesheet" href="/assets/civic-paper.css?v=66c1533836">
-<script src="/assets/contact.js?v=8c8cb656d4" defer></script>
+<link rel="stylesheet" href="/assets/civic-paper.css?v=32f2e056b6">
+<script src="/assets/contact.js?v=bd161491eb" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><defs><symbol id="rose" viewBox="0 0 100 100"><g id="petal"><path d="M50 48C35 39 25 29 30 19C34 11 44 13 50 20C56 13 66 11 70 19C75 29 65 39 50 48Z" fill="currentColor"/><path d="M48 39L50 27L52 39" stroke="#101616" stroke-width="1.2" fill="none"/></g><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="12" fill="#101616" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="#c8a775"/></symbol></defs></svg>
 <header class="site-bar">
   <div class="in">
     <a class="wordmark" href="/" aria-label="Leeds Intelligence Society home"><svg aria-hidden="true"><use href="#rose"/></svg><span>LEEDS INTELLIGENCE SOCIETY<small>CIVIC PAPERS</small></span></a>
-    <nav aria-label="Site"><a href="/water/">No. 01 Water</a><a href="/warmth/">No. 02 Warmth</a><a href="/review/">No. 03 Review</a><a href="/contact/" aria-current="page">Contact</a><a href="/">The Society</a></nav>
+    <nav aria-label="Site"><a href="/water/">No. 01 Water</a><a href="/warmth/">No. 02 Warmth</a><a href="/review/">No. 03 Review</a><a href="/contact/" aria-current="page">Contact</a><a href="/">All papers</a></nav>
   </div>
 </header>
 
@@ -27,7 +27,7 @@
   <div class="cover">
     <div class="series"><svg aria-hidden="true"><use href="#rose"/></svg><span class="k">Civic Papers &nbsp;·&nbsp; Contact</span></div>
     <h1>Contact the author</h1>
-    <p class="dek">For officials, elected representatives and their staff, researchers and press. Discuss a paper, ask for a briefing, offer evidence, or tell us where a paper has been cited.</p>
+    <p class="dek">For officials, elected representatives and their staff, researchers and press. Discuss a paper, ask for a briefing, offer evidence, or tell us where a paper has been cited. Anyone in Leeds with evidence or a correction is welcome to write too.</p>
   </div>
 
   <section class="part" aria-labelledby="h-how">
@@ -47,9 +47,9 @@
       <input type="hidden" name="form" value="Contact the author">
       <div class="fields">
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required minlength="2" maxlength="120"></div>
-        <div class="field"><label for="c-email">Work email</label><input id="c-email" type="email" name="email" autocomplete="email" required maxlength="254"></div>
-        <div class="field"><label for="c-role">Role or title</label><input id="c-role" name="role" autocomplete="organization-title" required maxlength="160" placeholder="For example, Policy Adviser"></div>
-        <div class="field"><label for="c-org">Organisation</label><input id="c-org" name="organisation" autocomplete="organization" required maxlength="200" placeholder="For example, West Yorkshire Combined Authority"></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" autocomplete="email" required maxlength="254"></div>
+        <div class="field"><label for="c-role">Role or title <span class="optional">optional</span></label><input id="c-role" name="role" autocomplete="organization-title" maxlength="160" placeholder="For example, Policy Adviser"></div>
+        <div class="field"><label for="c-org">Organisation <span class="optional">optional</span></label><input id="c-org" name="organisation" autocomplete="organization" maxlength="200" placeholder="For example, West Yorkshire Combined Authority"></div>
         <div class="field"><label for="c-type">Type of organisation</label>
           <select id="c-type" name="organisation_type" required>
             <option value="">Choose one</option>
@@ -64,6 +64,7 @@
             <option>Press or media</option>
             <option>Charity or civil society</option>
             <option>Other</option>
+            <option>None: I am writing as a resident</option>
           </select></div>
         <div class="field"><label for="c-paper">Regarding</label>
           <select id="c-paper" name="regarding" required>
@@ -80,6 +81,7 @@
             <option>Offer evidence or a correction</option>
             <option>Tell you where we have cited a paper</option>
             <option>Media enquiry</option>
+            <option>Privacy request</option>
             <option>Something else</option>
           </select></div>
         <div class="field"><label for="c-deadline">Any deadline? <span class="optional">optional</span></label><input id="c-deadline" name="deadline" maxlength="120" placeholder="For example, a meeting on 10 December"></div>
@@ -101,7 +103,7 @@
   </section>
 
   <div class="colophon">
-    <p><b>Leeds Intelligence Society</b> is an independent society for people building with AI in Leeds. Its Civic Papers are published openly, with their evidence, for anyone to question. To join the society or offer support instead, use the forms on the <a href="/#join">home page</a>.</p>
+    <p><b>Leeds Intelligence Society</b> is independent. It publishes Civic Papers, proposals for Leeds, openly and with their evidence, for anyone to question. To get each new paper by email, use the form on the <a href="/#society">home page</a>.</p>
   </div>
 </main>
 </body>

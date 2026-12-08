@@ -1,30 +1,37 @@
 # Leeds Intelligence Society
 
-The website for [leedsintelligencesociety.com](https://leedsintelligencesociety.com): a free, in-person society for people building with AI in Leeds.
+The website for [leedsintelligencesociety.com](https://leedsintelligencesociety.com): the home of the Leeds Civic Papers, sourced and costed proposals for Leeds from the Leeds Intelligence Society.
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no database and no logins. The `public/` folder is the website.
+Plain HTML, CSS and JavaScript. No framework, no database and no logins. The `public/` folder is the website; the generated pages in it are committed, so it deploys with no build step.
 
 ```
 public/
-  index.html          Home: the founding chapter
+  index.html          Home: the Civic Papers (generated from src/home.html; do not edit by hand)
+  contact/index.html  Contact the author
   privacy/index.html  Privacy notice
   404.html            Not-found page
-  assets/site.css     All styles
-  assets/site.js      Form submission (Formspree) and the share button
-  assets/leeds-at-dusk.webp  Hero artwork
+  assets/civic-paper.css  All styles: the papers, the models, the home page and the other pages
+  assets/home.js      The home page's "Follow the papers" form (Formspree)
+  assets/contact.js   The contact form (Formspree)
+  assets/leeds-in-pencil.webp  Home page drawing (made by scripts/make-pencil.py)
+  assets/social-card.png       Link preview image
   _headers            Security headers and caching (Cloudflare)
   robots.txt, sitemap.xml, favicon.svg
+src/home.html         The home page's source, with {{papers}}, {{n:<subject>:<key>}} and {{figure:<subject>:<name>}} tokens
+src/art/leeds-at-dusk.webp  The original artwork the drawing is made from
 wrangler.jsonc        Cloudflare Workers static-assets config
 ```
 
 ## Forms
 
-Both forms post to Formspree. The endpoints are the `action` attributes on the two `<form>` elements in `public/index.html`:
+Both forms post to Formspree. Submissions are sent with `fetch`; without JavaScript they still post directly. Formspree's `_gotcha` honeypot is included.
 
-- `#form-join`: "Join the gathering" (consent to society updates is recorded with each submission)
-- `#form-support`: "Offer support" (also handles privacy requests)
+- `#follow-form` on the home page: "Follow the papers". Email when a new paper is published or a paper changes its recommendation. The consent wording is recorded with each submission.
+- `#contact-form` on `/contact/`: for officials, researchers, press and anyone with evidence or a correction. Also takes privacy requests (`/contact/?purpose=privacy`).
 
-Formspree's `_gotcha` honeypot is included. Submissions are sent with `fetch`. Without JavaScript the forms still post directly to Formspree.
+## The home page
+
+`npm run build` writes `public/index.html` from `src/home.html` with `scripts/build-home.mjs`. It makes one card per paper in `scripts/papers.json`, taking the commitment and status from the paper's source and the version and "facts checked" date from its model, so a fact-watch change reaches the home page with the next build. Figures on the home page are marked `data-check` and checked with the papers'.
 
 ## Deploying on Cloudflare
 
@@ -77,14 +84,14 @@ npm run pdf -- warmth  # one paper only
 
 `{{n:a.shareTen}}` inserts a figure from the model (scenario `a`, field `shareTen`), so the paper cannot drift from the model. `{{cite:fp-2026,ehs}}` inserts numbered references from the `SOURCES` list. The build fails if any token is unfilled, any source id is unknown, or any listed source is never cited.
 
-To add a paper: add it to `scripts/papers.json`, create the files above, add it to the "Regarding" list in `public/contact/index.html`, link it from the home page and add it to `sitemap.xml`. `CLAUDE.md` lists what a finished paper needs.
+To add a paper: add it to `scripts/papers.json`, create the files above, add it to the "Regarding" list in `public/contact/index.html` and add it to `sitemap.xml`. The home page lists it automatically. `CLAUDE.md` lists what a finished paper needs.
 
 The generated files are committed, so Cloudflare still deploys without a build step.
 
 ## Adding a page
 
-Create `public/<name>/index.html`, link `/assets/site.css`, copy the `#rose` SVG symbol from the top of `index.html` for the wordmark, and add the URL to `sitemap.xml`.
+Create `public/<name>/index.html`, link `/assets/civic-paper.css`, copy the site bar and the `#rose` SVG symbol from `privacy/index.html`, and add the URL to `sitemap.xml`.
 
 ## Artwork
 
-The hero image is an original illustration of Leeds at dusk: the Town Hall, the Corn Exchange and Victorian brick above the River Aire, joined by threads of light. It is an artistic imagining, not a geographically exact view.
+The home page drawing is made from an original illustration of Leeds at dusk (`src/art/leeds-at-dusk.webp`): the Town Hall, the Corn Exchange and Victorian brick above the River Aire, joined by threads of light. `python3 scripts/make-pencil.py` turns it into a pencil drawing on white. It is an artistic imagining, not a geographically exact view.

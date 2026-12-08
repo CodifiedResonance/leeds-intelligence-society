@@ -14,6 +14,7 @@
   if (q.get('purpose') === 'cite') purpose.value = 'Tell you where we have cited a paper';
   if (q.get('purpose') === 'briefing') purpose.value = 'Request a briefing';
   if (q.get('purpose') === 'evidence') purpose.value = 'Offer evidence or a correction';
+  if (q.get('purpose') === 'privacy') purpose.value = 'Privacy request';
 
   function sync() {
     cited.hidden = purpose.value !== 'Tell you where we have cited a paper';
