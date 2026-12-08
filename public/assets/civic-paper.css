@@ -408,13 +408,22 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
 .line li{position:relative;padding:26px 22px 0 0}
 .line li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ink)}
 .line .yr{display:block;font:400 34px/1 var(--serif);letter-spacing:-.01em;margin-bottom:12px}
-.line p{font:14px/1.6 var(--sans);color:var(--mute)}
+.line li>p{font:14px/1.6 var(--sans);color:var(--mute);min-height:10em}
+.line li>p b{display:block;font:400 17px/1.3 var(--serif);color:var(--ink);margin-bottom:6px}
+.ctx{margin-top:22px}
+.ctx summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:700 10px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);padding:4px 0;border-bottom:1px solid transparent}
+.ctx summary::-webkit-details-marker{display:none}
+.ctx summary::before{content:"+";font:400 15px/1 var(--sans);width:10px}
+.ctx[open] summary::before{content:"\2212"}
+.ctx summary:hover{border-bottom-color:var(--gold)}
+.ctx>div{margin-top:12px;padding-left:12px;border-left:1px solid var(--gold-hi)}
+.ctx>div p{font:13.5px/1.6 var(--sans);color:var(--ink);margin-bottom:10px}
+.ctx .ctx-src{font-size:11.5px;color:var(--mute)}
+.ctx .ctx-src a{color:var(--mute)}
 .line .next::before{background:#fff;border:1.5px solid var(--gold)}
 .line .next .yr{color:var(--gold);font-style:italic}
-.line .next p{color:var(--ink)}
+.line .next>p{color:var(--ink)}
 .h-lead{font-size:19px;line-height:1.6;color:var(--mute);margin-top:18px;max-width:680px}
-.h-sources{font:12px/1.7 var(--sans);color:var(--mute);margin-top:40px;padding-top:14px;border-top:1px solid var(--rule)}
-.h-sources a{color:var(--mute)}
 /* the society */
 .society{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:start}
 .society>div>p{margin-top:14px}
@@ -450,7 +459,8 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
 @media screen and (max-width:560px){
   .steps{grid-template-columns:1fr}
   .line{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ink);margin-left:4px}
-  .line li{padding:0 0 26px 24px}
+  .line li{padding:0 0 30px 24px}
+  .line li>p{min-height:0}
   .line li::before{top:6px;left:-5px}
   .hero .dek{font-size:18px}
 }
