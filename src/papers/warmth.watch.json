@@ -1,0 +1,112 @@
+{
+  "paper": "Civic Paper No. 02: The Leeds Warmth Guarantee",
+  "template": "src/papers/warmth.html",
+  "model": "public/assets/warmth/model.js",
+  "url": "https://leedsintelligencesociety.com/warmth/",
+  "claims": [
+    {
+      "id": "price-cap",
+      "claim": "The price cap for 1 January to 31 March 2027 is £2,166 (Direct Debit, typical use), up 26% from £1,723. Rates: electricity 32.69p/kWh and 54.77p/day; gas 10.96p/kWh and 29.65p/day. Ofgem attributes the rise to conflict in the Middle East roughly tripling wholesale gas prices.",
+      "where": ["Summary", "paras 1.2, 3.3, 3.4, A.1", "Table 1", "model PRICES and CURRENT"],
+      "sources": ["ofgem-jan", "ofgem-rates"],
+      "check": "Has Ofgem announced the next cap (April to June 2027, due in late February 2027)? If so: add the new period to PRICES in model.js with its Direct Debit unit rates and standing charges, set CURRENT to it, add a row to Table 1, update the cap figures and 'January' wording in the summary and Parts 1, 3 and 5, and rebuild. Every figure in the paper moves, so this goes to a branch.",
+      "mode": "review"
+    },
+    {
+      "id": "typical-use",
+      "claim": "Ofgem's typical use was 2,700 kWh electricity and 11,500 kWh gas until July 2026, and 2,500 kWh and 9,500 kWh from 1 July 2026.",
+      "where": ["paras 3.3, A.1", "model D.use"],
+      "sources": ["tdcv"],
+      "check": "Has Ofgem changed its typical domestic consumption values again? The model uses the pre-July 2026 values to compare with the 2025 caps; that stays right unless Ofgem restates the 2025 caps.",
+      "mode": "review"
+    },
+    {
+      "id": "fuel-poverty-national",
+      "claim": "England 2025 (DESNZ, March 2026): 9.4% (2.36m households) fuel poor; average gap £379; aggregate £896m; fuel-poor homes 79.8% band D, 14.9% E, 5.3% F/G; band D gap £211; F/G gap over 5 times D/E; 65.2% of low-income households in band A–C; prepayment 17.9% (£395); electric heating 20.3% (£732); 2026 projection assumed bills fall about 5% in real terms.",
+      "where": ["Summary", "Parts 2–5", "Annex A", "model D", "Register"],
+      "sources": ["fp-2026", "fp-fact"],
+      "check": "Has the 2027 annual fuel poverty statistics report been published (usually late March)? If so, update the rate, gaps, band shares and price basis in model.js and the text. Also check whether detailed tables give published gaps for bands E and F/G; if so, replace the derived figures and mark them Published.",
+      "mode": "review"
+    },
+    {
+      "id": "fuel-poverty-leeds",
+      "claim": "The 2024 sub-regional estimates (May 2026) put Yorkshire and the Humber at 11.3% and England at 9.9%. The paper applies the regional rate to Leeds because the Leeds 2024 figure was not available to the draft. Leeds's last figures in council publications are 16.8% (2019) and 15.8% (2021).",
+      "where": ["Summary", "paras 3.1, 3.4, 4.3, 9.1", "model D.rates and COUNTS", "Register", "model issues()"],
+      "sources": ["fp-sub", "lcc-fp", "obs", "obs-def"],
+      "check": "Find the official Leeds (E08000035) LILEE figure for 2024 (count and %), from the DESNZ sub-regional data tables, the ONS local indicators page or a council publication that quotes it. If found, add it as the default count in the model, keep the regional rate as an option, and rewrite paras 3.1 and 9.1. Also watch for the 2025 sub-regional release (usually May).",
+      "mode": "review"
+    },
+    {
+      "id": "warm-home-discount",
+      "claim": "About 6 million households receive the £150 Warm Home Discount, which continues every winter until 2030/31; in winter 2025/26 about 1.8 million recipients were fuel poor.",
+      "where": ["paras 2.5, 5.1", "model D", "Register"],
+      "sources": ["whd", "whd-fp"],
+      "check": "Has the amount, the number of recipients or the end date changed? A change to £150 or to the 6m/1.8m figures alters the model's 30% reach.",
+      "mode": "review"
+    },
+    {
+      "id": "household-energy-payment",
+      "claim": "Up to 20 million households in England receive a one-off £100 Household Energy Payment from 4 January 2027, by council tax band (A–D).",
+      "where": ["para 2.5", "para 5.1"],
+      "sources": ["hep", "mse-hep"],
+      "check": "Has it been paid as planned, extended, repeated or changed? Once paid, keep the past tense accurate.",
+      "mode": "auto"
+    },
+    {
+      "id": "energy-debt",
+      "claim": "Household energy debt and arrears in Great Britain reached £5bn in Q2 2026, three times the 2021 level; Ofgem plans a one-off Debt Relief Scheme for 2022–24 debt totalling £2.47bn.",
+      "where": ["Summary", "para 1.4"],
+      "sources": ["debt", "ofgem-drs"],
+      "check": "Has Ofgem published a newer quarterly debt figure? Has the Debt Relief Scheme opened, and on what terms? Update the figure and status.",
+      "mode": "auto"
+    },
+    {
+      "id": "warm-homes-plan",
+      "claim": "The Warm Homes Plan (January 2026) commits £15bn of public investment, including £5bn for low-income households, and aims to lift up to 1 million households out of fuel poverty by 2030.",
+      "where": ["para 6.1", "Decision 2", "model D.lowIncomeFund", "model issues()"],
+      "sources": ["whp"],
+      "check": "Has the funding, the low-income share or the target changed, for example at a Budget or Spending Review? A change alters the Leeds proportional-share figure.",
+      "mode": "review"
+    },
+    {
+      "id": "warm-homes-local-grant",
+      "claim": "Leeds's Warm Homes: Local Grant allocation is £5,963,439 (March 2025), for low-income, privately owned homes.",
+      "where": ["paras 2.5, 6.1, 8.2", "model D.leedsGrant"],
+      "sources": ["whlg", "whlg-scope"],
+      "check": "Has Leeds received a further or revised allocation, or has the scheme been replaced by a combined Warm Homes offer?",
+      "mode": "review"
+    },
+    {
+      "id": "upgrade-costs",
+      "claim": "Average cost to reach band C (English Housing Survey 2024): band D £6,002; E £12,430; F/G £17,354. NHS savings per home brought to band C: D £73, E £208, F/G £445 a year (CIH).",
+      "where": ["paras 5.2, 6.2, 8.3", "Figure 1", "Table 4", "model D.upgrade and D.nhs"],
+      "sources": ["ehs", "cih"],
+      "check": "Has a newer English Housing Survey energy report been published with updated costs to band C by band?",
+      "mode": "review"
+    },
+    {
+      "id": "cold-deaths",
+      "claim": "UKHSA estimates about 2,200 cold-associated deaths in England in winter 2025/26, including about 1,563 in a nine-day episode in early January; circulatory diseases 757.",
+      "where": ["Summary", "para 1.3", "model D.coldDeaths"],
+      "sources": ["ukhsa"],
+      "check": "Has UKHSA published the winter 2026/27 cold mortality report (expected autumn 2027)? If so, update the figures and the winter named.",
+      "mode": "auto"
+    },
+    {
+      "id": "electricity-margins",
+      "claim": "NESO's Winter Outlook (23 October 2026) says Great Britain's electricity margins are sufficient for winter 2026/27.",
+      "where": ["Summary", "para 1.1"],
+      "sources": ["neso"],
+      "check": "Has NESO issued any warning, electricity margin notice or capacity market notice this winter that changes this? Next outlook: early view in June 2027.",
+      "mode": "auto"
+    },
+    {
+      "id": "health-precedent",
+      "claim": "In 2022 the West Yorkshire Health and Care Partnership gave Leeds £339,000 to help households at risk of fuel poverty, including people relying on powered medical equipment.",
+      "where": ["para 6.2", "Table 3", "Decision 3"],
+      "sources": ["lcc-fp"],
+      "check": "Has the partnership (or West Yorkshire ICB) funded similar support since? A newer example should be added alongside, not replace, this one.",
+      "mode": "auto"
+    }
+  ]
+}

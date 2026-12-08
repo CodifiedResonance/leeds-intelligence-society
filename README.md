@@ -47,27 +47,36 @@ or open `public/index.html` directly (forms need a real server to post).
 
 Each proposal is published as a Civic Paper: a paper at `/<subject>/` and an open model at `/<subject>/model/`, sharing the template in `public/assets/civic-paper.css`.
 
-Civic Paper No. 01, *The Leeds Water Guarantee*:
+| No. | Paper | Subject folder |
+| --- | --- | --- |
+| 01 | *The Leeds Water Guarantee* | `water` |
+| 02 | *The Leeds Warmth Guarantee* | `warmth` |
+
+Every paper has the same parts, named by its subject (`water`, `warmth`):
 
 ```
-src/papers/water.html            The paper's source, with {{cite:…}} and {{n:…}} tokens
-public/assets/water/model.js     The model: inputs, sources, evidence register, calculations
-public/assets/water/model-page.js  The interactive model page
-public/water/index.html          Built paper (generated; do not edit by hand)
-public/water/model/index.html    The model page
-public/water/lis-civic-paper-01-water.pdf       Generated PDF
-public/water/lis-civic-paper-01-evidence.csv    Generated evidence register
-scripts/                         build, check and PDF scripts
+src/papers/<subject>.html             The paper's source, with {{cite:…}}, {{n:…}} and {{figureN}} tokens
+src/papers/<subject>.watch.json       Time-sensitive claims for the weekly fact watch
+public/assets/<subject>/model.js      The model: inputs, sources, evidence register, calculations
+public/assets/<subject>/model-page.js The interactive model page
+public/<subject>/index.html           Built paper (generated; do not edit by hand)
+public/<subject>/model/index.html     The model page
+public/<subject>/*.pdf, *.csv         Generated PDF and evidence register
+scripts/<subject>-values.mjs          Turns {{n:…}} keys into figures, and draws the paper's figures
+scripts/papers.json                   The list of papers the build, check and PDF scripts run over
 ```
 
-After changing the paper or the model:
+After changing a paper or its model:
 
 ```
-npm run build   # fills the template from the model, writes the CSV, then checks every figure
-npm run pdf     # re-renders the PDF (needs Python Playwright and Chromium)
+npm run build          # builds every paper, writes the CSVs, then checks every figure against its model
+npm run pdf            # re-renders every PDF (needs Python Playwright and Chromium)
+npm run pdf -- warmth  # one paper only
 ```
 
-`{{n:a.total}}` inserts a figure from the model (scenario `a`, field `total`), so the paper cannot drift from the model. `{{cite:ea,un}}` inserts numbered references from the `SOURCES` list. The build fails if any token is unfilled or any source id is unknown.
+`{{n:a.shareTen}}` inserts a figure from the model (scenario `a`, field `shareTen`), so the paper cannot drift from the model. `{{cite:fp-2026,ehs}}` inserts numbered references from the `SOURCES` list. The build fails if any token is unfilled, any source id is unknown, or any listed source is never cited.
+
+To add a paper: add it to `scripts/papers.json`, create the files above, add it to the "Regarding" list in `public/contact/index.html`, link it from the home page and add it to `sitemap.xml`. `CLAUDE.md` lists what a finished paper needs.
 
 The generated files are committed, so Cloudflare still deploys without a build step.
 

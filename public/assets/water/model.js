@@ -1,7 +1,7 @@
 /*
   Leeds Water Guarantee: the model behind Civic Paper No. 01.
   One source of truth for the paper (/water/), the model page (/water/model/)
-  and the check script (scripts/check-water.mjs). Plain ES module, no dependencies.
+  and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
 export const VERSION = '0.9.2';

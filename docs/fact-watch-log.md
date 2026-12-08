@@ -2,6 +2,12 @@
 
 Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 
+## 8 December 2026 (baseline, No. 02)
+
+- Civic Paper No. 02, *The Leeds Warmth Guarantee*, version 0.9. All claims checked by hand at publication; 13 claims added to `src/papers/warmth.watch.json`.
+- Confirmed: the January–March 2027 cap is £2,166, with Direct Debit rates of 32.69p/kWh and 54.77p/day for electricity and 10.96p/kWh and 29.65p/day for gas; the £100 Household Energy Payment starts on 4 January 2027; energy debt was £5bn in Q2 2026; UKHSA estimated 2,200 cold-associated deaths in winter 2025/26.
+- Open: the official Leeds fuel poverty figure for 2024 could not be read; the paper uses the Yorkshire and the Humber rate of 11.3% until it is found.
+- Next dates to watch: the April–June 2027 price cap (late February 2027); the 2027 annual fuel poverty statistics (late March 2027); the Debt Relief Scheme opening; the 2025 sub-regional fuel poverty estimates (around May 2027).
 ## 7 December 2026
 
 - Civic Paper No. 01, still version 0.9.1. 13 claims checked. No changes on `main`; only the "Facts checked" date moved. One related announcement prepared for review on `fact-watch/2026-12-07`.

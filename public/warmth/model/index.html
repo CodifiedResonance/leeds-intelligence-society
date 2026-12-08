@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Leeds Warmth Guarantee: the model · Leeds Intelligence Society</title>
+<meta name="description" content="Change the assumptions behind Civic Paper No. 02 and see the size of the Leeds warmth gap, what closes it, who pays and what is still unknown.">
+<link rel="canonical" href="https://leedsintelligencesociety.com/warmth/model/">
+<meta name="theme-color" content="#101616">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="The Leeds Warmth Guarantee: the model">
+<meta property="og:description" content="Set the price, the budget, the split between winter credits and upgrades, and who pays. Every input is sourced.">
+<meta property="og:image" content="https://leedsintelligencesociety.com/assets/social-card.png">
+<link rel="stylesheet" href="/assets/civic-paper.css?v=5bf030e67c">
+<script type="module" src="/assets/warmth/model-page.js?v=2907b1018a"></script>
+</head>
+<body class="s-warmth">
+<svg class="sprite" aria-hidden="true"><defs><symbol id="rose" viewBox="0 0 100 100"><g id="petal"><path d="M50 48C35 39 25 29 30 19C34 11 44 13 50 20C56 13 66 11 70 19C75 29 65 39 50 48Z" fill="currentColor"/><path d="M48 39L50 27L52 39" stroke="#101616" stroke-width="1.2" fill="none"/></g><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="12" fill="#101616" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="#c8a775"/></symbol></defs></svg>
+<header class="site-bar">
+  <div class="in">
+    <a class="wordmark" href="/" aria-label="Leeds Intelligence Society home"><svg aria-hidden="true"><use href="#rose"/></svg><span>LEEDS INTELLIGENCE SOCIETY<small>CIVIC PAPERS</small></span></a>
+    <nav aria-label="Paper"><a href="/warmth/">Paper</a><a href="/warmth/model/" aria-current="page">Model</a><a href="/warmth/#annex-b">Evidence</a><a href="/contact/?paper=warmth">Contact</a><a href="/">The Society</a></nav>
+  </div>
+</header>
+
+<main class="model-page">
+  <div class="model-head">
+    <div>
+      <p class="k">Civic Paper No. 02 &nbsp;·&nbsp; The model</p>
+      <h1>The Leeds Warmth Guarantee</h1>
+      <p>Change the assumptions behind the paper and see the size of the Leeds warmth gap, what closes it, who pays and what is still unknown. It opens on the scenario the paper recommends, at the current price cap. The method is set out in <a href="/warmth/#annex-a">Annex A</a>.</p>
+    </div>
+    <div class="tools noprint"><a class="tool" href="/warmth/">Read the paper <span aria-hidden="true">→</span></a><a class="tool" href="/warmth/lis-civic-paper-02-warmth.pdf" download>PDF <span aria-hidden="true">↓</span></a></div>
+  </div>
+
+  <div class="presets" role="group" aria-label="Scenarios from the paper">
+    <button class="chip" type="button" data-preset="a" aria-pressed="true">A. Bridge and build, worst first (recommended)</button>
+    <button class="chip" type="button" data-preset="b" aria-pressed="false">B. Winter payments through benefits</button>
+    <button class="chip" type="button" data-preset="c" aria-pressed="false">C. Upgrades only, in proportion</button>
+    <button class="chip" type="button" data-preset="d" aria-pressed="false">D. Close this winter’s gap with cash</button>
+  </div>
+
+  <div class="model-grid">
+    <form class="controls" id="controls" aria-label="Assumptions">
+      <div class="ctl">
+        <label for="price">Energy prices compared with 2025 <output id="o-price" for="price">+38.8%</output></label>
+        <input type="range" id="price" min="-20" max="100" step="0.1" value="38.8">
+        <div class="quick" role="group" aria-label="Price cap periods" id="quick"></div>
+        <small>A household on Ofgem’s former typical use. The gap is assumed to move in step with prices.</small>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="count-lab">How many Leeds households are fuel poor</span>
+        <div class="seg" role="radiogroup" aria-labelledby="count-lab">
+          <input type="radio" name="count" id="ct-region" value="region" checked><label for="ct-region">Regional<br>11.3%</label>
+          <input type="radio" name="count" id="ct-local" value="local"><label for="ct-local">Leeds 2021<br>15.8%</label>
+          <input type="radio" name="count" id="ct-england" value="england"><label for="ct-england">England<br>9.9%</label>
+        </div>
+        <small>No current Leeds figure was available. Leeds was well above England in 2019 and 2021.</small>
+      </div>
+      <div class="ctl">
+        <label for="budget">Budget a year <output id="o-budget" for="budget">£12m</output></label>
+        <input type="range" id="budget" min="0" max="60" step="1" value="12">
+      </div>
+      <div class="ctl">
+        <label for="cash">Share spent on winter credits <output id="o-cash" for="cash">30%</output></label>
+        <input type="range" id="cash" min="0" max="100" step="5" value="30">
+        <small>The rest is spent on bringing homes up to band C.</small>
+      </div>
+      <div class="ctl">
+        <label for="reach">Credits reaching fuel-poor homes <output id="o-reach" for="reach">60%</output></label>
+        <input type="range" id="reach" min="10" max="100" step="5" value="60">
+        <small>About 30% for benefit-based payments such as the Warm Home Discount. Higher shares need data matching and are untested.</small>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="order-lab">Which homes are upgraded first</span>
+        <div class="seg two" role="radiogroup" aria-labelledby="order-lab">
+          <input type="radio" name="order" id="or-worst" value="worst" checked><label for="or-worst">Worst first<br>(F/G, then E, then D)</label>
+          <input type="radio" name="order" id="or-share" value="share"><label for="or-share">In proportion<br>to need</label>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="admin">Running and evaluation <output id="o-admin" for="admin">3%</output></label>
+        <input type="range" id="admin" min="0" max="10" step="1" value="3">
+      </div>
+      <p class="group">Who pays (rescaled to 100%)</p>
+      <div class="ctl fund"><label for="f-ex"><span><i class="sw ex"></i>National government</span><output id="o-ex">70%</output></label><input type="range" id="f-ex" min="0" max="100" value="70"></div>
+      <div class="ctl fund"><label for="f-nhs"><span><i class="sw nhs"></i>NHS in West Yorkshire</span><output id="o-nhs">15%</output></label><input type="range" id="f-nhs" min="0" max="100" value="15"></div>
+      <div class="ctl fund"><label for="f-loc"><span><i class="sw loc"></i>Leeds and West Yorkshire</span><output id="o-loc">15%</output></label><input type="range" id="f-loc" min="0" max="100" value="15"></div>
+      <div class="ctl fund"><label for="f-bill"><span><i class="sw bill"></i>Energy bill payers</span><output id="o-bill">0%</output></label><input type="range" id="f-bill" min="0" max="100" value="0"></div>
+    </form>
+
+    <div class="outs">
+      <div class="card top">
+        <svg id="tank" viewBox="0 0 140 280" role="img" aria-label="This winter’s warmth gap, with the part closed this winter shaded"></svg>
+        <div>
+          <p class="k" id="gap-label">Leeds warmth gap this winter</p>
+          <p class="big num" id="gap">£20.3m</p>
+          <p class="sub" id="gap-sub"></p>
+          <div class="stats">
+            <div class="stat"><b class="num" id="st-hh">38,586</b><span>fuel-poor households</span></div>
+            <div class="stat"><b class="num" id="st-avg">£526</b><span>average gap per household a year</span></div>
+            <div class="stat"><b class="num" id="st-now">10%</b><span>of this winter’s gap closed</span></div>
+            <div class="stat"><b class="num" id="st-ten">31%</b><span>of the gap closed over ten winters</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ten winters at these settings</h2>
+        <svg id="spark" class="tall" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="The warmth gap each winter from 2026/27 to 2035/36, showing the parts closed by upgrades and by credits"></svg>
+        <p class="legend"><span><i class="sw up"></i>Closed by upgrades</span><span><i class="sw cr"></i>Closed by winter credits</span><span><i class="sw left"></i>Still open</span></p>
+        <div class="stats four">
+          <div class="stat"><b class="num" id="t-homes">5,750</b><span>homes brought up to band C</span></div>
+          <div class="stat"><b class="num" id="t-left">32,830</b><span>households still fuel poor in year ten</span></div>
+          <div class="stat"><b class="num" id="t-nhs">£8.4m</b><span>NHS costs avoided over ten years</span></div>
+          <div class="stat"><b class="num" id="t-pp">53p</b><span>of gap closed per pound spent</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Who pays, and what it means for them</h2>
+        <div class="bar" id="fund-bar" aria-hidden="true"></div>
+        <div class="flist" id="fund-list"></div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <div class="card-head"><h2>What this scenario still needs</h2><div class="counts" id="counts"></div></div>
+        <ul class="issues" id="issues"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Share or cite this scenario</h2>
+        <div class="share-row"><input id="share-url" readonly aria-label="Link to this scenario"><button class="tool" type="button" id="copy-link">Copy link</button></div>
+        <p class="note share-note" id="share-note">The link reopens the model with exactly these settings.</p>
+      </div>
+      <p class="note">Model version <span id="ver">0.9</span>. Facts checked <span id="checked">8 December 2026</span>. These are estimates for discussion, not quotes or entitlements.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

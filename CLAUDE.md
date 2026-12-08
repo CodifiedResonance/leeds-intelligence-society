@@ -7,7 +7,7 @@ leedsintelligencesociety.com. A static site: `public/` is the website, deployed 
 - No logins, databases or third-party scripts. Forms post to Formspree. `public/_headers` sets a strict Content Security Policy: no inline `<script>` code and no `style=""` attributes. Use the stylesheets and external scripts.
 - The author's name is **Andrew Thomas** in every paper, citation, notice and piece of metadata.
 - British English. Plain, direct sentences. No invented facts: every factual claim in a Civic Paper is cited.
-- Generated files are committed (`public/water/index.html`, the PDF, the CSV). Never edit them by hand. Edit the source and run the build.
+- Generated files are committed (`public/<subject>/index.html`, the PDF, the CSV). Never edit them by hand. Edit the source and run the build.
 
 ## Civic Papers
 
@@ -18,7 +18,7 @@ A Civic Paper is a proposal for the city, published as:
 3. `public/<subject>/model/`: the interactive model page.
 4. Contact links: the decisions box, the cite box, the colophon and the top bar each link to `/contact/?paper=<subject>`. Add the paper to the "Regarding" list in `public/contact/index.html` with `data-paper="<subject>"`.
 5. `src/papers/<subject>.watch.json`: **required.** The time-sensitive claims in the paper, for the weekly fact watch. A paper without a watch list is not finished.
-6. Build, check and PDF scripts in `scripts/`, run with `npm run build` and `npm run pdf`.
+6. An entry in `scripts/papers.json` and a `scripts/<subject>-values.mjs` that resolves its `{{n:…}}` keys and draws its figures. The shared scripts build, check and render every listed paper: `npm run build` and `npm run pdf`.
 
 ## Fact watch
 
