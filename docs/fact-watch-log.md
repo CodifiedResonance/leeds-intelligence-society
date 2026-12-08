@@ -2,6 +2,12 @@
 
 Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 
+## 8 December 2026 (baseline, No. 03)
+
+- Civic Paper No. 03, *The Leeds Review Guarantee*, version 0.9, adapted from CH-002 (Codified Resonance). All claims checked by hand at publication; 13 claims added to `src/papers/review.watch.json`. The map holds 16 systems (15 confirmed, 1 not known).
+- Confirmed: Leeds City Council has two published transparency records (Xylo Core, Money Information Centre chatbot); the records mandate covers central government only; Articles 22A to 22D of the UK GDPR in force since 5 February 2026; the ICO's ADM guidance consultation closed 29 May 2026; SI 2026/425 requires a statutory code of practice; the Clement-Jones bill has had no Commons stage since its Lords third reading on 7 February 2025.
+- Next dates to watch: the ICO's final ADM guidance and draft statutory code; any West Yorkshire Police register; the Domestic Abuse Assessment Tool trial; the replacement Police National Database algorithm.
+
 ## 8 December 2026 (baseline, No. 02)
 
 - Civic Paper No. 02, *The Leeds Warmth Guarantee*, version 0.9. All claims checked by hand at publication; 13 claims added to `src/papers/warmth.watch.json`.

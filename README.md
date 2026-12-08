@@ -51,6 +51,7 @@ Each proposal is published as a Civic Paper: a paper at `/<subject>/` and an ope
 | --- | --- | --- |
 | 01 | *The Leeds Water Guarantee* | `water` |
 | 02 | *The Leeds Warmth Guarantee* | `warmth` |
+| 03 | *The Leeds Review Guarantee*, with the Leeds algorithm map; adapted from CH-002, Codified Resonance | `review` |
 
 Every paper has the same parts, named by its subject (`water`, `warmth`):
 

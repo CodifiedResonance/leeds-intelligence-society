@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Leeds algorithm map · Leeds Intelligence Society</title>
+<meta name="description" content="Every algorithm we could find that shapes public decisions in Leeds, from council tax to facial recognition, and what the public can see about each. With the review capacity test.">
+<link rel="canonical" href="https://leedsintelligencesociety.com/review/model/">
+<meta name="theme-color" content="#101616">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="The Leeds algorithm map">
+<meta property="og:description" content="The systems that shape public decisions in Leeds, and what the public can see about each.">
+<meta property="og:image" content="https://leedsintelligencesociety.com/assets/social-card.png">
+<link rel="stylesheet" href="/assets/civic-paper.css?v=66c1533836">
+<script type="module" src="/assets/review/model-page.js?v=b1691cdc45"></script>
+</head>
+<body class="s-review">
+<svg class="sprite" aria-hidden="true"><defs><symbol id="rose" viewBox="0 0 100 100"><g id="petal"><path d="M50 48C35 39 25 29 30 19C34 11 44 13 50 20C56 13 66 11 70 19C75 29 65 39 50 48Z" fill="currentColor"/><path d="M48 39L50 27L52 39" stroke="#101616" stroke-width="1.2" fill="none"/></g><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="12" fill="#101616" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="#c8a775"/></symbol></defs></svg>
+<header class="site-bar">
+  <div class="in">
+    <a class="wordmark" href="/" aria-label="Leeds Intelligence Society home"><svg aria-hidden="true"><use href="#rose"/></svg><span>LEEDS INTELLIGENCE SOCIETY<small>CIVIC PAPERS</small></span></a>
+    <nav aria-label="Paper"><a href="/review/">Paper</a><a href="/review/model/" aria-current="page">Map</a><a href="/review/#annex-b">Evidence</a><a href="/contact/?paper=review">Contact</a><a href="/">The Society</a></nav>
+  </div>
+</header>
+
+<main class="model-page">
+  <div class="model-head">
+    <div>
+      <p class="k">Civic Paper No. 03 &nbsp;·&nbsp; The Leeds Review Guarantee</p>
+      <h1>The Leeds algorithm map</h1>
+      <p>Every system we could find that shapes public decisions in Leeds, and what the public can see about each. Choose a system to see what it does, who runs it and the sources. The method is in <a href="/review/#annex-a">Annex A</a>.</p>
+    </div>
+    <div class="tools noprint"><a class="tool" href="/review/">Read the paper <span aria-hidden="true">→</span></a><a class="tool" href="#test">Review capacity test <span aria-hidden="true">↓</span></a></div>
+  </div>
+
+  <div class="map-stats" id="map-stats" aria-live="polite"></div>
+
+  <div class="presets" role="group" aria-label="Show systems run by" id="filters"></div>
+
+  <div class="map-layout">
+    <div>
+      <div class="map-grid" id="map-grid"></div>
+      <div class="map-key" aria-label="Key">
+        <p class="group">The eight conditions</p>
+        <ol class="cond-list" id="cond-list"></ol>
+        <p class="legend" id="legend"></p>
+      </div>
+    </div>
+    <aside class="card panel" id="panel" aria-live="polite" tabindex="-1">
+      <p class="note">Choose a system on the map to see its entry.</p>
+    </aside>
+  </div>
+
+  <p class="note map-foot">Map version <span class="ver">0.9</span>. Facts checked <span class="checked">8 December 2026</span>. Built from public sources only; “not found” means we could not find it in public, not that it does not exist. Know something we have missed or got wrong? <a href="/contact/?paper=review&amp;purpose=evidence">Tell us</a> and we will correct it in the open.</p>
+
+  <section class="test" id="test" aria-labelledby="h-test">
+    <div class="model-head">
+      <div>
+        <p class="k">The review capacity test</p>
+        <h2 id="h-test">Is the human check real?</h2>
+        <p>Formal presence is not review. Enter how many cases a system flags and how much reviewer time there is, and see whether a person can genuinely check each one. The figures below are illustrative until bodies publish their own.</p>
+      </div>
+    </div>
+    <div class="presets" role="group" aria-label="Illustrative cases">
+      <button class="chip" type="button" data-preset="a" aria-pressed="false">A. Room to think</button>
+      <button class="chip" type="button" data-preset="b" aria-pressed="false">B. Stretched</button>
+      <button class="chip" type="button" data-preset="c" aria-pressed="true">C. Formal presence</button>
+    </div>
+    <div class="model-grid">
+      <form class="controls" id="controls" aria-label="Review capacity inputs">
+        <div class="ctl"><label for="cases">Cases flagged a year <output id="o-cases" for="cases">30,000</output></label><input type="range" id="cases" min="0" max="100000" step="500" value="30000"></div>
+        <div class="ctl"><label for="staff">Reviewers (full-time equivalent) <output id="o-staff" for="staff">2</output></label><input type="range" id="staff" min="0.5" max="30" step="0.5" value="2"></div>
+        <div class="ctl"><label for="hours">Hours each spends reviewing a year <output id="o-hours" for="hours">1,200</output></label><input type="range" id="hours" min="100" max="1800" step="50" value="1200"><small>A full-time year is about 1,650 working hours; reviewers do other work too.</small></div>
+        <div class="ctl"><label for="need">Minutes a genuine check needs <output id="o-need" for="need">20 min</output></label><input type="range" id="need" min="1" max="120" step="1" value="20"><small>Reading the case, understanding why it was flagged, and being able to say no.</small></div>
+        <div class="ctl"><label for="err">Flagged cases that are wrong <output id="o-err" for="err">10%</output></label><input type="range" id="err" min="0" max="60" step="1" value="10"></div>
+        <div class="ctl"><label for="skill">Errors a reviewer catches with enough time <output id="o-skill" for="skill">90%</output></label><input type="range" id="skill" min="0" max="100" step="5" value="90"></div>
+      </form>
+      <div class="outs">
+        <div class="card">
+          <p class="k" id="v-label">Verdict</p>
+          <p class="big num" id="v-ratio">0.24×</p>
+          <p class="verdict" id="v-title">Review is formal</p>
+          <p class="sub" id="v-sub"></p>
+          <svg id="v-bar" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Minutes each case gets, against the minutes a genuine check needs"></svg>
+          <div class="stats">
+            <div class="stat"><b class="num" id="s-min">4.8 min</b><span>reviewer time per case</span></div>
+            <div class="stat"><b class="num" id="s-through">2,352</b><span>wrong outcomes passed a year</span></div>
+            <div class="stat"><b class="num" id="s-wrong">3,000</b><span>wrong flags a year</span></div>
+            <div class="stat"><b class="num" id="s-need">8.3</b><span>reviewers needed for a real check</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Share this test</h2>
+          <div class="share-row"><input id="share-url" readonly aria-label="Link to these settings"><button class="tool" type="button" id="copy-link">Copy link</button></div>
+          <p class="note share-note" id="share-note">The link reopens the test with exactly these settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -14,7 +14,8 @@ export const ROSE = `<svg class="sprite" aria-hidden="true"><defs><symbol id="ro
 export const PAPERS = JSON.parse(readFileSync(new URL('./papers.json', import.meta.url), 'utf8'));
 
 async function build(p) {
-  const { SOURCES, SRC, REGISTER, STATUS, VERSION, CHECKED } = await import(`../public/assets/${p.subject}/model.js`);
+  const model = await import(`../public/assets/${p.subject}/model.js`);
+  const { SOURCES, SRC, REGISTER, STATUS, VERSION, CHECKED } = model;
   const { value, figures = {} } = await import(`./${p.subject}-values.mjs`);
 
   const cite = ids => '<sup>' + ids.map(id => {
@@ -32,7 +33,7 @@ async function build(p) {
 
   // Every source must be cited somewhere, or it does not belong in the list.
   const template = readFileSync(`src/papers/${p.subject}.html`, 'utf8');
-  const used = new Set([...template.matchAll(/\{\{cite:([^}]+)\}\}/g)].flatMap(m => m[1].split(',').map(x => x.trim())).concat(REGISTER.flatMap(r => r[4])));
+  const used = new Set([...template.matchAll(/\{\{cite:([^}]+)\}\}/g)].flatMap(m => m[1].split(',').map(x => x.trim())).concat(REGISTER.flatMap(r => r[4])).concat(model.EXTRA_CITED || []));
   const unused = SOURCES.map(s => s[0]).filter(id => !used.has(id));
   if (unused.length) throw new Error(`${p.subject}: sources never cited: ${unused.join(', ')}`);
 

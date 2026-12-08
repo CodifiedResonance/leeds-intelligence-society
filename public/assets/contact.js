@@ -13,6 +13,7 @@
   if (p) Array.prototype.forEach.call(paper.options, function (o) { if (o.getAttribute('data-paper') === p) paper.value = o.value; });
   if (q.get('purpose') === 'cite') purpose.value = 'Tell you where we have cited a paper';
   if (q.get('purpose') === 'briefing') purpose.value = 'Request a briefing';
+  if (q.get('purpose') === 'evidence') purpose.value = 'Offer evidence or a correction';
 
   function sync() {
     cited.hidden = purpose.value !== 'Tell you where we have cited a paper';
