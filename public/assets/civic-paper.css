@@ -412,6 +412,9 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
 .line .next::before{background:#fff;border:1.5px solid var(--gold)}
 .line .next .yr{color:var(--gold);font-style:italic}
 .line .next p{color:var(--ink)}
+.h-lead{font-size:19px;line-height:1.6;color:var(--mute);margin-top:18px;max-width:680px}
+.h-sources{font:12px/1.7 var(--sans);color:var(--mute);margin-top:40px;padding-top:14px;border-top:1px solid var(--rule)}
+.h-sources a{color:var(--mute)}
 /* the society */
 .society{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:start}
 .society>div>p{margin-top:14px}
