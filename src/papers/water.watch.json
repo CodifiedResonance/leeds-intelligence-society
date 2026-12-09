@@ -32,7 +32,8 @@
         "defra-sep"
       ],
       "check": "Has it been published? If so, what does it say about water affordability, social tariffs or local control?",
-      "mode": "auto"
+      "mode": "auto",
+      "next": "2026-12-31: due 'later this year' (said 29 September 2026)"
     },
     {
       "id": "national-social-tariff",
@@ -91,7 +92,8 @@
         "defra-nov"
       ],
       "check": "Membership and remit of the Yorkshire council; whether the deadline has moved; whether West Yorkshire has submitted. After 31 December 2026 Decision 1 is out of date and needs rewording.",
-      "mode": "review"
+      "mode": "review",
+      "next": "2026-12-31: local leaders' proposals due; after this date Decision 1 needs rewording"
     },
     {
       "id": "kelda-ownership",
@@ -131,7 +133,15 @@
         "yw-scheme"
       ],
       "check": "Have 2027/28 charges been published (usually February–March)? A new tariff year changes the model's base year and most figures.",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "D.waterPerM3",
+        "D.sewerPerM3",
+        "D.sewerShare",
+        "D.standingWater",
+        "D.standingSewer"
+      ],
+      "next": "2027-02: Yorkshire Water usually publishes the next year's charges in February or March"
     },
     {
       "id": "average-bill",
@@ -145,7 +155,11 @@
         "wateruk"
       ],
       "check": "Has Water UK published 2027/28 averages?",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "D.averageBill"
+      ],
+      "next": "2027-02: Water UK usually publishes the coming year's average bills in February"
     },
     {
       "id": "water-poverty",
@@ -159,7 +173,12 @@
         "ccw-poverty"
       ],
       "check": "Has the Consumer Council for Water (or its successor) published newer figures, or any Leeds or Yorkshire estimate?",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "D.povertyRate",
+        "D.atRiskRate",
+        "D.medianGap"
+      ]
     },
     {
       "id": "social-tariff-count",
@@ -175,7 +194,10 @@
         "yw-assure"
       ],
       "check": "Newer counts or company contribution figures.",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "D.companyContribution"
+      ]
     },
     {
       "id": "average-use",
@@ -189,7 +211,10 @@
         "ea"
       ],
       "check": "Has the Environment Agency published a newer annual figure?",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "D.averageUse"
+      ]
     },
     {
       "id": "yw-bill-support",
@@ -207,7 +232,57 @@
         "defra-watersure"
       ],
       "check": "Newer Yorkshire Water counts or values for WaterSure and WaterSupport (annual report, usually June-July); any Leeds or water-poor breakdown; how many households the WaterSure expansion has reached in Yorkshire.",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "D.homes",
+        "D.supported",
+        "D.supportValue",
+        "PRESETS.*.support"
+      ],
+      "next": "2027-06: Yorkshire Water's annual report, usually June or July"
+    },
+    {
+      "id": "yw-pr24",
+      "claim": "Ofwat's final determinations for 2025–30 let Yorkshire Water's average bill rise to £607 by 2029/30 before inflation. The model's default bill growth of 5% a year after 2026/27 rests on this.",
+      "where": [
+        "para A.7",
+        "model PRESETS growth",
+        "Evidence register"
+      ],
+      "sources": [
+        "ccw-pr24"
+      ],
+      "check": "Has Yorkshire Water's allowed bill path for 2025–30 changed (an Ofwat in-period adjustment or reopener, or a decision by the new regulator), or has the Consumer Council for Water published a newer figure? If the path changes, reconsider the growth assumption.",
+      "mode": "review",
+      "inputs": [
+        "PRESETS.*.growth"
+      ]
+    },
+    {
+      "id": "leeds-households",
+      "claim": "Leeds has 341,466 households and 811,956 residents (Census 2021).",
+      "where": [
+        "model D",
+        "Summary",
+        "Evidence register"
+      ],
+      "sources": [
+        "census",
+        "shma"
+      ],
+      "check": "Has the council published a newer household count (for example an updated Strategic Housing Market Assessment), or ONS a newer official household estimate for Leeds that the paper should use instead? The Census 2021 counts stand until the next census.",
+      "mode": "review",
+      "inputs": [
+        "D.households",
+        "D.residents"
+      ]
+    }
+  ],
+  "note": "Each claim lists the model inputs it feeds (inputs) and, where known, when the next update is expected (next). A change to a claim with inputs moves the paper's figures: it goes to a review branch, with the diff of the paper's figures.json. Every source behind a model input is watched by a claim or listed under stable; npm run check enforces this.",
+  "stable": [
+    {
+      "source": "un",
+      "why": "The UN basic-needs range for water is a fixed reference."
     }
   ]
 }

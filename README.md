@@ -72,12 +72,17 @@ public/<subject>/model/index.html     The model page
 public/<subject>/*.pdf, *.csv         Generated PDF and evidence register
 scripts/<subject>-values.mjs          Turns {{n:…}} keys into figures, and draws the paper's figures
 scripts/papers.json                   The list of papers the build, check and PDF scripts run over
+scripts/test-models.mjs               Tests every model across its inputs: finite results, directions, share links, map evidence
+scripts/check-watch.mjs               Checks every watch list is complete and covers every source behind the model's inputs
+public/<subject>/figures.json         Every figure the paper prints, so a changed input shows as a diff (generated)
 ```
 
 After changing a paper or its model:
 
 ```
-npm run build          # builds every paper, writes the CSVs, then checks every figure against its model
+npm run build          # builds every paper, writes the CSVs and figures.json, checks every figure against its model,
+                       # runs the model tests and checks the fact-watch lists
+npm run check          # the checks alone
 npm run pdf            # re-renders every PDF (needs Python Playwright and Chromium)
 npm run pdf -- warmth  # one paper only
 ```

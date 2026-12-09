@@ -4,8 +4,8 @@
   "type": "module",
   "description": "leedsintelligencesociety.com: static site. The public/ folder is the website; no build is needed to deploy.",
   "scripts": {
-    "build": "node scripts/build-papers.mjs && node scripts/build-home.mjs && node scripts/stamp-assets.mjs && node scripts/check-papers.mjs",
-    "check": "node scripts/check-papers.mjs",
+    "build": "node scripts/build-papers.mjs && node scripts/build-home.mjs && node scripts/stamp-assets.mjs && node scripts/check-papers.mjs && node scripts/test-models.mjs && node scripts/check-watch.mjs",
+    "check": "node scripts/check-papers.mjs && node scripts/test-models.mjs && node scripts/check-watch.mjs",
     "pdf": "python3 scripts/make-pdf.py"
   }
 }

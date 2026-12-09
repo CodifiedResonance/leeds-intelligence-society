@@ -18,8 +18,8 @@ A Civic Paper is a proposal for the city, published as:
 2. `public/assets/<subject>/model.js`: the model, with inputs, `SOURCES`, `REGISTER`, `VERSION` and `CHECKED`. Every figure in the paper comes from it through `{{n:…}}` tokens.
 3. `public/<subject>/model/`: the interactive model page.
 4. Contact links: the decisions box, the cite box, the colophon and the top bar each link to `/contact/?paper=<subject>`. Add the paper to the "Regarding" list in `public/contact/index.html` with `data-paper="<subject>"`.
-5. `src/papers/<subject>.watch.json`: **required.** The time-sensitive claims in the paper, for the weekly fact watch. A paper without a watch list is not finished.
-6. An entry in `scripts/papers.json` and a `scripts/<subject>-values.mjs` that resolves its `{{n:…}}` keys and draws its figures. The shared scripts build, check and render every listed paper: `npm run build` and `npm run pdf`.
+5. `src/papers/<subject>.watch.json`: **required.** The time-sensitive claims in the paper, for the weekly fact watch, each with the model inputs it feeds. Every source behind a model input must be watched or listed as stable; `npm run check` enforces this. A paper without a watch list that passes the check is not finished.
+6. An entry in `scripts/papers.json` and a `scripts/<subject>-values.mjs` that resolves its `{{n:…}}` keys and draws its figures. The shared scripts build, check and render every listed paper: `npm run build` and `npm run pdf`. The build also writes `public/<subject>/figures.json` (every printed figure, so a changed input shows as a diff) and runs the model tests (`scripts/test-models.mjs`) and the fact watch check (`scripts/check-watch.mjs`).
 
 ## Fact watch
 

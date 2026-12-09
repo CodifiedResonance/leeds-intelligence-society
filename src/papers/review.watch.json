@@ -3,111 +3,331 @@
   "template": "src/papers/review.html",
   "model": "public/assets/review/model.js",
   "url": "https://leedsintelligencesociety.com/review/",
-  "note": "Every entry in SYSTEMS is a claim. A new system, a removed system or a changed rating alters the map's figures, so map changes go to a review branch. Status facts about the law are auto.",
+  "note": "Every entry in SYSTEMS is a claim. A new system, a removed system or a changed rating alters the map's figures, so map changes go to a review branch with their evidence (basis) and the figures.json diff. Status facts about the law are auto. Every source behind a map entry or register row is watched by a claim or listed under stable; npm run check enforces this.",
   "claims": [
     {
       "id": "leeds-records",
       "claim": "Leeds City Council has published two algorithmic transparency records: Xylo Core and the Money Information Centre chatbot.",
-      "where": ["Summary", "para 3.2", "Register", "map entries xylo, mic"],
-      "sources": ["atrs-xylo", "atrs-mic"],
+      "where": [
+        "Summary",
+        "para 3.2",
+        "Register",
+        "map entries xylo, mic"
+      ],
+      "sources": [
+        "atrs-xylo",
+        "atrs-mic",
+        "lga-xylo"
+      ],
       "check": "Query https://www.gov.uk/api/search.json?filter_content_store_document_type=algorithmic_transparency_record&q=Leeds&count=50. Any new Leeds City Council, West Yorkshire Police, Leeds Teaching Hospitals or West Yorkshire record? Add it to the map and update ratings.",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.xylo",
+        "SYSTEMS.mic"
+      ]
     },
     {
       "id": "atrs-mandate",
       "claim": "Transparency records are mandatory for central government only; the mandate does not cover councils or police forces in England.",
-      "where": ["paras 3.2, 3.4, 4.4", "Table 3 row 1", "Decision 5", "Register"],
-      "sources": ["atrs-blog", "atrs-ogp"],
+      "where": [
+        "paras 3.2, 3.4, 4.4",
+        "Table 3 row 1",
+        "Decision 5",
+        "Register"
+      ],
+      "sources": [
+        "atrs-blog",
+        "atrs-ogp"
+      ],
       "check": "Has the mandatory scope been extended to local government or policing?",
       "mode": "review"
     },
     {
       "id": "adm-law",
       "claim": "Since 5 February 2026, Articles 22A to 22D of the UK GDPR apply: a decision is solely automated if there is no meaningful human involvement; safeguards under 22C; the Secretary of State may define meaningful human involvement by regulations under 22D.",
-      "where": ["Summary", "paras 4.1, 4.2", "Table 3", "Decision 5"],
-      "sources": ["dua-80", "dua-comm", "mishcon"],
+      "where": [
+        "Summary",
+        "paras 4.1, 4.2",
+        "Table 3",
+        "Decision 5"
+      ],
+      "sources": [
+        "dua-80",
+        "dua-comm",
+        "mishcon"
+      ],
       "check": "Have any regulations been made under Article 22D? Any amendment to Articles 22A–22D?",
       "mode": "review"
     },
     {
       "id": "ico-guidance",
       "claim": "The ICO consulted on updated automated decision-making guidance (closed 29 May 2026); the final guidance had not been published when checked. SI 2026/425 (in force 12 May 2026) requires the Commissioner to prepare a statutory code of practice on AI and automated decision-making.",
-      "where": ["para 4.3", "Table 4", "Decision 4"],
-      "sources": ["ico-consult", "ico-ia", "bs-ico", "si-425"],
+      "where": [
+        "para 4.3",
+        "Table 4",
+        "Decision 4"
+      ],
+      "sources": [
+        "ico-consult",
+        "ico-ia",
+        "bs-ico",
+        "si-425"
+      ],
       "check": "Has the final ADM guidance been published? Has a draft or final statutory code of practice on AI and ADM been published or consulted on, and does it address reviewer capacity?",
       "mode": "auto"
     },
     {
       "id": "pmb",
       "claim": "Lord Clement-Jones's Public Authority Algorithmic and Automated Decision-Making Systems Bill passed the Lords in February 2025 but has not been debated in the Commons.",
-      "where": ["para 4.4"],
-      "sources": ["bill-stages"],
+      "where": [
+        "para 4.4"
+      ],
+      "sources": [
+        "bill-stages"
+      ],
       "check": "Has it, or a similar bill, been reintroduced or progressed in session 2026–27?",
       "mode": "auto"
     },
     {
       "id": "police-frt",
       "claim": "West Yorkshire Police uses live facial recognition (since November 2025; 113 arrests in the first year) and retrospective facial recognition through the Police National Database; the ICO's audit gave 'reasonable' assurance for both; the force is working toward operator-initiated facial recognition.",
-      "where": ["Summary", "para 3.4", "map entries lfr, rfr, oifr", "Decision 2"],
-      "sources": ["ms-lfr", "idt-lfr", "yep-lfr", "bu-ico", "jiec-fr", "liberty"],
+      "where": [
+        "Summary",
+        "para 3.4",
+        "map entries lfr, rfr, oifr",
+        "Decision 2"
+      ],
+      "sources": [
+        "ms-lfr",
+        "idt-lfr",
+        "yep-lfr",
+        "bu-ico",
+        "jiec-fr",
+        "liberty",
+        "post-frt"
+      ],
       "check": "New deployments in Leeds, updated arrest or alert figures, operator-initiated facial recognition going live, any national legal framework for police facial recognition, and any published West Yorkshire Police register or fairness results.",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.lfr",
+        "SYSTEMS.rfr",
+        "SYSTEMS.oifr"
+      ]
     },
     {
       "id": "pnd-algorithm",
       "claim": "NPL tests (December 2025) found the Police National Database facial recognition algorithm, at a lower setting, had false positive rates of 0.04% (white), 4% (Asian) and 5.5% (black); the Home Office said a replacement algorithm would be used.",
-      "where": ["para 3.4", "map entry rfr", "Register"],
-      "sources": ["ms-lfr", "npl", "ico-npl"],
+      "where": [
+        "para 3.4",
+        "map entry rfr",
+        "Register"
+      ],
+      "sources": [
+        "ms-lfr",
+        "npl",
+        "ico-npl"
+      ],
       "check": "Has the replacement algorithm been deployed, and have its test results been published?",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.rfr"
+      ]
     },
     {
       "id": "daat",
-      "claim": "West Yorkshire Police's Domestic Abuse Assessment Tool completed the ICO regulatory sandbox (report October 2025); a trial was due to start in Leeds.",
-      "where": ["para 3.4", "map entry daat"],
-      "sources": ["ico-sbx"],
-      "check": "Has the trial started, ended or been evaluated? Has the force published fairness information, as the ICO advised?",
-      "mode": "review"
+      "claim": "West Yorkshire Police's Domestic Abuse Assessment Tool completed the ICO regulatory sandbox (report October 2025). A six-month trial was due to start in Leeds, with a supervisor reviewing cases the tool rates higher than the existing checklist. The ICO recommended recording when officers disagree with the score, and advised the force to publish fairness information.",
+      "where": [
+        "para 3.4",
+        "map entry daat"
+      ],
+      "sources": [
+        "ico-sbx"
+      ],
+      "check": "Has the trial started, ended or been evaluated? Has the force published fairness results, how disagreements with the score are recorded, or a review date?",
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.daat"
+      ]
     },
     {
       "id": "dwp-models",
       "claim": "DWP's Universal Credit advances model has a published record and annual fairness assessment; DWP risk-scores housing benefit claims and sends flagged lists to councils.",
-      "where": ["paras 1.1, 10.2", "map entries ucadv, hbaa", "Table 3 row 6"],
-      "sources": ["dwp-atrs", "dwp-fair", "csw", "cw-dwp", "ima", "hbaa"],
+      "where": [
+        "paras 1.1, 10.2",
+        "map entries ucadv, hbaa",
+        "Table 3 row 6"
+      ],
+      "sources": [
+        "dwp-atrs",
+        "dwp-fair",
+        "csw",
+        "cw-dwp",
+        "ima",
+        "hbaa",
+        "obs-hb"
+      ],
       "check": "New fairness or effectiveness assessment; any record for housing benefit risk scoring; any statement on whether Leeds takes part.",
-      "mode": "review"
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.ucadv",
+        "SYSTEMS.hbaa"
+      ]
     },
     {
       "id": "council-systems",
       "claim": "Leeds City Council automates some council tax processes (single person discount, moves); runs bus lane and bus gate cameras and, from 2026, School Streets cameras; takes part in the National Fraud Initiative (run by DWP since July 2026).",
-      "where": ["paras 1.1, 3.2, 3.3", "map entries ctax, bus, nfi", "Decision 1"],
-      "sources": ["lcc-ctax", "yep-bus", "lcc-cam", "lcc-school", "lcc-nfi", "nfi-notice", "nfi-dwp"],
-      "check": "Any council report, privacy notice or record describing these systems, their review, challenge route or review date? Any council AI policy or register? Any use of AI note-taking in Leeds social care?",
-      "mode": "review"
+      "where": [
+        "paras 1.1, 3.2, 3.3",
+        "map entries ctax, bus, nfi",
+        "Decision 1"
+      ],
+      "sources": [
+        "lcc-ctax",
+        "yep-bus",
+        "lcc-cam",
+        "lcc-school",
+        "lcc-appeal",
+        "lcc-nfi",
+        "nfi-notice",
+        "nfi-dwp"
+      ],
+      "check": "Any council report, privacy notice or record describing these systems, their review, their challenge route or a review date? Whether staff check each bus lane penalty before it is issued? Any council AI policy or register?",
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.ctax",
+        "SYSTEMS.bus",
+        "SYSTEMS.nfi"
+      ]
     },
     {
       "id": "nhs-leeds",
       "claim": "Leeds Teaching Hospitals uses AI chest X-ray reading (Annalise.ai via Newton's Tree) and trialled ambient voice notes in A&E; its radiology department has an AI board with patient and public involvement. NHS 111 in Yorkshire uses NHS Pathways.",
-      "where": ["paras 1.1, 3.5", "map entries cxr, tortus, path", "Decision 3"],
-      "sources": ["ltht-cxr", "ltht-board", "ltht-nt", "yep-tortus", "wr-111", "rcgp"],
-      "check": "New AI tools announced by Leeds Teaching Hospitals or Leeds Community Healthcare; any published list of AI tools in use.",
-      "mode": "review"
+      "where": [
+        "paras 1.1, 3.5",
+        "map entries cxr, tortus, path",
+        "Decision 3"
+      ],
+      "sources": [
+        "ltht-cxr",
+        "ltht-board",
+        "ltht-nt",
+        "yep-tortus",
+        "wr-111",
+        "rcgp",
+        "yas-111",
+        "nhsd-path"
+      ],
+      "check": "New AI tools announced by Leeds Teaching Hospitals or Leeds Community Healthcare; any published list of AI tools in use; any published testing of NHS Pathways outcomes by group, or a review date for it; whether Yorkshire Ambulance Service still runs NHS 111 for the region.",
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.cxr",
+        "SYSTEMS.tortus",
+        "SYSTEMS.path"
+      ]
     },
     {
       "id": "computer-evidence",
       "claim": "The Ministry of Justice is reviewing the presumption that a computer was operating correctly (call for evidence, January 2025).",
-      "where": ["para 5.2"],
-      "sources": ["moj"],
+      "where": [
+        "para 5.2"
+      ],
+      "sources": [
+        "moj"
+      ],
       "check": "Has the government responded or legislated?",
       "mode": "auto"
     },
     {
       "id": "jiec",
       "claim": "The West Yorkshire Joint Independent Ethics Committee advises the Mayor and the force as a critical friend and has discussed facial recognition.",
-      "where": ["Table 3 row 8", "Table 4", "Decisions 1 and 2"],
-      "sources": ["jiec", "jiec-lfr", "jiec-fr"],
+      "where": [
+        "Table 3 row 8",
+        "Table 4",
+        "Decisions 1 and 2"
+      ],
+      "sources": [
+        "jiec",
+        "jiec-lfr",
+        "jiec-fr"
+      ],
       "check": "New discussion summaries about algorithmic or biometric tools; any change to the committee's remit.",
       "mode": "auto"
+    },
+    {
+      "id": "police-asvat",
+      "claim": "West Yorkshire Police's anti-social behaviour and vulnerability tool links closed incidents to people and places every three minutes and flags repeats for officers; 188,242 logs passed through it between 2019 and November 2023.",
+      "where": [
+        "map entry asvat"
+      ],
+      "sources": [
+        "cop-asvat"
+      ],
+      "check": "Any newer description, evaluation or record of the tool, its data sharing with the council, or a published West Yorkshire Police register of analytical tools.",
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.asvat"
+      ]
+    },
+    {
+      "id": "social-care-notes",
+      "claim": "Whether Leeds uses AI note-taking in social care is not published. One such tool was piloted by over 100 councils, and a study across 17 councils found potentially harmful misrepresentations in care records.",
+      "where": [
+        "para 10.2",
+        "map entry notes",
+        "Register"
+      ],
+      "sources": [
+        "nesta",
+        "ada"
+      ],
+      "check": "Any Leeds City Council statement, privacy notice, procurement notice, transparency record or committee paper on AI note-taking in adults' or children's social care. If use is confirmed, rate the entry like the others and give its evidence.",
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS.notes"
+      ]
+    },
+    {
+      "id": "supplier-ai",
+      "claim": "Only 18% of councils in one survey required suppliers to declare their use of AI.",
+      "where": [
+        "para 4.4",
+        "Register",
+        "Decision 1"
+      ],
+      "sources": [
+        "lga-supplier"
+      ],
+      "check": "Has a newer survey been published, or has a code of practice, procurement rule or Leeds City Council policy required suppliers to declare AI use?",
+      "mode": "review"
+    },
+    {
+      "id": "map-sweep",
+      "claim": "The map lists every system we could find that shapes public decisions in Leeds.",
+      "where": [
+        "Summary",
+        "Part 3",
+        "map"
+      ],
+      "sources": [],
+      "check": "Search for systems not yet on the map: (1) algorithmic transparency records on gov.uk from bodies serving Leeds; (2) Leeds City Council committee papers, decisions and privacy notices mentioning artificial intelligence, automation, algorithms, machine learning, predictive tools or risk scores; (3) West Yorkshire Police, Combined Authority and ethics committee papers; (4) announcements by Leeds Teaching Hospitals, Leeds Community Healthcare, Leeds and York Partnership and the West Yorkshire Integrated Care Board; (5) DWP and Home Office records for systems used in Leeds; (6) procurement notices from Leeds public bodies for AI or automation. A new system goes to the review branch as a new map entry, with its facts, ratings and evidence.",
+      "mode": "review",
+      "inputs": [
+        "SYSTEMS"
+      ]
+    }
+  ],
+  "stable": [
+    {
+      "source": "yp-bus2011",
+      "why": "Reports how enforcement began in 2011."
+    },
+    {
+      "source": "bus-error",
+      "why": "Reports a past, resolved incident."
+    },
+    {
+      "source": "nhs111-aie",
+      "why": "A 2012 analysis; anything newer is looked for by the nhs-leeds claim."
     }
   ]
 }
