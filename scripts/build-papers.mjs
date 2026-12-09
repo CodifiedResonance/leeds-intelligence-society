@@ -4,6 +4,9 @@
 //   public/assets/<s>/model.js      ->  SOURCES, REGISTER, STATUS, VERSION, CHECKED
 //   scripts/<s>-values.mjs          ->  value(key) for {{n:key}} tokens, and figures for {{figureN}} tokens
 //   REGISTER                        ->  public/<s>/<csv>
+//   SYSTEMS (map papers, mapCsv)    ->  public/<s>/<mapCsv>: every rating with its evidence
+//   every {{n:key}} figure          ->  public/<s>/figures.json, so any change to a published figure shows in a diff
+//   VERSION and CHECKED             ->  the model page's printed version and date (public/<s>/model/index.html)
 // Run: npm run build   (then npm run pdf to refresh the PDFs). Add one or more subjects to build only those.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -37,6 +40,7 @@ async function build(p) {
   const unused = SOURCES.map(s => s[0]).filter(id => !used.has(id));
   if (unused.length) throw new Error(`${p.subject}: sources never cited: ${unused.join(', ')}`);
 
+  const shown = {};
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   let html = template
     .replaceAll('{{version}}', VERSION)
@@ -50,7 +54,7 @@ async function build(p) {
     .replace('{{register}}', register())
     .replace('{{sources}}', sources())
     .replace(/\{\{cite:([^}]+)\}\}/g, (_, ids) => cite(ids.split(',').map(x => x.trim())))
-    .replace(/\{\{n:([^}]+)\}\}/g, (_, key) => `<span class="num" data-check="${key}">${value(key)}</span>`);
+    .replace(/\{\{n:([^}]+)\}\}/g, (_, key) => { shown[key] = value(key); return `<span class="num" data-check="${key}">${shown[key]}</span>`; });
 
   // Give every body cell its column heading, so tables can stack into cards on phones.
   html = html.replace(/<table>([\s\S]*?)<\/table>/g, (whole, inner) => {
@@ -77,7 +81,33 @@ async function build(p) {
     .join('\r\n');
   writeFileSync(`public/${p.subject}/${p.csv}`, '﻿' + csv + '\r\n');
 
-  console.log(`Built public/${p.subject}/index.html and ${p.csv}.`);
+  // A map paper also publishes the whole map: one row per system and condition, with the evidence and its sources.
+  if (p.mapCsv) {
+    const { SYSTEMS, CONDITIONS, BODIES, ROLES, LIFE, STATES } = model;
+    const body = Object.fromEntries(BODIES);
+    const rows = [['System', 'Run by', 'Area', 'Role', 'Status', 'Condition', 'Rating', 'What the public record shows', 'Sources']];
+    for (const sys of SYSTEMS) for (const [k, name] of CONDITIONS) {
+      const [text, ids] = sys.basis[k] || ['', []];
+      rows.push([sys.name, body[sys.body], sys.area, ROLES[sys.role] ? ROLES[sys.role].split(':')[0] : '', LIFE[sys.life], name, STATES[sys.c[k]], text, ids.map(id => `[${SRC[id]}] ${SOURCES[SRC[id] - 1][3]}`).join(' ')]);
+    }
+    writeFileSync(`public/${p.subject}/${p.mapCsv}`, '﻿' + rows.map(row => row.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n') + '\r\n');
+  }
+
+  // Every figure the paper prints, keyed as in the template. Sorted, so a changed input shows as a short diff.
+  const figs = Object.fromEntries(Object.keys(shown).sort().map(k => [k, shown[k]]));
+  writeFileSync(`public/${p.subject}/figures.json`, JSON.stringify({ paper: `Civic Paper No. ${p.no}: ${p.title}`, version: VERSION, checked: CHECKED, model: `/assets/${p.subject}/model.js`, figures: figs }, null, 1) + '\n');
+
+  // The model page prints its version and checked date before its script runs, so they must be right in the HTML too.
+  const page = `public/${p.subject}/model/index.html`;
+  const before = readFileSync(page, 'utf8');
+  // Its opening numbers are the paper's own figures (data-static="<key>"), so they are right before the script runs and without it.
+  const after = before
+    .replace(/(<span (?:id|class)="ver">)[^<]*(<\/span>)/g, `$1${VERSION}$2`)
+    .replace(/(<span (?:id|class)="checked">)[^<]*(<\/span>)/g, `$1${CHECKED}$2`)
+    .replace(/(<(\w+)\b[^>]*\bdata-static="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, key, close) => open + value(key) + close);
+  if (after !== before) writeFileSync(page, after);
+
+  console.log(`Built public/${p.subject}/index.html, ${p.csv}${p.mapCsv ? ', ' + p.mapCsv : ''} and figures.json (${Object.keys(figs).length} figures).`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

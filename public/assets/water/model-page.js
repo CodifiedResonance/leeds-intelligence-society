@@ -62,7 +62,7 @@ function render(push) {
   FUNDERS.forEach(([k]) => { $('o-' + k).textContent = fmt.pct0(r.n[k]); });
   $('cost-label').textContent = 'Annual cost, ' + fmt.ty(s.year);
   $('cost').textContent = fmt.m(r.total);
-  $('cost-sub').textContent = `${s.litres} litres per person per day, free, for ${SCOPES[s.scope]}${s.standing ? ', with standing charges covered' : ''}${s.support ? `, after ${fmt.m(r.offsetTotal)} of existing help` : ''}.`;
+  $('cost-sub').textContent = `${s.litres} litres per person per day, free${r.capped ? ` (credited up to average use, ${D.averageUse} L)` : ''}, for ${SCOPES[s.scope]}${s.standing ? ', with standing charges covered' : ''}${s.support ? `, after ${fmt.m(r.offsetTotal)} of existing help` : ''}.`;
   $('st-hh').textContent = fmt.int(r.households);
   $('st-val').textContent = fmt.gbp(r.perHousehold);
   $('st-share').textContent = fmt.pct(r.shareOfBills);
@@ -102,6 +102,12 @@ $('copy-link').addEventListener('click', () => {
   if (navigator.clipboard) navigator.clipboard.writeText(u.value).then(ok, () => u.select()); else u.select();
 });
 $('ver').textContent = VERSION; $('checked').textContent = CHECKED;
+/* Figures quoted in the page's labels come from the model, so they change when an input is updated. */
+const FACTS = {
+  avgUse: D.averageUse + ' L', standing: '£' + (D.standingWater + D.standingSewer).toFixed(2), help: fmt.gbp(D.supportValue / D.supported),
+  helpShare: (D.supported / D.homes * 100).toFixed(2) + '%', medianGap: fmt.gbp(D.medianGap)
+};
+document.querySelectorAll('[data-fact]').forEach(e => { if (FACTS[e.dataset.fact]) e.textContent = FACTS[e.dataset.fact]; });
 
 const initial = fromQuery(location.search) || PRESETS.a;
 write(initial); render(false);

@@ -5,7 +5,7 @@
   the map page (/review/model/) and the check script (scripts/check-papers.mjs).
 */
 
-export const VERSION = '0.9';
+export const VERSION = '0.9.1';
 export const CHECKED = '8 December 2026';
 
 /* What the public record shows for each system. y = shown, p = partly shown, n = not found, u = system not confirmed. */
@@ -42,79 +42,169 @@ export const STATUS = { pub: 'Published', der: 'Derived', ass: 'Assumption', gap
 export const LIFE = { live: 'In use', trial: 'Trial', planned: 'Planned', unknown: 'Not known' };
 
 /*
-  The map. Each system: [id, name, body, area, role, life, what it does, facts [[text, [sources]]], ratings].
+  The map. Each system: [id, name, body, area, role, life, what it does, facts [[text, [sources]]], ratings, evidence].
   Ratings record only what the public record shows as of CHECKED. "Not found" is not a claim that something does not exist.
+  Evidence: for every condition rated shown (y) or partly shown (p), one sentence saying what the record shows, with its sources.
 */
-const S = (id, name, body, area, role, life, what, facts, c) => ({ id, name, body, area, role, life, what, facts, c });
+const S = (id, name, body, area, role, life, what, facts, c, basis = {}) => ({ id, name, body, area, role, life, what, facts, c, basis });
 const R = s => Object.fromEntries(CKEYS.map((k, i) => [k, s[i]]));
 
 export const SYSTEMS = [
   S('xylo', 'Xylo Core, planning applications', 'lcc', 'Planning', 'assists', 'live',
     'Checks planning applications for completeness, finds relevant planning history and policy, and drafts routine letters and report sections, which officers review and approve before use.',
     [['The council handles over 6,000 planning applications a year.', ['lga-xylo']], ['The council’s published record names a senior responsible owner and the supplier, Xylo AI Ltd.', ['atrs-xylo']]],
-    R('yyyynnnn')),
+    R('yyyyppnn'), {
+      rec: ['Leeds City Council has published an algorithmic transparency record for the tool.', ['atrs-xylo']],
+      own: ['The record names the Head of Development Management as senior responsible owner, with a contact address.', ['atrs-xylo']],
+      role: ['The record says the tool assists officers and gives no recommendation to approve or refuse.', ['atrs-xylo']],
+      rev: ['Officers must review every suggestion and can ignore or override it; an audit log records activity.', ['atrs-xylo']],
+      chal: ['The record says standard planning appeals are unchanged, but gives no way to challenge the tool’s part.', ['atrs-xylo']],
+      fair: ['The record says the tool is checked automatically for bias, but publishes no results.', ['atrs-xylo']]
+    }),
   S('mic', 'Money Information Centre chatbot', 'lcc', 'Money advice', 'assists', 'live',
     'Answers questions on the council’s Money Information Centre website. A user who is not satisfied can contact the council.',
     [['The published record says the supplier, Kainos, has full data access to run the service.', ['atrs-mic']]],
-    R('yyyppnnn')),
+    R('yyyppppn'), {
+      rec: ['Leeds City Council has published an algorithmic transparency record for the chatbot.', ['atrs-mic']],
+      own: ['The record names the Chief Officer for Community Hubs, Welfare and Business Support as senior responsible owner, with contact details.', ['atrs-mic']],
+      role: ['The record says the chatbot gives information, not financial advice, and that no decisions are made from it.', ['atrs-mic']],
+      rev: ['Staff review feedback and transcripts; the record describes no way to correct an answer.', ['atrs-mic']],
+      chal: ['Users can contact the council or send feedback; the chatbot cannot pass a user to a person.', ['atrs-mic']],
+      fair: ['The record says fairness testing found no stable biased patterns, without saying how it was tested.', ['atrs-mic']],
+      date: ['The record describes a six-week pilot with a review at the end, but gives no dates.', ['atrs-mic']]
+    }),
   S('ctax', 'Council tax processing', 'lcc', 'Council tax', 'decides', 'live',
     'Some council tax processes, including applying single person discount and recording people moving home, are now automated.',
-    [['The council’s privacy notice says these processes are automated. It does not say whether staff check each case.', ['lcc-ctax']]],
-    R('pnpnnnnn')),
+    [['The council’s privacy notice says these processes are automated and that some cases need a person to make the final decision. It does not say which.', ['lcc-ctax']]],
+    R('pnppnnnn'), {
+      rec: ['The council’s privacy notice says some council tax processes are automated; there is no transparency record.', ['lcc-ctax']],
+      role: ['The notice lists the automated processes but not which outcomes follow without a person.', ['lcc-ctax']],
+      rev: ['The notice says some cases need a person to make the final decision, without saying which.', ['lcc-ctax']]
+    }),
   S('bus', 'Bus lane and bus gate cameras', 'lcc', 'Transport', 'decides', 'live',
-    'Number-plate cameras detect vehicles in bus lanes and bus gates. When enforcement began in 2011 they issued £60 penalty charges automatically.',
-    [['The council issued 31,761 bus lane penalties in 2021/22.', ['yep-bus']], ['25 former Clean Air Zone cameras were converted for bus lane enforcement; the software is proprietary, so only the supplier could convert them.', ['lcc-cam']], ['A bus stopping at a bus stop was fined in error; the council cancelled the notice.', ['bus-error']], ['Number-plate cameras began enforcing two School Streets in 2026.', ['lcc-school']]],
-    R('pnpnpnnn')),
+    'Number-plate cameras detect vehicles in bus lanes and bus gates and record the evidence for penalty charge notices.',
+    [['When enforcement began in August 2011, the cameras issued £60 penalty charges automatically.', ['yp-bus2011']], ['The council issued 31,761 bus lane penalties in 2021/22.', ['yep-bus']], ['25 former Clean Air Zone cameras were converted for bus lane enforcement; the software is proprietary, so only the supplier could convert them.', ['lcc-cam']], ['A bus stopping at a bus stop was fined in error; the council cancelled the notice.', ['bus-error']], ['Number-plate cameras began enforcing two School Streets in 2026.', ['lcc-school']]],
+    R('pnpnpnnn'), {
+      rec: ['A council report describes converting cameras for bus lane enforcement; there is no transparency record.', ['lcc-cam']],
+      role: ['Reporting when enforcement began said the cameras issued penalties automatically; the council does not say whether staff now check each one.', ['yp-bus2011']],
+      chal: ['Drivers can view the evidence and appeal the penalty, but no route addresses the camera system’s part.', ['lcc-appeal']]
+    }),
   S('nfi', 'National Fraud Initiative matching', 'dwp', 'Fraud checks', 'flags', 'live',
     'Compares information the council holds, including council tax discounts and benefit claims, with other public records to find possible fraud and error. Leeds must take part.',
     [['The national exercise runs every two years, with single person discount matching every year.', ['nfi-notice']], ['Responsibility moved from the Cabinet Office to the Department for Work and Pensions in July 2026.', ['nfi-dwp']], ['The council states that taking part is mandatory.', ['lcc-nfi']]],
-    R('yypnnnnn')),
+    R('ypyppnnn'), {
+      rec: ['The Government publishes a privacy notice explaining the matching, and the council explains its part.', ['nfi-notice', 'lcc-nfi']],
+      own: ['The council sends matches to a key contact in Internal Audit; no responsible post or contact is published.', ['lcc-nfi']],
+      role: ['The notice says matching makes no decisions: a match only shows an inconsistency to investigate.', ['nfi-notice']],
+      rev: ['The notice says investigating a match needs human decision-making, but not how matches are checked.', ['nfi-notice', 'lcc-nfi']],
+      chal: ['The council’s page links to its general complaints process; there is no route specific to the matching.', ['lcc-nfi']]
+    }),
   S('ucadv', 'Universal Credit advances model', 'dwp', 'Benefits', 'flags', 'live',
     'A machine-learning model risk-scores requests for Universal Credit advance payments before payment. High-risk requests go to a DWP agent.',
     [['DWP made 1.4 million advances worth £0.8 billion in 2024/25.', ['dwp-fair']], ['About 7,000 requests flagged by the model were rejected after review over three years, saving under £5 million.', ['csw']], ['An earlier fairness analysis found the model was selecting people from some groups more than others.', ['cw-dwp']], ['The Independent Monitoring Authority looked into concerns about the model and took no further action.', ['ima']]],
-    R('ypyynypp')),
+    R('ypyypypp'), {
+      rec: ['DWP has published an algorithmic transparency record for the model.', ['dwp-atrs']],
+      own: ['The record names the head of the Integrated Risk and Intelligence Service as owner, but gives no contact.', ['dwp-atrs']],
+      role: ['The record says the model flags requests for a person to review and makes no automated decisions.', ['dwp-atrs']],
+      rev: ['A DWP employee reviews all the information and decides; reviewers are not told the model made the referral.', ['dwp-atrs']],
+      chal: ['The record says payment decisions can be appealed as standard, with no process specific to the model.', ['dwp-atrs']],
+      fair: ['DWP publishes a yearly fairness assessment, including statistical analysis by group.', ['dwp-fair', 'dwp-atrs']],
+      date: ['The record describes regular assessments of the model, but no date by which its use must be approved again.', ['dwp-atrs']],
+      ind: ['The Independent Monitoring Authority looked into concerns about the model and took no further action.', ['ima']]
+    }),
   S('hbaa', 'Housing Benefit risk scores', 'dwp', 'Benefits', 'prioritises', 'live',
     'DWP gives each housing benefit claim a risk score and sends lists of flagged claims to councils for review.',
     [['About 33,200 Leeds households claimed housing benefit in September 2022.', ['obs-hb']], ['We found no public statement on whether Leeds takes part.', []]],
-    R('pnypnnnn')),
+    R('pnypnnnn'), {
+      rec: ['Described in a DWP circular to councils and in legal commentary; there is no transparency record.', ['hbaa']],
+      role: ['DWP gives every housing benefit claim a risk score and sends lists of flagged claims to councils.', ['hbaa']],
+      rev: ['Councils review the flagged claims; how they check them is not published.', ['hbaa']]
+    }),
   S('lfr', 'Live facial recognition vans', 'wyp', 'Policing', 'flags', 'live',
     'Cameras on police vans scan people passing and alert officers to possible matches with people who are wanted.',
     [['Wanted people have been arrested after alerts from the vans.', ['yep-lfr']], ['First deployed in November 2025, including on Briggate in Leeds.', ['ms-lfr']], ['113 arrests in the first 12 months, according to the force.', ['idt-lfr']], ['The Information Commissioner’s audit gave the force “reasonable” assurance.', ['bu-ico']], ['Discussed by the Joint Independent Ethics Committee before roll-out.', ['jiec-lfr']]],
-    R('ppypnnny')),
+    R('ppypnnny'), {
+      rec: ['The force’s plans were discussed in public committee papers and reported; there is no transparency record.', ['jiec-lfr', 'idt-lfr']],
+      own: ['West Yorkshire Police is named as the user; no responsible post or contact is published.', ['jiec-lfr']],
+      role: ['A possible match generates an alert for officers to review before they act.', ['idt-lfr']],
+      rev: ['Officers review alerts before acting, but how they check a match is not published.', ['idt-lfr']],
+      ind: ['The Information Commissioner audited the force’s use and gave reasonable assurance; the ethics committee discussed it before roll-out.', ['bu-ico', 'jiec-lfr']]
+    }),
   S('rfr', 'Retrospective facial recognition', 'wyp', 'Policing', 'flags', 'live',
     'Trained operators search a still image against the Police National Database. The algorithm lists the most similar faces.',
     [['The Police National Database holds over 16.5 million facial records.', ['post-frt']], ['At a lower setting, the false positive rate was 0.04% for white subjects, 4% for Asian and 5.5% for black subjects.', ['ms-lfr']], ['The Information Commissioner said it learned of this historical bias only in December 2025.', ['ico-npl']], ['The Home Office says no decision is made by the algorithm alone.', ['npl']], ['West Yorkshire Police has used this tool; the Information Commissioner’s audit gave the force “reasonable” assurance.', ['jiec-fr', 'bu-ico']]],
-    R('ypypnyny')),
+    R('ypypnyny'), {
+      rec: ['The Home Office and Parliament’s science office describe the database search and how results are used.', ['npl', 'post-frt']],
+      own: ['The Home Office provides the search with police chiefs; no responsible post is named.', ['npl']],
+      role: ['The Home Office says results are intelligence, not evidence, and no decision is made by the algorithm alone.', ['npl']],
+      rev: ['Nationally, trained operators check results before investigators see them; the force has not published its own procedure.', ['npl', 'post-frt']],
+      fair: ['The National Physical Laboratory’s testing of accuracy across groups is published.', ['npl', 'ms-lfr']],
+      ind: ['The testing was independent, and the Information Commissioner’s audit gave the force reasonable assurance.', ['npl', 'bu-ico']]
+    }),
   S('oifr', 'Facial recognition on police phones', 'wyp', 'Policing', 'flags', 'planned',
     'Officers would photograph a person and check their identity on the spot.',
     [['The force has said it is working with the Home Office to bring this to the front line.', ['jiec-fr']], ['Documents show the force has explored the plans.', ['liberty']]],
-    R('pnnnnnnn')),
+    R('pnnnnnnn'), {
+      rec: ['The force told its ethics committee it is working with the Home Office to bring this to officers.', ['jiec-fr', 'liberty']]
+    }),
   S('daat', 'Domestic Abuse Assessment Tool', 'wyp', 'Policing', 'advises', 'trial',
     'A machine-learning model predicts whether a domestic abuse incident will be followed within 12 months by a further, more serious one. Officers use the score alongside their own assessment.',
-    [['Trained on about 250,000 cases; a trial was due to start in Leeds.', ['ico-sbx']], ['Disagreements between the tool and the existing checklist go to a supervisor, and overrides are recorded.', ['ico-sbx']], ['The Information Commissioner advised the force to publish fairness information.', ['ico-sbx']]],
-    R('pnyynpny')),
+    [['Trained on about 250,000 cases; a six-month trial was due to start in Leeds.', ['ico-sbx']], ['A supervisor would review cases the tool rates higher than the existing checklist, and the Information Commissioner recommended recording when officers disagree with the score.', ['ico-sbx']], ['The Information Commissioner advised the force to publish fairness information.', ['ico-sbx']]],
+    R('pnyynppy'), {
+      rec: ['Described in the Information Commissioner’s sandbox report; the force has not published its own record.', ['ico-sbx']],
+      role: ['Officers make their own risk assessment first; the score is one factor they weigh.', ['ico-sbx']],
+      rev: ['Officers must justify their assessment against the score, and a supervisor would review cases the tool rates higher.', ['ico-sbx']],
+      fair: ['Bias testing across groups is under way, with no results published; the Commissioner advised publishing it.', ['ico-sbx']],
+      date: ['The trial was to run for six months with a 12-month review period, but no dates are published.', ['ico-sbx']],
+      ind: ['The Information Commissioner examined it in its regulatory sandbox, giving advice rather than approval.', ['ico-sbx']]
+    }),
   S('asvat', 'Anti-social behaviour and vulnerability tool', 'wyp', 'Policing', 'flags', 'live',
     'Every three minutes it pulls in closed anti-social behaviour incidents and links them to people and places, flagging repeat victims, offenders and locations for officers.',
     [['188,242 logs passed through it between 2019 and November 2023.', ['cop-asvat']], ['Its data can be shared with the local authority.', ['cop-asvat']]],
-    R('ppppnnnn')),
+    R('ppypnnnn'), {
+      rec: ['Described in a College of Policing practice entry; there is no transparency record.', ['cop-asvat']],
+      own: ['The entry gives a named contact at the force, not a responsible post.', ['cop-asvat']],
+      role: ['It flags repeat victims, offenders and places; a neighbourhood sergeant decides the response.', ['cop-asvat']],
+      rev: ['Officers manage the flags daily, but how they check them is not described.', ['cop-asvat']]
+    }),
   S('path', 'NHS 111 triage (NHS Pathways)', 'nhs', 'Health', 'prioritises', 'live',
-    'Non-clinical call handlers at Yorkshire Ambulance Service’s NHS 111 follow NHS Pathways, a national decision support system, to assess symptoms and decide where callers are sent.',
-    [['NHS 111 uses the NHS Pathways clinical decision support system to triage calls.', ['wr-111']], ['A national clinical governance group oversees changes to its content.', ['rcgp']]],
-    R('ypypnppy')),
+    'Non-clinical call handlers at NHS 111 follow NHS Pathways, a national decision support system, to assess symptoms and decide where callers are sent.',
+    [['Yorkshire Ambulance Service runs NHS 111 for Yorkshire and the Humber.', ['yas-111']], ['NHS 111 uses the NHS Pathways clinical decision support system to triage calls.', ['wr-111']], ['A national clinical governance group oversees changes to its content.', ['rcgp']]],
+    R('ypypnnny'), {
+      rec: ['NHS England describes NHS Pathways, and published research explains how calls are triaged.', ['nhsd-path', 'wr-111']],
+      own: ['The Department of Health and Social Care owns the system and NHS England delivers it; no responsible post or contact is published.', ['nhsd-path']],
+      role: ['Each call ends in a disposition that sets the service and how soon; it supports triage rather than diagnosis.', ['wr-111']],
+      rev: ['Clinical advisers join about one call in six, and a national group of royal colleges reviews the content.', ['wr-111', 'rcgp']],
+      fair: ['An equality analysis of NHS 111 was published in 2012, but it looked at who used the service, not at the triage system’s outcomes by group.', ['nhs111-aie']],
+      ind: ['A national clinical governance group of medical royal colleges gives independent oversight of the content.', ['rcgp']]
+    }),
   S('cxr', 'AI chest X-ray reading', 'nhs', 'Health', 'assists', 'live',
     'Reads chest X-rays at Leeds Teaching Hospitals as a “second pair of eyes” for clinicians, flagging up to 85 kinds of finding.',
     [['The trust performs over 135,000 chest X-rays a year.', ['ltht-cxr']], ['The radiology department has a multidisciplinary AI board with patient and public involvement.', ['ltht-board']], ['A platform monitors the third-party algorithms the trust uses.', ['ltht-nt']]],
-    R('ypyynpnp')),
+    R('ypyynpnp'), {
+      rec: ['The trust has announced the tool and published its framework for assessing AI.', ['ltht-cxr', 'ltht-board']],
+      own: ['The trust names a consultant radiologist as clinical lead, with no contact route.', ['ltht-cxr']],
+      role: ['The trust describes it as a second pair of eyes for clinicians.', ['ltht-cxr']],
+      rev: ['The trust’s framework describes benchmarking each tool before clinical use and monitoring it for drift.', ['ltht-board']],
+      fair: ['The framework recommends checking performance across patient groups, but no results are published.', ['ltht-board']],
+      ind: ['A vendor-neutral platform monitors the trust’s third-party algorithms; no independent evaluation is published.', ['ltht-nt']]
+    }),
   S('tortus', 'Ambient voice notes in A&E', 'nhs', 'Health', 'assists', 'trial',
     'Listens to emergency department consultations and drafts the clinical notes for doctors to check.',
     [['A trial cut paperwork time by 61%, saving an average of 13 minutes per consultation.', ['yep-tortus']]],
-    R('pnypnnnn')),
+    R('ppypnnnn'), {
+      rec: ['Reported in the local press; there is no transparency record.', ['yep-tortus']],
+      own: ['Reporting names the doctor who led the pilot; no responsible post or contact is published.', ['yep-tortus']],
+      role: ['It drafts clinical notes, which clinicians check and finalise.', ['yep-tortus']],
+      rev: ['Clinicians manually check the notes, but how is not described.', ['yep-tortus']]
+    }),
   S('notes', 'AI note-taking in social care', 'unk', 'Social care', 'assists', 'unknown',
     'Tools that record and summarise social workers’ conversations with the people they support. Many councils use them; whether Leeds does is not published.',
     [['One such tool, Magic Notes, was piloted by over 100 councils.', ['nesta']], ['A study across 17 councils found potentially harmful misrepresentations in official care records.', ['ada']]],
     R('uuuuuuuu'))
 ];
 
+/* Sources cited by the map entries and their evidence; the build counts these as cited even where the paper text does not. */
 /* Summary of the map: how many confirmed systems show each condition publicly. */
 export function summary() {
   const known = SYSTEMS.filter(s => s.life !== 'unknown');
@@ -175,6 +265,8 @@ export const SOURCES = [
   ['nfi-dwp', 'Department for Work and Pensions', 'Privacy notice: NFI council tax evasion (second homes and empty properties) pilot', 'https://www.gov.uk/government/publications/fair-processing-national-fraud-initiative/privacy-notice-nfi-council-tax-evasion-second-homes-and-empty-properties-pilot'],
   ['yep-bus', 'Yorkshire Evening Post', 'Leeds City Council makes over £1.2m from bus lane fines in a year after 31,000 drivers caught', 'https://YorkshireEveningPost.co.uk/news/transport/leeds-city-council-makes-over-ps12m-from-bus-lane-fines-in-a-year-after-31000-drivers-caught-4225115'],
   ['lcc-cam', 'Leeds City Council', 'Conversion of Clean Air Zone cameras into bus lane enforcement cameras: report to the decision maker', 'https://democracy.leeds.gov.uk/documents/s245213/Report.pdf'],
+  ['yp-bus2011', 'Yorkshire Post', 'Rogue motorists pay price for abusing city’s bus lanes, 2011', 'https://www.yorkshirepost.co.uk/news/rogue-motorists-pay-price-for-abusing-citys-bus-lanes-1912563'],
+  ['lcc-appeal', 'Leeds City Council', 'Appeal a parking fine or penalty charge notice', 'https://www.leeds.gov.uk/parking-roads-and-travel/parking/parking-tickets-and-bus-lane-fines/appeal-a-parking-ticket-or-bus-lane-fine'],
   ['bus-error', 'Yahoo News', 'Bus company slapped with fine after one of its vehicles is caught on camera, in a bus lane', 'https://uk.news.yahoo.com/bus-company-fined-bus-lane-180814855.html'],
   ['lcc-school', 'Leeds City Council', 'Camera enforcement trial launches at two School Streets in Leeds, 25 March 2026', 'https://news.leeds.gov.uk/news/camera-enforcement-trial-launches-at-two-school-streets-in-leeds'],
   ['dwp-fair', 'Department for Work and Pensions', 'Universal Credit advances model: fairness assessment, July 2025', 'https://www.gov.uk/government/publications/fairness-assessment-including-statistical-analysis-of-the-universal-credit-advances-machine-learning-model-1-april-2024-to-31-march-2025/universal-credit-advances-model-fairness-assessment'],
@@ -197,8 +289,11 @@ export const SOURCES = [
   ['liberty', 'Liberty Investigates', 'Police expand use of facial recognition apps, 5 May 2026', 'https://libertyinvestigates.org.uk/?p=1028'],
   ['ico-sbx', 'Information Commissioner’s Office', 'Regulatory sandbox final report: West Yorkshire Police, October 2025', 'https://cy.ico.org.uk/media2/lo0kqhze/west-yorkshire-police-sandbox-final-report-v10.pdf'],
   ['cop-asvat', 'College of Policing', 'Anti-social behaviour and vulnerability analytical tool (ASVAT)', 'https://www.college.police.uk/print/pdf/node/6871'],
+  ['yas-111', 'Yorkshire Ambulance Service NHS Trust', 'Find a Tender notice 019051-2024', 'https://www.find-tender.service.gov.uk/Notice/019051-2024/PDF'],
+  ['nhsd-path', 'NHS England Digital', 'NHS Pathways', 'https://digital.nhs.uk/services/nhs-pathways'],
   ['wr-111', 'PLOS ONE (White Rose repository)', 'Healthcare use after NHS 111 calls in Yorkshire', 'https://eprints.whiterose.ac.uk/214543/1/journal.pone.0300193.pdf'],
   ['rcgp', 'Royal College of General Practitioners', 'NHS Pathways national clinical governance group', 'https://rcgp.org.uk/about/committees/nhs-pathways'],
+  ['nhs111-aie', 'Department of Health', 'NHS 111: Public Sector Equality Duty analysis of impact on equality, October 2012', 'https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/216968/NHS111AnalysisOfImpactOnEquality20121.pdf'],
   ['ltht-cxr', 'Leeds Teaching Hospitals NHS Trust', 'New AI chest X-ray software to speed up diagnosis and improve patient care at Leeds', 'https://www.leedsth.nhs.uk/news/new-ai-chest-x-ray-software-to-speed-up-diagnosis-and-improve-patient-care-at-leeds/'],
   ['ltht-board', 'White Rose Research Online', 'Establishing a framework for AI technology within the radiology department at a large UK teaching hospital', 'https://eprints.whiterose.ac.uk/id/eprint/242470/1/Establishing%20a%20framework%20for%20development%2C%20prioritization%2C%20and%20assessment%20of%20artificial%20intelligence%20technology%20within%20the%20ra.pdf'],
   ['ltht-nt', 'Leeds Teaching Hospitals NHS Trust', 'Adopting AI at scale with Newton’s Tree platform partnership', 'https://leedsth.nhs.uk/news/leeds-teaching-hospitals-nhs-trust-adopting-ai-at-scale-with-newtons-tree-platform-partnership'],
@@ -211,8 +306,7 @@ export const SOURCES = [
   ['moj', 'Ministry of Justice', 'Use of evidence generated by software in criminal proceedings: call for evidence', 'https://www.gov.uk/government/calls-for-evidence/use-of-evidence-generated-by-software-in-criminal-proceedings/use-of-evidence-generated-by-software-in-criminal-proceedings-call-for-evidence']
 ];
 export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
-/* Sources cited by the map entries; the build counts these as cited even where the paper text does not. */
-export const EXTRA_CITED = [...new Set(SYSTEMS.flatMap(s => s.facts.flatMap(f => f[1])))];
+export const EXTRA_CITED = [...new Set(SYSTEMS.flatMap(s => s.facts.flatMap(f => f[1]).concat(Object.values(s.basis).flatMap(b => b[1]))))];
 
 export const REGISTER = [
   ['Systems on the map', String(SYSTEMS.length), 'der', 'Found in published records, council and police papers, regulator reports and press reporting, December 2026', []],

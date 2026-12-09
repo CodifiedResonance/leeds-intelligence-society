@@ -1,5 +1,5 @@
 /* The Leeds Warmth Guarantee: interactive model page. Uses the same module as the paper. */
-import { compute, issues, PRESETS, FUNDERS, COUNTS, PRICES, CURRENT, pricePct, fmt, toQuery, fromQuery, VERSION, CHECKED } from './model.js';
+import { compute, issues, PRESETS, FUNDERS, COUNTS, PRICES, CURRENT, D, pricePct, fmt, toQuery, fromQuery, VERSION, CHECKED } from './model.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -117,6 +117,8 @@ $('copy-link').addEventListener('click', () => {
   if (navigator.clipboard) navigator.clipboard.writeText(u.value).then(ok, () => u.select()); else u.select();
 });
 $('ver').textContent = VERSION; $('checked').textContent = CHECKED;
+/* Rates quoted in the labels come from the model, so they change when an input is updated. */
+document.querySelectorAll('[data-rate]').forEach(e => { e.textContent = (D.rates[e.dataset.rate] * 100).toFixed(1) + '%'; });
 
 const initial = fromQuery(location.search) || PRESETS.a;
 write(initial); render(false);

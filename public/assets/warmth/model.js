@@ -4,13 +4,13 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9';
+export const VERSION = '0.9.1';
 export const CHECKED = '8 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
 export const D = {
   households: 341466,                     // Leeds, Census 2021
-  rates: { region: 0.113, local: 0.158, england: 0.099 }, // fuel poverty (LILEE): Yorkshire and the Humber 2024; Leeds 2021; England 2024
+  rates: { leeds: 0.11125, region: 0.113, local: 0.158, england: 0.099 }, // fuel poverty (LILEE): Leeds 2024; Yorkshire and the Humber 2024; Leeds 2021; England 2024
   share: { D: 0.798, E: 0.149, FG: 0.053 },           // fuel-poor homes by energy efficiency band, England 2025
   gap2025: { D: 211, E: 857, FG: 1564 },              // average fuel poverty gap, 2025 prices; E and F/G derived (Annex A)
   avgGap2025: 379,                        // England 2025
@@ -43,7 +43,7 @@ export const SOURCES = [
   ['neso', 'National Energy System Operator', 'British electricity supplies secure this winter despite global instability, 23 October 2026', 'https://www.neso.energy/british-electricity-supplies-secure-winter-despite-global-instability-1'],
   ['ofgem-jan', 'Ofgem', 'Energy price cap to rise by 26% from January 2027', 'https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027'],
   ['ofgem-rates', 'Ofgem', 'Changes to energy price cap between 1 January and 31 March 2027', 'https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027'],
-  ['uswitch', 'Uswitch', 'January 2027 energy price cap: unit rates and standing charges before and after', 'https://www.uswitch.com/gas-electricity/news/january-2026-energy-price-cap-to-increase/'],
+  ['ofgem-oct', 'Ofgem', 'Changes to energy price cap between 1 October and 31 December 2026', 'https://www.ofgem.gov.uk/publications/changes-energy-price-cap-between-1-october-and-31-december-2026'],
   ['ofgem-q2-25', 'Ofgem', 'Summary of changes to energy price cap, 1 April to 30 June 2025', 'https://www.ofgem.gov.uk/sites/default/files/2025-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2025_1.pdf'],
   ['ofgem-q4-25', 'Ofgem', 'Summary of changes to energy price cap, 1 October to 31 December 2025', 'https://www.ofgem.gov.uk/sites/default/files/2025-08/summary-of-changes-to-energy-price-cap-1-october-to-31-december-2025.pdf'],
   ['tdcv', 'Ofgem', 'Review of typical domestic consumption values: decision, 27 May 2026', 'https://www.ofgem.gov.uk/sites/default/files/2026-05/Review%20of%20typical%20domestic%20consumption%20values%20decision.pdf'],
@@ -53,6 +53,8 @@ export const SOURCES = [
   ['fp-2026', 'Department for Energy Security and Net Zero', 'Annual fuel poverty statistics in England, 2026 (2025 data)', 'https://assets.publishing.service.gov.uk/media/6a733816201b38b4dc3c2854/2026-fuel-poverty-statistics-report.pdf'],
   ['fp-fact', 'Department for Energy Security and Net Zero', 'Factsheet: 2026 fuel poverty statistics publication', 'https://assets.publishing.service.gov.uk/media/69c3b0ec380a2a73a7cf9e35/Factsheet__2026_Fuel_Poverty_Statistics_Publication_.pdf'],
   ['fp-sub', 'Department for Energy Security and Net Zero', 'Sub-regional fuel poverty in England, 2026 report (2024 data)', 'https://www.gov.uk/government/statistics/sub-regional-fuel-poverty-report-2026-2024-data/sub-regional-fuel-poverty-in-england-2026-report-2024-data-accessible-webpage'],
+  ['fp-method', 'Department for Energy Security and Net Zero', 'Sub-regional fuel poverty in England, 2026 (2024 data): methodology document', 'https://assets.publishing.service.gov.uk/media/6a0300e04fb0713aa63ea793/fuel-poverty-sub-regional-2026-methodology.pdf'],
+  ['ons-fp', 'Office for National Statistics', 'Explore local statistics: fuel poverty in Leeds, 2024 (from DESNZ sub-regional fuel poverty data, 14 May 2026)', 'https://www.ons.gov.uk/explore-local-statistics/areas/E08000035-leeds/indicators'],
   ['obs-def', 'Leeds Observatory', 'Fuel poverty: Low Income Low Energy Efficiency definition (England, 2019 to 2022)', 'https://observatory.leeds.gov.uk/?p=1027'],
   ['obs', 'Leeds Observatory', 'Cost of living crisis, September 2023 edition', 'https://observatory.leeds.gov.uk/wp-content/uploads/2023/10/CostofLiving-Sept-edition-v3.pdf'],
   ['lcc-fp', 'Leeds City Council', 'Fuel poverty update 2022, report to scrutiny board', 'https://democracy.leeds.gov.uk/documents/s230912/FP%20update%202022%20FINAL.pdf'],
@@ -73,8 +75,9 @@ export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
 /* status: pub = published, der = derived from published figures, ass = LIS assumption, gap = no evidence yet */
 export const REGISTER = [
   ['Leeds households', '341,466', 'pub', 'Census 2021', ['census']],
-  ['Fuel poverty rate used for Leeds', '11.3%', 'pub', 'Yorkshire and the Humber, 2024 (LILEE). Used because the official Leeds figure for 2024 was not available to this draft', ['fp-sub']],
-  ['Last Leeds fuel poverty rate in council publications', '15.8%', 'pub', 'Leeds, 2021; 16.8% in 2019', ['obs', 'lcc-fp']],
+  ['Fuel poverty rate, Leeds', '11.1%', 'pub', 'Leeds, 2024 (LILEE). Official statistics in development: modelled and constrained to the regional total', ['ons-fp', 'fp-sub']],
+  ['Fuel poverty rate, Yorkshire and the Humber', '11.3%', 'pub', '2024 (LILEE)', ['fp-sub']],
+  ['Leeds fuel poverty rate in council publications', '15.8%', 'pub', 'Leeds, 2021; 16.8% in 2019. The Government advises against reading local estimates as a detailed trend', ['obs', 'lcc-fp', 'fp-sub']],
   ['England fuel poverty rate', '9.9% (2024); 9.4% (2025)', 'pub', 'LILEE measure', ['fp-sub', 'fp-2026']],
   ['Fuel-poor homes by band', 'D 79.8%, E 14.9%, F/G 5.3%', 'pub', 'England, 2025', ['fp-2026']],
   ['Average fuel poverty gap', '£379', 'pub', 'England, 2025, at 2025 prices', ['fp-2026']],
@@ -85,7 +88,7 @@ export const REGISTER = [
   ['2025 price level', '£1,766', 'der', 'Average of the four 2025 Direct Debit caps: £1,738, £1,849, £1,720, £1,755', ['ofgem-q2-25', 'ofgem-q4-25']],
   ['Typical use before July 2026', '2,700 kWh electricity, 11,500 kWh gas', 'pub', 'Ofgem’s former typical use, on which the 2025 caps were set', ['tdcv']],
   ['January–March 2027 rates', 'Electricity 32.69p/kWh, 54.77p/day; gas 10.96p/kWh, 29.65p/day', 'pub', 'Direct Debit, Great Britain average', ['ofgem-rates']],
-  ['October–December 2026 rates', 'Electricity 26.32p/kWh, 54.83p/day; gas 7.97p/kWh, 29.68p/day', 'pub', 'Direct Debit, Great Britain average', ['uswitch']],
+  ['October–December 2026 rates', 'Electricity 26.32p/kWh, 54.83p/day; gas 7.97p/kWh, 29.68p/day', 'pub', 'Direct Debit, Great Britain average. No VAT on electricity from 1 October 2026 to 31 March 2027', ['ofgem-oct']],
   ['Cost to reach band C', 'D £6,002; E £12,430; F/G £17,354', 'pub', 'Average per home, English Housing Survey 2024', ['ehs']],
   ['NHS saving a year per home brought to band C', 'D £73; E £208; F/G £445', 'pub', 'Modelled saving, used by the Chartered Institute of Housing', ['cih']],
   ['Warm Home Discount reach', 'c.6m homes, of which c.1.8m fuel poor', 'pub', 'Winter 2025/26', ['whd', 'whd-fp']],
@@ -97,7 +100,10 @@ export const REGISTER = [
   ['Share of targeted payments reaching fuel-poor homes', 'Adjustable; 60% in Scenario A', 'ass', 'Matching benefits data with energy ratings should beat 30%. Untested', []],
   ['Prices after March 2027', 'Held at the chosen level', 'ass', 'Ten-year figures are in today’s prices', []],
   ['Running and evaluation costs', '3% of the budget', 'ass', 'Adjustable', []],
-  ['Fuel poverty in Leeds, 2024', 'Unknown to this draft', 'gap', 'Published by DESNZ in May 2026 as a spreadsheet the Society could not read when drafting. To be replaced', []],
+  ['Pilot coordination and referrals', '40 days at £300 a day', 'ass', 'Assumed rate for the 100-home pilot', []],
+  ['Pilot evaluation, including health outcomes', '£10,000', 'ass', 'Allowance; scope to be agreed with the health partner', []],
+  ['Pilot reserve', '10% of upgrades and credits', 'ass', 'Ring-fenced for higher costs than expected', []],
+  ['Fuel poverty in Leeds since 2024', 'Unknown', 'gap', 'Local estimates run two years behind and cannot show this winter’s prices. No date is set for the next ones', ['fp-sub', 'fp-method']],
   ['Leeds fuel-poor homes by band', 'Unknown', 'gap', 'The model applies the England mix', []],
   ['Low-income Leeds households in band A–C homes who cannot afford to heat', 'Unknown', 'gap', 'Not fuel poor under the official measure, whatever prices do', []],
   ['Energy debt in Leeds', 'Unknown', 'gap', 'Debt figures are published for Great Britain only', []]
@@ -111,19 +117,21 @@ export const FUNDERS = [
   ['bill', 'Energy bill payers', '#a8843f']
 ];
 
+const pc = v => (v * 100).toFixed(1) + '%';
 export const COUNTS = {
-  region: 'Yorkshire and the Humber rate (11.3%, 2024)',
-  local: 'last Leeds figure (15.8%, 2021)',
-  england: 'England rate (9.9%, 2024)'
+  leeds: `Leeds rate (${pc(D.rates.leeds)}, 2024)`,
+  region: `Yorkshire and the Humber rate (${pc(D.rates.region)}, 2024)`,
+  local: `Leeds rate for 2021 (${pc(D.rates.local)})`,
+  england: `England rate (${pc(D.rates.england)}, 2024)`
 };
 export const ORDERS = { worst: 'worst homes first', share: 'in proportion to need' };
 
 const P = pricePct(CURRENT);
 export const PRESETS = {
-  a: { name: 'Bridge and build, worst first', note: 'Recommended', count: 'region', price: P, budget: 12, cash: 30, reach: 60, order: 'worst', admin: 3, w: { ex: 70, nhs: 15, loc: 15, bill: 0 } },
-  b: { name: 'Winter payments through benefits', note: 'Cash only', count: 'region', price: P, budget: 12, cash: 100, reach: 30, order: 'worst', admin: 3, w: { ex: 100, nhs: 0, loc: 0, bill: 0 } },
-  c: { name: 'Upgrades only, in proportion', note: 'Build only', count: 'region', price: P, budget: 12, cash: 0, reach: 30, order: 'share', admin: 3, w: { ex: 100, nhs: 0, loc: 0, bill: 0 } },
-  d: { name: 'Close this winter’s gap with cash', note: 'Bridge at full size', count: 'region', price: P, budget: 35, cash: 100, reach: 60, order: 'worst', admin: 3, w: { ex: 100, nhs: 0, loc: 0, bill: 0 } }
+  a: { name: 'Bridge and build, worst first', note: 'Recommended', count: 'leeds', price: P, budget: 12, cash: 30, reach: 60, order: 'worst', admin: 3, w: { ex: 70, nhs: 15, loc: 15, bill: 0 } },
+  b: { name: 'Winter payments through benefits', note: 'Cash only', count: 'leeds', price: P, budget: 12, cash: 100, reach: 30, order: 'worst', admin: 3, w: { ex: 100, nhs: 0, loc: 0, bill: 0 } },
+  c: { name: 'Upgrades only, in proportion', note: 'Build only', count: 'leeds', price: P, budget: 12, cash: 0, reach: 30, order: 'share', admin: 3, w: { ex: 100, nhs: 0, loc: 0, bill: 0 } },
+  d: { name: 'Close this winter’s gap with cash', note: 'Bridge at full size', count: 'leeds', price: P, budget: 35, cash: 100, reach: 60, order: 'worst', admin: 3, w: { ex: 100, nhs: 0, loc: 0, bill: 0 } }
 };
 
 export const BANDS = ['D', 'E', 'FG'];
@@ -187,19 +195,20 @@ export function perThousand(b, price) {
   return { gap: D.gap2025[b] * idx * 1000 / D.upgrade[b], nhs: D.nhs[b] * 1000 / D.upgrade[b] };
 }
 
-/* The 100-home pilot: band E and F/G homes in the England mix, at the current cap. */
+/* The 100-home pilot: band E and F/G homes in the England mix, at the current cap. Its costs are assumptions, listed in REGISTER. */
+export const PILOT = { homes: 100, days: 40, dayRate: 300, evaluation: 10000, reserve: 0.1 };
 export function pilot(price = P) {
-  const homes = 100, idx = 1 + price / 100;
+  const homes = PILOT.homes, idx = 1 + price / 100;
   const wE = D.share.E / (D.share.E + D.share.FG), wF = 1 - wE;
   const upgradeEach = wE * D.upgrade.E + wF * D.upgrade.FG;
   const bridgeEach = (wE * D.gap2025.E + wF * D.gap2025.FG) * idx;
   const nhsEach = wE * D.nhs.E + wF * D.nhs.FG;
   const upgrades = homes * upgradeEach, bridge = homes * bridgeEach;
-  const coordination = 40 * 300, evaluation = 10000;
-  const reserve = 0.1 * (upgrades + bridge);
+  const coordination = PILOT.days * PILOT.dayRate, evaluation = PILOT.evaluation;
+  const reserve = PILOT.reserve * (upgrades + bridge);
   const total = upgrades + bridge + coordination + evaluation + reserve;
   return { homes, upgradeEach, bridgeEach, nhsEach, upgrades, bridge, coordination, evaluation, reserve, total,
-    newMoney: bridge + coordination + evaluation + 0.1 * bridge, nhsYear: homes * nhsEach };
+    newMoney: bridge + coordination + evaluation + PILOT.reserve * bridge, nhsYear: homes * nhsEach };
 }
 
 /* Formatting shared by every page, so the paper and the model always print the same figure. */
@@ -222,20 +231,21 @@ export function issues(s, r) {
   if (s.cash > 0 && s.reach <= 35) g.push(['warn', 'Most winter money goes to homes that are not fuel poor.', 'At ' + s.reach + '% reach, ' + fmt.m(r.missed) + ' a year goes elsewhere. Benefit-based payments such as the Warm Home Discount reach about 30%.']);
   if (s.cash > 0 && s.reach > 35) g.push(['warn', 'Needs data matching.', 'Reaching ' + s.reach + '% of fuel-poor homes means matching benefits records with energy ratings, with consent. This share is an assumption until tested.']);
   if (s.cash === 100) g.push(['info', 'Cash closes the gap only for the winter it is paid.', 'Under the official measure no household leaves fuel poverty, and next winter the gap is the same.']);
-  if (s.cash < 100 && s.order === 'share') g.push(['warn', 'Upgrades spread evenly leave the deepest gaps longest.', 'Each £1,000 spent on an F or G home removes about 2.6 times as much gap as on a band D home.']);
+  if (s.cash < 100 && s.order === 'share') g.push(['warn', 'Upgrades spread evenly leave the deepest gaps longest.', 'Each £1,000 spent on an F or G home removes about ' + (perThousand('FG', s.price).gap / perThousand('D', s.price).gap).toFixed(1) + ' times as much gap as on a band D home.']);
   if (s.cash < 100 && r.unspent > 1) g.push(['info', 'Every fuel-poor home in the model is upgraded before year ten.', fmt.m(r.unspent) + ' of the upgrade budget is not needed.']);
   if (r.n.ex > 0) g.push(['warn', 'Needs a national allocation.', 'Leeds’s proportional share of the £5bn low-income Warm Homes funding would be about ' + fmt.m(r.fairShare) + '. Its Warm Homes: Local Grant is ' + fmt.gbp(D.leedsGrant) + '.']);
   if (r.n.nhs > 0) g.push(['warn', 'Needs the NHS to pay in.', 'The upgrades in this scenario save the NHS about ' + fmt.m(r.nhsAnnualEnd) + ' a year by year ten. The NHS share asked for is ' + fmt.m(r.byFunder.nhs) + ' a year.']);
   if (r.n.loc > 0) g.push(['warn', 'Needs a local budget line.', 'This share is about ' + fmt.gbp(r.localPerHousehold) + ' per Leeds household a year. Council tax rises above the national limit need a local referendum.']);
   if (r.n.bill > 0) g.push(['warn', 'Needs a national decision on bills.', 'Levies on energy bills, like the one that pays for the Warm Home Discount, are set nationally. Leeds cannot raise one.']);
-  g.push(['gap', 'No current Leeds count.', 'The model applies the ' + COUNTS[s.count] + '. Leeds was well above the England rate in 2019 and 2021.']);
+  if (s.count === 'leeds') g.push(['gap', 'The Leeds count is for 2024.', 'The official estimate is modelled and two years behind, so it cannot show this winter’s prices. The model applies the ' + COUNTS[s.count] + '.']);
+  else g.push(['info', 'Count set by hand.', 'The model applies the ' + COUNTS[s.count] + ' instead of the official Leeds rate for 2024 (' + pc(D.rates.leeds) + ').']);
   g.push(['gap', 'The count does not rise with prices.', 'Higher prices push more households below the income line. The model holds the number of fuel-poor households fixed, so it understates the gap when prices rise.']);
   g.push(['gap', 'Band C homes are invisible.', 'A low-income household in a band C home is never fuel poor under the official measure. How many in Leeds cannot afford to heat is unknown.']);
   if (s.price > pricePct(CURRENT) + 0.05 || s.price < pricePct(CURRENT) - 0.05) g.push(['info', 'Price level set by hand.', 'The current cap is ' + fmt.signed(pricePct(CURRENT)) + ' on the 2025 average.']);
   return g;
 }
 
-/* Scenario <-> URL query string, e.g. ?c=region&pr=38.8&b=12&cs=30&r=60&o=worst&a=3&w=70-15-15-0 */
+/* Scenario <-> URL query string, e.g. ?c=leeds&pr=38.8&b=12&cs=30&r=60&o=worst&a=3&w=70-15-15-0 */
 export function toQuery(s) {
   return '?c=' + s.count + '&pr=' + s.price + '&b=' + s.budget + '&cs=' + s.cash + '&r=' + s.reach + '&o=' + s.order + '&a=' + s.admin + '&w=' + [s.w.ex, s.w.nhs, s.w.loc, s.w.bill].join('-');
 }
@@ -246,7 +256,7 @@ export function fromQuery(q) {
   const num = (k, d, lo, hi) => { const v = parseFloat(p.get(k)); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
   const w = (p.get('w') || '70-15-15-0').split('-').map(x => Math.min(100, Math.max(0, parseInt(x, 10) || 0)));
   return {
-    count: Object.keys(COUNTS).includes(p.get('c')) ? p.get('c') : 'region',
+    count: Object.keys(COUNTS).includes(p.get('c')) ? p.get('c') : 'leeds',
     price: Math.round(num('pr', P, -20, 100) * 10) / 10, budget: num('b', 12, 0, 60), cash: num('cs', 30, 0, 100),
     reach: num('r', 60, 10, 100), order: p.get('o') === 'share' ? 'share' : 'worst', admin: num('a', 3, 0, 10),
     w: { ex: w[0] ?? 70, nhs: w[1] ?? 15, loc: w[2] ?? 15, bill: w[3] ?? 0 }

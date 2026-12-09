@@ -15,6 +15,9 @@
   if (q.get('purpose') === 'briefing') purpose.value = 'Request a briefing';
   if (q.get('purpose') === 'evidence') purpose.value = 'Offer evidence or a correction';
   if (q.get('purpose') === 'privacy') purpose.value = 'Privacy request';
+  // ?entry=<map entry name> starts the message with the entry, so a correction arrives with its context.
+  var entry = q.get('entry'), msg = $('c-msg');
+  if (entry && msg && !msg.value) msg.value = 'About the map entry “' + entry.slice(0, 120) + '”: ';
 
   function sync() {
     cited.hidden = purpose.value !== 'Tell you where we have cited a paper';

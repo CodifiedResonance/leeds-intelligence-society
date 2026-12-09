@@ -57,6 +57,7 @@ export function value(key) {
   const r = compute(s);
   const map = {
     budget: () => fmt.m(r.total), tenYear: () => fmt.m(r.tenYear),
+    gap0: () => fmt.m(r.gap0), N: () => fmt.int(r.N), avgGap0: () => fmt.gbp(r.avgGap0),
     perPound: () => Math.round((r.closedCash + r.closedFabric) / r.tenYear * 100) + 'p',
     share0: () => fmt.pct0(r.share0), shareTen: () => fmt.pct0(r.shareTen),
     closed0: () => fmt.m(r.closedCash0), closedTen: () => fmt.m(r.closedCash + r.closedFabric),

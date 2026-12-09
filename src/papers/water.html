@@ -19,7 +19,7 @@
 <meta name="citation_publication_date" content="2026/11/19">
 <meta name="citation_publisher" content="Leeds Intelligence Society">
 <meta name="citation_pdf_url" content="https://leedsintelligencesociety.com/water/lis-civic-paper-01-water.pdf">
-<link rel="stylesheet" href="/assets/civic-paper.css?v=1a0e99db62">
+<link rel="stylesheet" href="/assets/civic-paper.css?v=cb699c4048">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Report","name":"The Leeds Water Guarantee","alternativeHeadline":"Civic Paper No. 01","author":{"@type":"Person","name":"Andrew Thomas"},"publisher":{"@type":"Organization","name":"Leeds Intelligence Society","url":"https://leedsintelligencesociety.com/"},"datePublished":"2026-11-19","version":"{{version}}","inLanguage":"en-GB","license":"https://creativecommons.org/licenses/by/4.0/","url":"https://leedsintelligencesociety.com/water/"}</script>
 </head>
 <body>
@@ -255,12 +255,12 @@
 <section class="part annex" id="annex-a" aria-labelledby="h-aa">
   <h2 id="h-aa"><span>A</span>Method</h2>
   <div class="para"><i>A.1</i><p>Combined price per cubic metre supplied = water price + 0.95 × sewerage price = {{n:city.rate}} at 2026/27 prices.{{cite:yw-meter,yw-scheme}}</p></div>
-  <div class="para"><i>A.2</i><p>Value per person per year = allowance (litres) × 365 ÷ 1,000 × combined price. At 80 litres this is {{n:a.m3}} m³, worth {{n:a.perPerson}}.</p></div>
+  <div class="para"><i>A.2</i><p>Value per person per year = allowance (litres) × 365 ÷ 1,000 × combined price. At 80 litres this is {{n:a.m3}} m³, worth {{n:a.perPerson}}. A household is credited only for water it uses, so an allowance above average use (136.9 litres) is counted at average use.{{cite:ea}}</p></div>
   <div class="para"><i>A.3</i><p>Households covered = 341,466 × the share eligible (6.8%, 15% or 100%). People covered = households × {{n:city.hhSize}}, the average household size from Census 2021.{{cite:census}}</p></div>
   <div class="para"><i>A.4</i><p>Existing help = households covered × the share already on a scheme (10% by default) × the average help per supported household, {{n:a.help}}. That average is Yorkshire Water’s £70m of help divided by the 246,000 customers who received it in 2025/26.{{cite:yw-arfs}} It is capped at the value of the allowance to that household.</p></div>
-  <div class="para"><i>A.5</i><p>Annual cost = (people covered × value per person + households covered × standing charges, if covered − existing help) × 1.03 for running and evaluation.</p></div>
+  <div class="para"><i>A.5</i><p>Annual cost = (people covered × value per person + households covered × standing charges, if covered − existing help, and never below zero) × 1.03 for running and evaluation.</p></div>
   <div class="para"><i>A.6</i><p>Tariff element = the cost share given to higher users ÷ (all Leeds residents × the average annual use above the allowance), using average use of 136.9 litres per person per day.{{cite:ea}}</p></div>
-  <div class="para"><i>A.7</i><p>Future years apply the chosen bill growth rate, 5% a year by default, to prices and standing charges. The model and these calculations share one code file, and a check script confirms that every figure in this paper matches the model.</p></div>
+  <div class="para"><i>A.7</i><p>Future years apply the chosen bill growth rate, 5% a year by default, to prices and standing charges. Ofwat’s price review lets Yorkshire Water’s average bill rise from £430 in 2024/25 to £607 in 2029/30 before inflation, an increase of 41%;{{cite:ccw-pr24}} bills for 2030–35 are not yet set. The model and these calculations share one code file, and a check script confirms that every figure in this paper matches the model.</p></div>
 </section>
 
 <section class="part annex" id="annex-b" aria-labelledby="h-ab">
@@ -282,6 +282,7 @@
   <p><b>Version history.</b></p>
   <ul class="history">
   <!-- fact-watch: newest entry first -->
+    <li>0.9.3, 9 December 2026: model refinement. The allowance is now credited only up to average use, and existing help can no longer make the cost negative; Annex A and the register say so, and give Ofwat’s bill limit for 2029/30 as context for the growth assumption. No figure in this paper changes.</li>
     <li>0.9.2, 7 December 2026: fact watch, for the author's review. Added the Government's WaterSure expansion of 27 November 2026 to para 2.5 and Table 3. The model now takes off help that covered households already get from WaterSure and WaterSupport, using Yorkshire Water's 2025/26 figures; this lowers every cost figure.</li>
     <li>0.9.1, 30 November 2026: fact watch. Added to Table 3 that the Government now says the Water Bill will come in 2027 (First Secretary of State, 25 November 2026).</li>
     <li>0.9, 19 November 2026: first draft for consultation.</li>

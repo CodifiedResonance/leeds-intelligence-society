@@ -5,15 +5,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SVGNS = 'http://www.w3.org/2000/svg';
 const m = summary();
-let body = 'all', chosen = null;
+let body = 'all', chosen = null, testTouched = false;
 
 /* Headline numbers */
 $('map-stats').innerHTML = [
   [m.known, 'systems in use, on trial or planned'],
   [m.policing, 'in policing'],
   [m.by.rec.y, 'with a full published record'],
-  [m.by.chal.y, 'with a published challenge route'],
-  [m.by.date.y, 'with a review date']
+  [m.by.chal.y, 'showing in full how to challenge them'],
+  [m.by.date.y, 'with a date to be approved again']
 ].map(([n, l]) => `<div><b class="num">${n}</b><span>${esc(l)}</span></div>`).join('');
 
 /* Filters */
@@ -42,6 +42,21 @@ function drawGrid() {
   document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => choose(t.dataset.id, true)));
 }
 
+/* What the record shows for one condition: the evidence and its sources, or why there is none. */
+function evidence(s, k) {
+  if (!s.basis[k]) return '';
+  const [text, ids] = s.basis[k];
+  return `<small class="ev">${esc(text)}${ids.length ? ' <sup>' + srcLinks(ids) + '</sup>' : ''}</small>`;
+}
+
+/* One address holds both the chosen map entry and the test settings, so either can be shared without losing the other. */
+function syncURL() {
+  const parts = [];
+  if (testTouched) { const s = read(), p = samePreset(s); parts.push(p ? 'p=' + p : toQuery(s).slice(1)); }
+  if (chosen) parts.push((testTouched ? 'sys=' : 's=') + chosen);
+  history.replaceState(null, '', (parts.length ? '?' + parts.join('&') : location.pathname) + location.hash);
+}
+
 function srcLinks(ids) {
   return ids.map(id => { const s = SOURCES[SRC[id] - 1]; return `<a href="${esc(s[3])}" title="${esc(s[1] + ': ' + s[2])}">[${SRC[id]}]</a>`; }).join('');
 }
@@ -58,11 +73,11 @@ function choose(id, focus) {
     <p>${esc(s.what)}</p>
     <p class="p-role"><b>Role.</b> ${esc(ROLES[s.role])}.</p>
     <ul class="facts">${s.facts.map(([t, ids]) => `<li>${esc(t)}${ids.length ? ' <sup>' + srcLinks(ids) + '</sup>' : ''}</li>`).join('')}</ul>
-    <table class="conds"><caption>What the public record shows</caption><tbody>${CONDITIONS.map(([k, name]) =>
-      `<tr><th scope="row">${esc(name)}</th><td><i class="sq ${s.c[k]}"></i>${esc(STATES[s.c[k]])}</td></tr>`).join('')}</tbody></table>
-    <p class="note">Is this entry wrong or out of date? <a href="/contact/?paper=review&amp;purpose=evidence">Tell us</a>.</p>`;
+    <table class="conds"><caption>What the public record shows, and where</caption><tbody>${CONDITIONS.map(([k, name]) =>
+      `<tr><th scope="row">${esc(name)}</th><td><span class="state"><i class="sq ${s.c[k]}"></i>${esc(STATES[s.c[k]])}</span>${evidence(s, k)}</td></tr>`).join('')}</tbody></table>
+    <p class="note">Ratings describe the public record, not the system’s quality. “Not found” means we could not find it in public, not that it does not exist. Is this entry wrong or out of date? <a href="/contact/?paper=review&amp;purpose=evidence&amp;entry=${encodeURIComponent(s.name)}">Tell us</a>.</p>`;
   drawGrid();
-  history.replaceState(null, '', '?s=' + id + location.hash);
+  syncURL();
   if (focus && window.matchMedia('(max-width: 900px)').matches) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -101,9 +116,8 @@ function renderTest(push) {
   bar(r, s);
   const p = samePreset(s);
   document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === p ? 'true' : 'false'));
-  const q = (p ? '?p=' + p : toQuery(s)) + '#test';
-  $('share-url').value = location.origin + location.pathname + q;
-  if (push !== false) history.replaceState(null, '', q);
+  $('share-url').value = location.origin + location.pathname + (p ? '?p=' + p : toQuery(s)) + '#test';
+  if (push !== false) { testTouched = true; if (location.hash !== '#test') history.replaceState(null, '', location.pathname + location.search + '#test'); syncURL(); }
 }
 
 document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { write(PRESETS[b.dataset.preset]); renderTest(); }));
@@ -118,7 +132,11 @@ document.querySelectorAll('.ver').forEach(e => { e.textContent = VERSION; });
 document.querySelectorAll('.checked').forEach(e => { e.textContent = CHECKED; });
 
 const q = new URLSearchParams(location.search);
-write(fromQuery(location.search) || PRESETS.c);
+const fromLink = fromQuery(location.search);
+testTouched = !!fromLink;
+write(fromLink || PRESETS.c);
 renderTest(false);
 drawGrid();
-if (q.get('s') && SYSTEMS.some(s => s.id === q.get('s'))) choose(q.get('s'), false);
+// ?s=<entry> (as in the letters) or ?sys=<entry> alongside test settings opens that entry.
+const linked = [q.get('sys'), q.get('s')].find(id => id && SYSTEMS.some(s => s.id === id));
+if (linked) choose(linked, false);

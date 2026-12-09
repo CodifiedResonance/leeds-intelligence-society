@@ -4,7 +4,7 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.2';
+export const VERSION = '0.9.3';
 export const CHECKED = '7 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
@@ -55,7 +55,8 @@ export const SOURCES = [
   ['uisce', 'Uisce Éireann', 'Household conservation charge', 'https://water.ie/help/domestic-account/household-conservation-charge'],
   ['cabinet-nov', 'Cabinet Office', 'Government unveils shift towards public control of vital utilities, 25 November 2026', 'https://www.gov.uk/government/news/government-unveils-shift-towards-public-control-of-vital-utilities'],
   ['yw-arfs', 'Yorkshire Water', 'Annual report and financial statements 2026', 'https://www.yorkshirewater.com/media/mwwhpzqn/48947_yw_arfs_2026.pdf'],
-  ['defra-watersure', 'Defra and DWP', 'Over half a million households to get help with water bills, 27 November 2026', 'https://www.gov.uk/government/news/over-half-a-million-households-to-get-help-with-water-bills']
+  ['defra-watersure', 'Defra and DWP', 'Over half a million households to get help with water bills, 27 November 2026', 'https://www.gov.uk/government/news/over-half-a-million-households-to-get-help-with-water-bills'],
+  ['ccw-pr24', 'Consumer Council for Water', 'How much will my water and sewerage bills increase by 2030?', 'https://www.ccw.org.uk/our-work/price-review/how-much-will-my-water-and-sewerage-bills-increase-by-2030/']
 ];
 export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
 
@@ -83,8 +84,10 @@ export const REGISTER = [
   ['Share of homes on a bill-support scheme', '10.25%', 'der', '246,000 of 2.4m homes, Yorkshire Water region', ['yw-arfs']],
   ['Average help per supported household', '£285 a year', 'der', '£70m ÷ 246,000, 2025/26 prices', ['yw-arfs']],
   ['Covered households already on a scheme', '10%', 'ass', 'Adjustable. The regional rate, rounded. Likely higher among water-poor households, and rising as WaterSure widens', ['yw-arfs', 'defra-watersure']],
-  ['Bill growth after 2026/27', '5% a year', 'ass', 'Adjustable. Bills for 2030–35 are not yet set', []],
+  ['Yorkshire Water average bill, 2029/30, before inflation', '£607', 'pub', 'Up 41% on £430 in 2024/25 under Ofwat’s final determination for 2025–30', ['ccw-pr24']],
+  ['Bill growth after 2026/27', '5% a year', 'ass', 'Adjustable. Covers the rest of the price review’s real rise plus inflation to 2029/30; bills for 2030–35 are not yet set', ['ccw-pr24']],
   ['Running and evaluation costs', '3% of credits', 'ass', 'Adjustable', []],
+  ['Allowance above average use', 'Credited up to 136.9 L', 'ass', 'A household is not credited for water it does not use. The model takes average use as the most a covered person uses', ['ea']],
   ['Use responds to price', 'Not modelled', 'ass', 'Higher prices above the allowance would reduce use and shrink the base', []],
   ['Water poverty in Leeds', 'Unknown', 'gap', 'No published local estimate', []],
   ['Share of Leeds homes with a meter', 'Unknown', 'gap', 'Unmetered homes would need a deemed credit', []],
@@ -117,7 +120,9 @@ export function compute(s, yearOverride) {
   const year = yearOverride ?? s.year;
   const f = Math.pow(1 + s.growth / 100, year - 2026);
   const rate = (D.waterPerM3 + D.sewerShare * D.sewerPerM3) * f;
-  const m3PerPerson = s.litres * 365 / 1000;
+  // A free allowance is worth only the water a household uses, so the credit stops at average use.
+  const credited = Math.min(s.litres, D.averageUse);
+  const m3PerPerson = credited * 365 / 1000;
   const perPerson = m3PerPerson * rate;
   const hhSize = D.residents / D.households;
   const share = s.scope === 'all' ? 1 : s.scope === 'p3' ? D.atRiskRate : D.povertyRate;
@@ -129,7 +134,7 @@ export function compute(s, yearOverride) {
   // Existing help (WaterSure, WaterSupport) stays; the allowance funds only the balance still due.
   const helpPerHousehold = Math.min(D.supportValue / D.supported * f, perPerson * hhSize + standing);
   const offset = households * support / 100 * helpPerHousehold;
-  const credits = gross - offset;
+  const credits = Math.max(0, gross - offset);
   const total = credits * (1 + s.admin / 100);
   const grossTotal = gross * (1 + s.admin / 100);
   const perHousehold = perPerson * hhSize + standing;
@@ -139,9 +144,10 @@ export function compute(s, yearOverride) {
   const wsum = s.w.rise + s.w.co + s.w.ex + s.w.loc;
   const n = {};
   for (const k in s.w) n[k] = wsum ? s.w[k] / wsum : 0;
-  const surcharge = base > 0 ? total * n.rise / base : Infinity;
+  // The tariff share has nothing to fall on if the allowance covers average use; issues() flags that case.
+  const surcharge = base > 0 && n.rise > 0 ? total * n.rise / base : 0;
   return {
-    year, f, rate, m3PerPerson, perPerson, households, people, standing, total, perHousehold,
+    year, f, rate, credited, capped: s.litres > D.averageUse, m3PerPerson, perPerson, households, people, standing, total, perHousehold,
     grossTotal, offsetTotal: grossTotal - total, helpPerHousehold,
     allBills, shareOfBills: total / allBills, gapClosed: perHousehold / (D.medianGap * f),
     aboveM3, base, n, wsum, surcharge, surchargePct: surcharge / rate,
@@ -167,6 +173,7 @@ export function issues(s, r) {
   const g = [];
   if (r.wsum === 0) g.push(['crit', 'No funder chosen.', 'Set at least one source of money.']);
   if (s.litres < 50) g.push(['crit', 'Below the UN basic-needs range.', 'An allowance under 50 litres per person per day would not meet the commitment.']);
+  if (r.capped) g.push(['info', 'The allowance is above average use.', 'A household is credited only for water it uses, so the model counts at most ' + D.averageUse + ' litres per person a day. Raising the allowance further changes nothing for an average household.']);
   if (r.n.rise > 0 && r.aboveM3 === 0) g.push(['crit', 'No use left to carry the cross-subsidy.', 'The allowance is at or above average use, so higher users cannot pay for it.']);
   else if (r.n.rise > 0 && r.surchargePct > 0.5) g.push(['crit', 'The price above the allowance rises by ' + fmt.pct0(r.surchargePct) + '.', 'That moves costs onto large households and people who need more water for medical reasons. Lower the tariff share or narrow who is covered.']);
   if (r.n.rise > 0) g.push(['warn', 'Needs a change to the charges scheme.', 'Yorkshire Water sets one tariff across its region under the regulator’s rules. We found no precedent for a tariff block that applies only in Leeds.']);
