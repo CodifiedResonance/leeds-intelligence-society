@@ -309,7 +309,7 @@ export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
 export const EXTRA_CITED = [...new Set(SYSTEMS.flatMap(s => s.facts.flatMap(f => f[1]).concat(Object.values(s.basis).flatMap(b => b[1]))))];
 
 export const REGISTER = [
-  ['Systems on the map', String(SYSTEMS.length), 'der', 'Found in published records, council and police papers, regulator reports and press reporting, December 2026', []],
+  ['Systems on the map', (n => `${n} in use, on trial or planned, and ${SYSTEMS.length - n} whose use in Leeds is not confirmed`)(SYSTEMS.filter(x => x.life !== 'unknown').length), 'der', 'Found in published records, council and police papers, regulator reports and press reporting, December 2026', []],
   ['Leeds City Council algorithmic transparency records', '2', 'pub', 'Xylo Core and the Money Information Centre chatbot', ['atrs-xylo', 'atrs-mic']],
   ['Councils requiring suppliers to declare AI use', '18%', 'pub', 'Survey of councils in England', ['lga-supplier']],
   ['Transparency records mandatory for councils', 'No', 'pub', 'Mandatory for central government only', ['atrs-ogp', 'atrs-blog']],
