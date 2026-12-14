@@ -1,7 +1,7 @@
 {
  "paper": "Civic Paper No. 03: The Leeds Review Guarantee",
- "version": "0.9.1",
- "checked": "8 December 2026",
+ "version": "0.9.2",
+ "checked": "14 December 2026",
  "model": "/assets/review/model.js",
  "figures": {
   "map.body.dwp": "3",

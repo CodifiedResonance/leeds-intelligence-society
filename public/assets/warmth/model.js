@@ -4,8 +4,8 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.1';
-export const CHECKED = '8 December 2026';
+export const VERSION = '0.9.2';
+export const CHECKED = '14 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
 export const D = {
@@ -49,6 +49,8 @@ export const SOURCES = [
   ['tdcv', 'Ofgem', 'Review of typical domestic consumption values: decision, 27 May 2026', 'https://www.ofgem.gov.uk/sites/default/files/2026-05/Review%20of%20typical%20domestic%20consumption%20values%20decision.pdf'],
   ['ukhsa', 'UK Health Security Agency', 'UKHSA publishes latest cold mortality monitoring report (winter 2025 to 2026)', 'https://www.gov.uk/government/news/ukhsa-publishes-latest-cold-mortality-monitoring-report'],
   ['debt', 'DESNZ and Ofgem', 'Energy debt circuit breaker: our joint strategy for domestic energy debt, 28 October 2026', 'https://www.gov.uk/government/publications/energy-debt-circuit-breaker-a-strategy-for-domestic-energy-debt/energy-debt-circuit-breaker-our-joint-strategy-for-domestic-energy-debt'],
+  ['ofgem-debt', 'Ofgem', 'Debt and arrears indicators', 'https://www.ofgem.gov.uk/publications/debt-and-arrears-indicators'],
+  ['budget-2026', 'HM Treasury', 'Budget 2026, 28 October 2026', 'https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html'],
   ['ofgem-drs', 'Ofgem', 'New ‘circuit breaker’ strategy launched to help households get out of energy debt', 'https://www.ofgem.gov.uk/press-release/new-circuit-breaker-strategy-launched-help-households-get-out-energy-debt'],
   ['fp-2026', 'Department for Energy Security and Net Zero', 'Annual fuel poverty statistics in England, 2026 (2025 data)', 'https://assets.publishing.service.gov.uk/media/6a733816201b38b4dc3c2854/2026-fuel-poverty-statistics-report.pdf'],
   ['fp-fact', 'Department for Energy Security and Net Zero', 'Factsheet: 2026 fuel poverty statistics publication', 'https://assets.publishing.service.gov.uk/media/69c3b0ec380a2a73a7cf9e35/Factsheet__2026_Fuel_Poverty_Statistics_Publication_.pdf'],
@@ -88,7 +90,7 @@ export const REGISTER = [
   ['2025 price level', '£1,766', 'der', 'Average of the four 2025 Direct Debit caps: £1,738, £1,849, £1,720, £1,755', ['ofgem-q2-25', 'ofgem-q4-25']],
   ['Typical use before July 2026', '2,700 kWh electricity, 11,500 kWh gas', 'pub', 'Ofgem’s former typical use, on which the 2025 caps were set', ['tdcv']],
   ['January–March 2027 rates', 'Electricity 32.69p/kWh, 54.77p/day; gas 10.96p/kWh, 29.65p/day', 'pub', 'Direct Debit, Great Britain average', ['ofgem-rates']],
-  ['October–December 2026 rates', 'Electricity 26.32p/kWh, 54.83p/day; gas 7.97p/kWh, 29.68p/day', 'pub', 'Direct Debit, Great Britain average. No VAT on electricity from 1 October 2026 to 31 March 2027', ['ofgem-oct']],
+  ['October–December 2026 rates', 'Electricity 26.32p/kWh, 54.83p/day; gas 7.97p/kWh, 29.68p/day', 'pub', 'Direct Debit, Great Britain average. No VAT on electricity from 1 October 2026; the Budget of 28 October 2026 extended this to 1 July 2027', ['ofgem-oct', 'budget-2026']],
   ['Cost to reach band C', 'D £6,002; E £12,430; F/G £17,354', 'pub', 'Average per home, English Housing Survey 2024', ['ehs']],
   ['NHS saving a year per home brought to band C', 'D £73; E £208; F/G £445', 'pub', 'Modelled saving, used by the Chartered Institute of Housing', ['cih']],
   ['Warm Home Discount reach', 'c.6m homes, of which c.1.8m fuel poor', 'pub', 'Winter 2025/26', ['whd', 'whd-fp']],

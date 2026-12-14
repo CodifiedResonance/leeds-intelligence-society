@@ -1,7 +1,7 @@
 {
  "paper": "Civic Paper No. 01: The Leeds Water Guarantee",
  "version": "0.9.3",
- "checked": "7 December 2026",
+ "checked": "14 December 2026",
  "model": "/assets/water/model.js",
  "figures": {
   "a.co": "£2.9m",

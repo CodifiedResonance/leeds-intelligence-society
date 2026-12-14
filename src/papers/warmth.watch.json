@@ -6,7 +6,7 @@
   "claims": [
     {
       "id": "price-cap",
-      "claim": "The price cap for 1 January to 31 March 2027 is £2,166 (Direct Debit, typical use), up 26% from £1,723. Rates: electricity 32.69p/kWh and 54.77p/day; gas 10.96p/kWh and 29.65p/day. Ofgem attributes the rise to conflict in the Middle East roughly tripling wholesale gas prices. There is no VAT on household electricity from 1 October 2026 to 31 March 2027.",
+      "claim": "The price cap for 1 January to 31 March 2027 is £2,166 (Direct Debit, typical use), up 26% from £1,723. Rates: electricity 32.69p/kWh and 54.77p/day; gas 10.96p/kWh and 29.65p/day. Ofgem attributes the rise to conflict in the Middle East roughly tripling wholesale gas prices. There is no VAT on household electricity from 1 October 2026; the Budget of 28 October 2026 extended this to 1 July 2027.",
       "where": [
         "Summary",
         "paras 1.2, 3.3, 3.4, A.1",
@@ -16,15 +16,16 @@
       "sources": [
         "ofgem-jan",
         "ofgem-rates",
-        "ofgem-oct"
+        "ofgem-oct",
+        "budget-2026"
       ],
-      "check": "Has Ofgem announced the next cap (April to June 2027, due in late February 2027)? If so: add the new period to PRICES in model.js with its Direct Debit unit rates and standing charges, set CURRENT to it, add a row to Table 1 and the register, update the cap figures and 'January' wording in the summary and Parts 1, 3 and 5, and rebuild. VAT on household electricity is due to return on 1 April 2027: check whether that has changed, and that the new rates include it if it returns. Every figure in the paper moves, so this goes to a branch.",
+      "check": "Has Ofgem announced the next cap (April to June 2027, due in late February 2027)? If so: add the new period to PRICES in model.js with its Direct Debit unit rates and standing charges, set CURRENT to it, add a row to Table 1 and the register, update the cap figures and 'January' wording in the summary and Parts 1, 3 and 5, and rebuild. VAT on household electricity is due to return on 1 July 2027 (Budget 2026): check whether that has changed. The April–June 2027 rates should not include VAT on electricity; the July–September 2027 rates should, if it returns. Every figure in the paper moves, so this goes to a branch.",
       "mode": "review",
       "inputs": [
         "PRICES",
         "CURRENT"
       ],
-      "next": "2027-02-25 (about): Ofgem announces the April–June 2027 cap; electricity VAT is due to return on 1 April 2027"
+      "next": "2027-02-25 (about): Ofgem announces the April–June 2027 cap; electricity VAT is due to return on 1 July 2027"
     },
     {
       "id": "typical-use",
@@ -130,14 +131,15 @@
     },
     {
       "id": "energy-debt",
-      "claim": "Household energy debt and arrears in Great Britain reached £5bn in Q2 2026, three times the 2021 level; Ofgem plans a one-off Debt Relief Scheme for 2022–24 debt totalling £2.47bn.",
+      "claim": "Household energy debt and arrears in Great Britain reached £5bn in Q2 2026, three times the 2021 level, and £5.08bn in Q3 2026; Ofgem plans a one-off Debt Relief Scheme for 2022–24 debt totalling £2.47bn, due to launch in spring 2027.",
       "where": [
         "Summary",
         "para 1.4"
       ],
       "sources": [
         "debt",
-        "ofgem-drs"
+        "ofgem-drs",
+        "ofgem-debt"
       ],
       "check": "Has Ofgem published a newer quarterly debt figure? Has the Debt Relief Scheme opened, and on what terms? Update the figure and status.",
       "mode": "auto"

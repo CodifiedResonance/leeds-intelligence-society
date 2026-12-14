@@ -2,6 +2,44 @@
 
 Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 
+## 14 December 2026
+
+- All three papers checked: 47 claims. Published on `main`: No. 02 version 0.9.2 and No. 03 version 0.9.2 (status changes only, no figure moved). No. 01 stays at version 0.9.3; only the "Facts checked" date moved. Changes for the author are on `fact-watch/2026-12-14`.
+
+### No. 01, The Leeds Water Guarantee (17 claims)
+
+- water-bill: unchanged. Not introduced; still expected in 2027. Water Magazine (7 December 2026) reports the Environment Secretary telling the EFRA Committee on 1 December that the bill "will be done when it is finished" (https://www.watermagazine.co.uk/2026/12/07/government-water-reform-bill-delayed-until-2027-as-proposals-are-strengthened/). The transcript was not found.
+- ten-year-plan: unchanged. Not published. Press reports still name 17 December; not confirmed by a primary source.
+- national-social-tariff, regulator, price-review: unchanged. Dame Angela Eagle is still Environment Secretary.
+- regional-councils: unchanged. The gov.uk release still says proposals are due "by the end of the year". No West Yorkshire submission found. This is the last run before 31 December: Decision 1 needs rewording after it.
+- kelda-ownership: unchanged. Ofwat is consulting on the change of ownership (closes 31 December 2026, https://consult.ofwat.gov.uk/consultations/change-of-ownership-for-yorkshire-water/); it confirms 42% EQT, 42% GIC, 16% TCorp.
+- office-holders, tariffs, average-bill, water-poverty, social-tariff-count, average-use, yw-bill-support, leeds-households: unchanged.
+- yw-pr24: unchanged. Ofwat's in-period determinations for 2025/26 are due by 15 December 2026 and could lower 2027/28 bills slightly; check next week against the 5% growth assumption.
+
+### No. 02, The Leeds Warmth Guarantee (14 claims)
+
+- price-cap: changed (date only, published). The cap and rates are unchanged, but VAT on household electricity now stays at zero until 1 July 2027, not 31 March: Budget 2026, 28 October 2026, Table 6.1, "Cut VAT on domestic electricity from 5% to 0% from 1 October 2026 to 1 July 2027" (https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html). Ofgem's summary for January–March 2027 agrees. The evidence register note and the watch claim are corrected; no figure moves. The April–June 2027 cap should not include VAT on electricity.
+- energy-debt: changed (auto). Ofgem: "Between Q2 2026 and Q3 2026, combined debt and arrears rose by 1.2%, from £5.02bn to £5.08bn" (https://www.ofgem.gov.uk/publications/debt-and-arrears-indicators). Added to para 1.4. The Debt Relief Scheme is still due to launch in spring 2027.
+- warm-homes-plan: changed (review). Budget 2026, section 5.4: "The government will also save £1 billion capital grant from the Warm Homes Plan (WHP). The majority of WHP funding for low-income households and social housing, delivered by mayors and councils, is protected." Whether the £5bn for low-income homes is reduced is not stated. On the review branch; no figure moves.
+- electricity-margins: uncertain, no change. News reports describe several NESO electricity margin notices since late November, which NESO called routine and "not a warning of power cuts". NESO's own notices were not read. No capacity market notice found.
+- household-energy-payment: unchanged. HM Treasury's factsheet (25 November 2026) says payments start from 4 January 2027 to "over 20 million households"; the paper says "up to 20 million". Update the tense after 4 January.
+- typical-use, warm-home-discount, fuel-poverty-national, upgrade-costs, cold-deaths, health-precedent, leeds-households: unchanged.
+- fuel-poverty-leeds: unchanged. The Leeds 11.1% could not be re-read from the ONS page this run.
+- warm-homes-local-grant: uncertain. The source page could not be fetched; no new Leeds allocation found.
+
+### No. 03, The Leeds Review Guarantee (17 claims)
+
+- ico-guidance: changed (auto). The ICO published its final automated decision-making guidance in December 2026 and "we're aiming to go out for consultation in spring 2027" on the AI and ADM code of practice (https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/ai-and-biometrics-strategy-update-december-2026/, 9 December 2026). Para 4.3 updated. The final text has not been compared with the draft quoted in para 4.3; check by hand.
+- police-frt and pnd-algorithm: changed (review). Home Office, 4 November 2026, updated 13 November (https://www.gov.uk/government/news/stronger-laws-for-police-using-facial-recognition-technology): a new law, an independent regulator, a statutory code of practice and independent bias testing by age, gender and race; and a new retrospective facial recognition algorithm, independently tested, available to forces from next year. No test results are linked. West Yorkshire Police's own release of 11 November 2026 confirms 113 arrests. On the review branch.
+- dwp-models: changed (review). DWP's effectiveness assessment for 2025/26 (published 9 July 2026, updated 3 December 2026): 1.3 million advances worth £700 million; the model "is not working as effectively as it could" for non-UK nationals, couples and some age groups. Housing Benefit circular A2/2026 says the file keeps a risk score for every claim and DWP assumes every council takes part unless it gives exceptional reasons; its annex lists Leeds City Council (4,186; £126,124.18; column headings not read). On the review branch.
+- nhs-leeds: uncertain. National Health Executive (28 October 2026) reports a planned phased roll-out of ambient voice notes across the LGI emergency department; no Leeds Teaching Hospitals source found.
+- social-care-notes: uncertain. Leads not yet read: a Leeds for Learning item on Microsoft Copilot in social care meetings, Leeds Children's Services AI practice guidance (January 2026), and a council slide deck on an in-house transcription tool for adult social care. These could move the `notes` entry off "not known".
+- map-sweep: candidates, none verified: a Leeds City Council contract with BeeBot AI (October 2026, aggregator only); DWP's Universal Credit Targeted Case Review model (Independent, 18 November 2026); an AI pilot at Leeds Community Healthcare and Leeds and York Partnership (HTN, 24 September 2026); a Leeds Teaching Hospitals cancer diagnosis AI (20 November 2026).
+- leeds-records: uncertain. The gov.uk API query could not be run; search shows only the two known records.
+- atrs-mandate, adm-law, pmb, daat, jiec, computer-evidence, police-asvat, council-systems, supplier-ai: unchanged.
+
+- Next dates to watch: Ofwat in-period determinations (15 December); 10-year plan (reported for 17 December); 31 December deadline for regional water council proposals (Decision 1 in No. 01 needs rewording after it); Household Energy Payment from 4 January 2027; Yorkshire Water charges and Water UK averages for 2027/28 (February–March 2027); April–June 2027 price cap (about 25 February); ICO consultation on the AI and ADM code (spring 2027); electricity VAT due to return 1 July 2027.
+
 ## 8 December 2026 (baseline, No. 03)
 
 - Civic Paper No. 03, *The Leeds Review Guarantee*, version 0.9, adapted from CH-002 (Codified Resonance). All claims checked by hand at publication; 13 claims added to `src/papers/review.watch.json`. The map holds 16 systems (15 confirmed, 1 not known).

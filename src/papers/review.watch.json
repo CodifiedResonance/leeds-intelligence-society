@@ -61,7 +61,7 @@
     },
     {
       "id": "ico-guidance",
-      "claim": "The ICO consulted on updated automated decision-making guidance (closed 29 May 2026); the final guidance had not been published when checked. SI 2026/425 (in force 12 May 2026) requires the Commissioner to prepare a statutory code of practice on AI and automated decision-making.",
+      "claim": "The ICO consulted on updated automated decision-making guidance (closed 29 May 2026) and published its final guidance in December 2026. SI 2026/425 (in force 12 May 2026) requires the Commissioner to prepare a statutory code of practice on AI and automated decision-making; the ICO aims to consult on it in spring 2027.",
       "where": [
         "para 4.3",
         "Table 4",
@@ -71,10 +71,12 @@
         "ico-consult",
         "ico-ia",
         "bs-ico",
-        "si-425"
+        "si-425",
+        "ico-strat"
       ],
-      "check": "Has the final ADM guidance been published? Has a draft or final statutory code of practice on AI and ADM been published or consulted on, and does it address reviewer capacity?",
-      "mode": "auto"
+      "check": "Has a draft statutory code of practice on AI and ADM been published or consulted on (aimed for spring 2027), and does it address reviewer capacity? Does the final ADM guidance differ from the draft on what meaningful human involvement requires (para 4.3)?",
+      "mode": "auto",
+      "next": "2027-03 (about): the ICO aims to consult on the AI and ADM code of practice in spring 2027"
     },
     {
       "id": "pmb",

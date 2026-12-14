@@ -5,8 +5,8 @@
   the map page (/review/model/) and the check script (scripts/check-papers.mjs).
 */
 
-export const VERSION = '0.9.1';
-export const CHECKED = '8 December 2026';
+export const VERSION = '0.9.2';
+export const CHECKED = '14 December 2026';
 
 /* What the public record shows for each system. y = shown, p = partly shown, n = not found, u = system not confirmed. */
 export const STATES = { y: 'Shown publicly', p: 'Partly shown', n: 'Not found', u: 'Not known if in use' };
@@ -250,6 +250,7 @@ export const SOURCES = [
   ['mishcon', 'Mishcon de Reya', 'Data protection and electronic privacy reform: what’s hot and what’s not', 'https://www.mishcon.com/news/data-protection-and-electronic-privacy-reform-whats-hot-and-whats-not'],
   ['ico-ia', 'Information Commissioner’s Office', 'Update to automated decision-making guidance: draft impact assessment, March 2026', 'https://ico.org.uk/media2/bbzdvqqy/adm-impact-assessment.pdf'],
   ['ico-consult', 'Information Commissioner’s Office', 'Consultation on draft guidance about automated decision-making, including profiling', 'https://ico.org.uk/about-the-ico/ico-and-stakeholder-consultations/2026/03/ico-consultation-on-the-draft-guidance-about-automated-decision-making-including-profiling/'],
+  ['ico-strat', 'Information Commissioner’s Office', 'AI and biometrics strategy update, December 2026', 'https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/ai-and-biometrics-strategy-update-december-2026/'],
   ['bs-ico', 'Burges Salmon', 'Automated decision-making: ICO consults on new guidance following DUAA reforms', 'https://burges-salmon.com/articles/102mruj/automated-decision-making-ico-consults-on-new-guidance-following-duaa-reforms/'],
   ['si-425', 'legislation.gov.uk', 'Data Protection Act 2018 (Code of Practice on Artificial Intelligence and Automated Decision-Making) Regulations 2026', 'https://legislation.gov.uk/uksi/2026/425'],
   ['atrs-ogp', 'Open Government Partnership', 'United Kingdom digital governance story', 'https://www.opengovpartnership.org/united-kingdom-digital-governance-story/'],
