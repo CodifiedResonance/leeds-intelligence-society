@@ -146,7 +146,7 @@
     },
     {
       "id": "warm-homes-plan",
-      "claim": "The Warm Homes Plan (January 2026) commits £15bn of public investment, including £5bn for low-income households, and aims to lift up to 1 million households out of fuel poverty by 2030.",
+      "claim": "The Warm Homes Plan (January 2026) commits £15bn of public investment, including £5bn for low-income households, and aims to lift up to 1 million households out of fuel poverty by 2030. The Budget of 28 October 2026 saves £1bn of capital grant from the plan and says most low-income and social housing funding is protected.",
       "where": [
         "para 6.1",
         "Decision 2",
@@ -154,7 +154,8 @@
         "model issues()"
       ],
       "sources": [
-        "whp"
+        "whp",
+        "budget-2026"
       ],
       "check": "Has the funding, the low-income share or the target changed, for example at a Budget or Spending Review? A change alters the Leeds proportional-share figure.",
       "mode": "review",

@@ -4,7 +4,7 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.2';
+export const VERSION = '0.9.3';
 export const CHECKED = '14 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
@@ -95,7 +95,7 @@ export const REGISTER = [
   ['NHS saving a year per home brought to band C', 'D £73; E £208; F/G £445', 'pub', 'Modelled saving, used by the Chartered Institute of Housing', ['cih']],
   ['Warm Home Discount reach', 'c.6m homes, of which c.1.8m fuel poor', 'pub', 'Winter 2025/26', ['whd', 'whd-fp']],
   ['Share of benefit-based payments reaching fuel-poor homes', 'c.30%', 'der', '1.8m of 6m Warm Home Discount recipients', ['whd-fp']],
-  ['Warm Homes Plan, low-income funding', '£5bn', 'pub', 'Part of £15bn; aims to lift up to 1m households out of fuel poverty by 2030', ['whp']],
+  ['Warm Homes Plan, low-income funding', '£5bn', 'pub', 'Part of £15bn; aims to lift up to 1m households out of fuel poverty by 2030. The Budget of 28 October 2026 saves £1bn of capital grant from the plan and says most low-income and social housing funding is protected', ['whp', 'budget-2026']],
   ['Warm Homes: Local Grant for Leeds', '£5,963,439', 'pub', 'Allocated March 2025', ['whlg']],
   ['The gap moves in proportion to prices', 'Assumed', 'ass', 'The gap is the extra cost of heating an inefficient home, so it scales with unit prices. Annex A', []],
   ['Number of fuel-poor households', 'Held at the chosen rate', 'ass', 'In reality higher prices push more households below the line. Not modelled', []],

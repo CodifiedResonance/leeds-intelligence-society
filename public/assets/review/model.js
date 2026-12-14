@@ -5,7 +5,7 @@
   the map page (/review/model/) and the check script (scripts/check-papers.mjs).
 */
 
-export const VERSION = '0.9.2';
+export const VERSION = '0.9.3';
 export const CHECKED = '14 December 2026';
 
 /* What the public record shows for each system. y = shown, p = partly shown, n = not found, u = system not confirmed. */
@@ -101,7 +101,7 @@ export const SYSTEMS = [
     }),
   S('ucadv', 'Universal Credit advances model', 'dwp', 'Benefits', 'flags', 'live',
     'A machine-learning model risk-scores requests for Universal Credit advance payments before payment. High-risk requests go to a DWP agent.',
-    [['DWP made 1.4 million advances worth £0.8 billion in 2024/25.', ['dwp-fair']], ['About 7,000 requests flagged by the model were rejected after review over three years, saving under £5 million.', ['csw']], ['An earlier fairness analysis found the model was selecting people from some groups more than others.', ['cw-dwp']], ['The Independent Monitoring Authority looked into concerns about the model and took no further action.', ['ima']]],
+    [['DWP made 1.3 million advances worth £700 million in 2025/26.', ['dwp-eff']], ['DWP’s assessment for 2025/26 says the model is not working as effectively as it could for non-UK nationals and couples.', ['dwp-eff']], ['About 7,000 requests flagged by the model were rejected after review over three years, saving under £5 million.', ['csw']], ['An earlier fairness analysis found the model was selecting people from some groups more than others.', ['cw-dwp']], ['The Independent Monitoring Authority looked into concerns about the model and took no further action.', ['ima']]],
     R('ypyypypp'), {
       rec: ['DWP has published an algorithmic transparency record for the model.', ['dwp-atrs']],
       own: ['The record names the head of the Integrated Risk and Intelligence Service as owner, but gives no contact.', ['dwp-atrs']],
@@ -114,7 +114,7 @@ export const SYSTEMS = [
     }),
   S('hbaa', 'Housing Benefit risk scores', 'dwp', 'Benefits', 'prioritises', 'live',
     'DWP gives each housing benefit claim a risk score and sends lists of flagged claims to councils for review.',
-    [['About 33,200 Leeds households claimed housing benefit in September 2022.', ['obs-hb']], ['We found no public statement on whether Leeds takes part.', []]],
+    [['About 33,200 Leeds households claimed housing benefit in September 2022.', ['obs-hb']], ['DWP assumes every council takes part unless it gives exceptional reasons; its circular for 2026/27 lists Leeds City Council in an annex. We found no statement from the council.', ['hbaa-circ']]],
     R('pnypnnnn'), {
       rec: ['Described in a DWP circular to councils and in legal commentary; there is no transparency record.', ['hbaa']],
       role: ['DWP gives every housing benefit claim a risk score and sends lists of flagged claims to councils.', ['hbaa']],
@@ -132,7 +132,7 @@ export const SYSTEMS = [
     }),
   S('rfr', 'Retrospective facial recognition', 'wyp', 'Policing', 'flags', 'live',
     'Trained operators search a still image against the Police National Database. The algorithm lists the most similar faces.',
-    [['The Police National Database holds over 16.5 million facial records.', ['post-frt']], ['At a lower setting, the false positive rate was 0.04% for white subjects, 4% for Asian and 5.5% for black subjects.', ['ms-lfr']], ['The Information Commissioner said it learned of this historical bias only in December 2025.', ['ico-npl']], ['The Home Office says no decision is made by the algorithm alone.', ['npl']], ['West Yorkshire Police has used this tool; the Information Commissioner’s audit gave the force “reasonable” assurance.', ['jiec-fr', 'bu-ico']]],
+    [['The Police National Database holds over 16.5 million facial records.', ['post-frt']], ['At a lower setting, the false positive rate was 0.04% for white subjects, 4% for Asian and 5.5% for black subjects.', ['ms-lfr']], ['The Information Commissioner said it learned of this historical bias only in December 2025.', ['ico-npl']], ['In November 2026 the Home Office said a new algorithm had been independently tested and would be available to forces from 2027; it did not publish the results.', ['ho-frt']], ['The Home Office says no decision is made by the algorithm alone.', ['npl']], ['West Yorkshire Police has used this tool; the Information Commissioner’s audit gave the force “reasonable” assurance.', ['jiec-fr', 'bu-ico']]],
     R('ypypnyny'), {
       rec: ['The Home Office and Parliament’s science office describe the database search and how results are used.', ['npl', 'post-frt']],
       own: ['The Home Office provides the search with police chiefs; no responsible post is named.', ['npl']],
@@ -275,6 +275,9 @@ export const SOURCES = [
   ['csw', 'Civil Service World', 'What is the cost of DWP’s UC anti-fraud algorithm?', 'https://www.civilserviceworld.com/news/article/what-is-the-cost-of-dwps-uc-antifraud-algorithm'],
   ['cw-dwp', 'Computer Weekly', 'DWP “fairness analysis” reveals bias in AI fraud detection system', 'https://www.computerweekly.com/news/366616983/DWP-fairness-analysis-reveals-bias-in-AI-fraud-detection-system'],
   ['ima', 'Independent Monitoring Authority', 'DWP’s fraud investigations, risk reviews and suspensions of Universal Credit, 6 August 2026', 'https://ima-citizensrights.org.uk/?p=10832'],
+  ['dwp-eff', 'Department for Work and Pensions', 'Effectiveness assessment of the Universal Credit advances model, 1 April 2025 to 31 March 2026', 'https://www.gov.uk/government/publications/effectiveness-assessment-including-statistical-analysis-of-the-universal-credit-advances-machine-learning-model-1-april-2025-to-31-march-2026/effectiveness-assessment-of-universal-credit-advances-model'],
+  ['hbaa-circ', 'Department for Work and Pensions', 'Housing Benefit circular A2/2026: award accuracy initiative for the year ending March 2027', 'https://www.gov.uk/government/publications/housing-benefit-adjudication-circulars-2026/a22026-housing-benefit-award-accuracy-initiative-for-the-financial-year-ending-march-2027'],
+  ['ho-frt', 'Home Office', 'Stronger laws for police using facial recognition technology, 4 November 2026', 'https://www.gov.uk/government/news/stronger-laws-for-police-using-facial-recognition-technology'],
   ['hbaa', 'Counsel', 'Good decision-making: AI and ADM in welfare benefits', 'https://www.counselmagazine.co.uk/articles/good-decision-making-ai-adm-in-welfare-benefits'],
   ['obs-hb', 'Leeds Observatory', 'Leeds poverty fact book: housing benefit and council tax support', 'https://observatory.leeds.gov.uk/leeds-poverty-fact-book/section-5-welfare-benefits-and-universal-credit/'],
   ['ms-lfr', 'Morning Star', 'Tests reveal racial bias in police facial recognition technology', 'https://www.morningstaronline.co.uk/node/244520'],
@@ -321,7 +324,7 @@ export const REGISTER = [
   ['Minutes a genuine review needs', '20', 'ass', 'Review capacity test default. Adjustable, and different for every system', []],
   ['System error rate among flagged cases', '10%', 'ass', 'Review capacity test default. Adjustable', []],
   ['Share of errors a reviewer catches with enough time', '90%', 'ass', 'Review capacity test default. Adjustable', []],
-  ['Whether Leeds takes part in housing benefit risk scoring', 'Unknown', 'gap', 'No public statement found', []],
+  ['Whether Leeds takes part in housing benefit risk scoring', 'DWP assumes so', 'pub', 'DWP assumes every council takes part unless it gives exceptional reasons; the 2026/27 circular lists Leeds City Council in an annex. No statement from the council found', ['hbaa-circ']],
   ['Whether Leeds uses AI note-taking in social care', 'Unknown', 'gap', 'Not published', []],
   ['Caseloads and reviewer numbers for each system', 'Unknown', 'gap', 'Needed to run the review capacity test on real systems', []]
 ];
