@@ -72,6 +72,8 @@ public/<subject>/model/index.html     The model page
 public/<subject>/*.pdf, *.csv         Generated PDF and evidence register
 scripts/<subject>-values.mjs          Turns {{n:…}} keys into figures, and draws the paper's figures
 scripts/papers.json                   The list of papers the build, check and PDF scripts run over
+scripts/responses.json                Every decision sought and map check, with its status; edit it when a reply arrives
+scripts/build-responses.mjs           Builds public/responses/ from it (part of npm run build)
 scripts/test-models.mjs               Tests every model across its inputs: finite results, directions, share links, map evidence
 scripts/check-watch.mjs               Checks every watch list is complete and covers every source behind the model's inputs
 public/<subject>/figures.json         Every figure the paper prints, so a changed input shows as a diff (generated)

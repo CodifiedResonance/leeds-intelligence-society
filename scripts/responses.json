@@ -1,0 +1,147 @@
+{
+  "updated": "2026-12-15",
+  "papers": [
+    {
+      "subject": "review",
+      "note": "On 10 December 2026 six letters asked the bodies on the algorithm map to confirm or correct their entries and to answer the decisions sought. Replies were asked for by 29 January 2027.",
+      "decisions": [
+        {
+          "to": "Leeds City Council",
+          "ask": "Publish a transparency record for every system that affects residents; require suppliers to declare AI use; give each system a review date; set up an independent panel.",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Deputy Mayor for Policing and Crime and the Chief Constable",
+          "ask": "Publish a register of West Yorkshire Police’s algorithmic and biometric tools with their fairness results, and apply the review capacity test before any tool is extended.",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Leeds Teaching Hospitals NHS Trust",
+          "ask": "Publish the list of AI tools in use with patients, with the review each has had.",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Information Commissioner",
+          "ask": "Put a review capacity test into the statutory code of practice on AI and automated decision-making.",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "HM Government (Minister for Artificial Intelligence)",
+          "ask": "Extend mandatory transparency records to councils and police forces, and set out what counts as meaningful human involvement under Article 22D of the UK GDPR.",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        }
+      ],
+      "checks": [
+        {
+          "to": "Leeds City Council",
+          "what": "Five map entries: planning, the money advice chatbot, council tax, bus lane cameras, social care note-taking",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Deputy Mayor for Policing and Crime and the Chief Constable",
+          "what": "Five policing entries: live, retrospective and phone facial recognition; the domestic abuse tool; the anti-social behaviour tool",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Leeds Teaching Hospitals NHS Trust",
+          "what": "AI chest X-ray reading and ambient voice notes",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Yorkshire Ambulance Service NHS Trust",
+          "what": "NHS 111 triage",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Department for Work and Pensions",
+          "what": "National Fraud Initiative matching, the Universal Credit advances model, housing benefit risk scores",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        },
+        {
+          "to": "Information Commissioner",
+          "what": "The Commissioner’s own findings cited on the map",
+          "status": "sent",
+          "sent": "2026-12-10",
+          "due": "2027-01-29"
+        }
+      ]
+    },
+    {
+      "subject": "water",
+      "note": "",
+      "decisions": [
+        {
+          "to": "Mayor of West Yorkshire",
+          "ask": "Name an Essential Water Allowance as a priority in West Yorkshire’s proposal for the Yorkshire regional water council.",
+          "status": "published"
+        },
+        {
+          "to": "Secretary of State for Environment",
+          "ask": "Include a guaranteed essential volume of water among the affordability objectives in the direction to the next price review.",
+          "status": "published"
+        },
+        {
+          "to": "HM Government",
+          "ask": "Give mayors powers over water affordability, and commit the returns from any public stake to essential water first.",
+          "status": "published"
+        },
+        {
+          "to": "Yorkshire Water and a housing partner",
+          "ask": "Agree a 100-home, 12-month pilot that credits charges at source, with independent evaluation and a resident panel.",
+          "status": "published"
+        },
+        {
+          "to": "Leeds City Council",
+          "ask": "Commission a Leeds measure of water poverty, the share of homes with a meter, and the number of renters who pay for water through rent.",
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "subject": "warmth",
+      "note": "",
+      "decisions": [
+        {
+          "to": "Leeds City Council",
+          "ask": "Publish a Leeds warmth gap every quarter, and put the least efficient homes first in every Warm Homes scheme.",
+          "status": "published"
+        },
+        {
+          "to": "Mayor of West Yorkshire",
+          "ask": "Make the case for West Yorkshire’s fair share of the Warm Homes Plan’s funding for low-income homes, spent on the worst homes first.",
+          "status": "published"
+        },
+        {
+          "to": "West Yorkshire Health and Care Partnership",
+          "ask": "Co-fund a 100-home pilot for patients whose health is put at risk by a cold home.",
+          "status": "published"
+        },
+        {
+          "to": "Department for Energy Security and Net Zero",
+          "ask": "Re-run local fuel poverty estimates each time the price cap changes, and let councils match benefits data with energy ratings.",
+          "status": "published"
+        }
+      ]
+    }
+  ]
+}

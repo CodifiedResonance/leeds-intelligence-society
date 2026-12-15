@@ -313,6 +313,36 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* responses page */
+.cover .note{margin-top:18px}
+.rwrap{overflow-x:auto;margin:14px 0 26px}
+.rtab{width:100%;border-collapse:collapse;font:14px/1.5 var(--sans)}
+.rtab th{text-align:left;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 12px 8px 0;border-bottom:2px solid var(--subject)}
+.rtab td{vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.rtab td:first-child{width:auto}
+.rtab td:last-child{width:34%;padding-right:0}
+.rtab td b{font-weight:600}
+.rtab small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.rr{margin-top:8px;font-size:13px}
+.rs{display:inline-block;font:700 9.5px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px}
+.rs.published{background:#eceae2;color:var(--mute)}
+.rs.sent{background:#e4e5f4;color:#3d3f7a}
+.rs.acknowledged,.rs.answered{background:#f1e5c8;color:var(--warn)}
+.rs.acted{background:#dceadf;color:var(--ok)}
+.rs.declined{background:#efdad3;color:var(--crit)}
+.rsum{margin:26px 0 8px}
+.rstats{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rstats li{font:13px/1.4 var(--sans);color:var(--mute)}
+.rstats b{display:block;font:400 34px/1.1 var(--serif);color:var(--ink)}
+@media screen and (max-width:640px){
+  .rstats{grid-template-columns:repeat(2,1fr)}
+  .rtab thead{display:none}
+  .rtab tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .rtab tr:first-child{border-top:2px solid var(--subject)}
+  .rtab td,.rtab td:last-child{display:block;width:auto;padding:0;border:0}
+  .rtab td+td{margin-top:8px}
+  .rtab td:first-child:not(:last-child):has(+td+td){font:700 10px var(--sans);letter-spacing:.12em;color:var(--subject)}
+}
 /* print and PDF: A4, Society footer added by the PDF renderer */
 @page{size:A4;margin:20mm 19mm 22mm}
 @media print{
