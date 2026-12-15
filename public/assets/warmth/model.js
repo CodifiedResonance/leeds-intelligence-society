@@ -4,7 +4,7 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.3';
+export const VERSION = '0.9.4';
 export const CHECKED = '14 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
