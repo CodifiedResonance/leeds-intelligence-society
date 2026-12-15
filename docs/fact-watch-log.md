@@ -5,6 +5,7 @@ Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 ## 14 December 2026
 
 - All three papers checked: 47 claims. Published on `main`: No. 02 version 0.9.2 and No. 03 version 0.9.2 (status changes only, no figure moved). No. 01 stays at version 0.9.3; only the "Facts checked" date moved. Changes for the author are on `fact-watch/2026-12-14`.
+- On 15 December, at the author's request, the branch was merged as No. 02 version 0.9.3 and No. 03 version 0.9.3. For the Warm Homes Plan, the author chose to keep the £5bn for low-income homes in the model and Decision 2, noting the Budget's £1bn saving, until DESNZ publishes a figure for the low-income funding.
 
 ### No. 01, The Leeds Water Guarantee (17 claims)
 
