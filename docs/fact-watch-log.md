@@ -5,6 +5,7 @@ Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 ## 21 December 2026
 
 - All three papers checked: 47 claims. Published on `main`: No. 01 version 0.9.4 and No. 02 version 0.9.5 (status changes only, no figure moved). No. 03 stays at version 0.9.3; only the "Facts checked" date moved. Wording changes to two of No. 01's decisions sought are on `fact-watch/2026-12-21` for the author.
+- Later the same day, at the author's request, the branch was merged as No. 01 version 0.9.5: Decisions 2 and 3, Table 4 step 3, para 5.1 and the responses page now name the Water Industry Statement and the National Water Strategy (2027). No figure changes.
 
 ### No. 01, The Leeds Water Guarantee (17 claims)
 
