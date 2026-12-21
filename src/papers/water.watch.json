@@ -23,17 +23,19 @@
     },
     {
       "id": "ten-year-plan",
-      "claim": "A 10-year plan for Britain, setting out stronger public control of water, is due 'later this year' (said 29 September 2026).",
+      "claim": "The Government's ten-year plan, Hope for Britain, was published on 17 December 2026. Its water technical note says a strengthened Water Bill will be introduced in 2027 (new independent regulator; repeal of the ban on public ownership); failing companies may move to mutual, not-for-profit or public ownership; regional water councils give mayors a central role; a National Water Strategy in 2027 will include a Water Industry Statement, succeeding the strategic policy statement, to inform PR29. No national social tariff.",
       "where": [
         "Table 3",
         "Decision 3"
       ],
       "sources": [
-        "defra-sep"
+        "defra-sep",
+        "plan-dec",
+        "plan-water"
       ],
-      "check": "Has it been published? If so, what does it say about water affordability, social tariffs or local control?",
+      "check": "Has the National Water Strategy or its Water Industry Statement been published, and does it include affordability or essential-volume objectives? Any delivery plan for the ten-year plan's water commitments?",
       "mode": "auto",
-      "next": "2026-12-31: due 'later this year' (said 29 September 2026)"
+      "next": "2027 (no date announced): the National Water Strategy, including the Water Industry Statement"
     },
     {
       "id": "national-social-tariff",
@@ -74,9 +76,10 @@
         "Decision 2"
       ],
       "sources": [
-        "eagle"
+        "eagle",
+        "plan-water"
       ],
-      "check": "Has the Government published its direction or strategic policy statement for the next price review? Does it include affordability or essential-volume objectives? Confirm the post-holder is still Environment Secretary.",
+      "check": "Has the Government published its direction or strategic policy statement for the next price review? Does it include affordability or essential-volume objectives? Confirm the post-holder is still Environment Secretary. From 17 December 2026 the vehicle is the Water Industry Statement in the National Water Strategy (2027), the successor to the strategic policy statement.",
       "mode": "auto"
     },
     {

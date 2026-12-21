@@ -2,6 +2,41 @@
 
 Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 
+## 21 December 2026
+
+- All three papers checked: 47 claims. Published on `main`: No. 01 version 0.9.4 and No. 02 version 0.9.5 (status changes only, no figure moved). No. 03 stays at version 0.9.3; only the "Facts checked" date moved. Wording changes to two of No. 01's decisions sought are on `fact-watch/2026-12-21` for the author.
+
+### No. 01, The Leeds Water Guarantee (17 claims)
+
+- ten-year-plan: changed (auto, published). The plan, *Hope for Britain*, was published on 17 December 2026 (https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control). Its water technical note (https://www.gov.uk/government/publications/10-year-plan-for-britain-water-background-technical-note/10-year-plan-for-britain-water-background-technical-note): "a strengthened Water Bill will be introduced next year"; a new independent water regulator; "repeal the ban on public ownership of water companies"; companies that fail a recovery plan move to "a mutual, not-for-profit, or public ownership model"; regional water councils "give Mayors and strategic authorities a central role in shaping regional water priorities and investment"; "We will transform the Consumer Council for Water into a new Water Watchdog"; "a new National Water Strategy (NWS) in 2027" including a Water Industry Statement as the successor to the strategic policy statement, to inform PR29. No social tariff is mentioned. Added a 17 December row to Table 3 and sources `plan-dec` and `plan-water`. Decision 3 still names "the 10-year plan" as a future route and Decision 2 names "the Government's direction to the next price review"; rewording both is on the review branch.
+- water-bill: unchanged. Not introduced; the technical note confirms 2027. Tim Farron's Water Regulation (No. 2) Bill and Ben Maguire's Water Company Executives (Repeat Environmental Offences) Bill are private members' bills, both set for Commons second reading on 19 March 2027 (Water Magazine, 7 December 2026).
+- price-review: unchanged as a fact (no direction issued). Dame Angela Eagle is still Environment Secretary. The watch claim now records that the Water Industry Statement (2027) is the planned vehicle.
+- regional-councils: unchanged. The gov.uk release still says proposals are due "by the end of the year"; the technical note gives no deadline. No West Yorkshire submission found. Next week's run (28 December) is still before 31 December; the run on 4 January must treat the deadline as passed.
+- yw-pr24: unchanged path, noted. Ofwat's final in-period decisions (15 December 2026) take £73.9m off Yorkshire Water's allowed revenue in 2027/28 for missed 2025/26 targets, about £27 on the average bill, the largest reduction that year (Smart Water Magazine, 16 December 2026, reporting https://www.ofwat.gov.uk/water-sector-showing-early-progress-on-38bn-of-upgrades-with-extra-funding-confirmed-for-further-improvements/, which could not be opened). Yorkshire Water also gets £34.4m through the Cost Change Process. Ofwat says final average bills from April 2027 come in the new year. This is a one-year adjustment, not a change to the 2025–30 path, so the 5% growth assumption stands; check it against the 2027/28 charges in February–March.
+- national-social-tariff: unchanged. No national tariff; the ten-year plan mentions only "affordability support" and WaterSure.
+- regulator: unchanged. Ofwat still operating; the new regulator is unnamed.
+- kelda-ownership: unchanged. Ofwat's change-of-ownership consultation closes 31 December 2026.
+- office-holders, tariffs, average-bill, water-poverty, social-tariff-count, average-use, yw-bill-support, leeds-households: unchanged.
+
+### No. 02, The Leeds Warmth Guarantee (14 claims)
+
+- energy-debt: changed (auto, published). Ofgem's Debt Relief Scheme: second statutory consultation, 15 December 2026, closes 29 January 2027 (https://www.ofgem.gov.uk/sites/default/files/2026-12/DRS-statcon2-V1.2.pdf): eligibility widened beyond means-tested benefits to disability benefits and the state pension; single phase; still working toward "delivery of the DRS in spring 2027". Added to para 1.4 with source `ofgem-drs2`. No newer quarterly debt figure (Q3 2026, £5.08bn, is still the latest).
+- electricity-margins: uncertain, no change. Further NESO electricity margin notices on 7 and 8 December, all cancelled (UK Grid News tracker); no capacity market notice found. NESO's own notices were not read.
+- household-energy-payment: unchanged. Payments start 4 January 2027; update the tense after that.
+- warm-homes-plan: unchanged. No new DESNZ figure for low-income funding.
+- price-cap, typical-use, fuel-poverty-national, fuel-poverty-leeds, warm-home-discount, warm-homes-local-grant, upgrade-costs, cold-deaths, health-precedent, leeds-households: unchanged.
+
+### No. 03, The Leeds Review Guarantee (17 claims)
+
+- leeds-records: uncertain. The gov.uk API query could not be run (fetch not permitted this run); searches found only the two known Leeds records.
+- ico-guidance: unchanged. No draft code of practice yet; consultation still aimed for spring 2027.
+- police-frt, pnd-algorithm: unchanged. No new West Yorkshire Police figures, no bill for the promised facial recognition law, and no test results for the new algorithm.
+- social-care-notes, nhs-leeds: uncertain, no change. No new Leeds source found.
+- map-sweep: no new system verified.
+- atrs-mandate, adm-law, pmb, daat, dwp-models, council-systems, computer-evidence, jiec, police-asvat, supplier-ai: unchanged.
+
+- Next dates to watch: 31 December 2026 deadline for regional water council proposals (Decision 1 in No. 01 needs rewording from the 4 January run); Ofwat's Kelda ownership consultation closes 31 December; Household Energy Payment from 4 January 2027; Ofgem's Debt Relief Scheme consultation closes 29 January 2027; Yorkshire Water charges and Water UK averages for 2027/28 (February–March 2027); April–June 2027 price cap (about 25 February); Water bills from private members, second reading 19 March 2027; ICO consultation on the AI and ADM code (spring 2027); National Water Strategy (2027).
+
 ## 14 December 2026
 
 - All three papers checked: 47 claims. Published on `main`: No. 02 version 0.9.2 and No. 03 version 0.9.2 (status changes only, no figure moved). No. 01 stays at version 0.9.3; only the "Facts checked" date moved. Changes for the author are on `fact-watch/2026-12-14`.

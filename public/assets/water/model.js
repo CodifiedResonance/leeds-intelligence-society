@@ -4,8 +4,8 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.3';
-export const CHECKED = '14 December 2026';
+export const VERSION = '0.9.4';
+export const CHECKED = '21 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
 export const D = {
@@ -56,7 +56,9 @@ export const SOURCES = [
   ['cabinet-nov', 'Cabinet Office', 'Government unveils shift towards public control of vital utilities, 25 November 2026', 'https://www.gov.uk/government/news/government-unveils-shift-towards-public-control-of-vital-utilities'],
   ['yw-arfs', 'Yorkshire Water', 'Annual report and financial statements 2026', 'https://www.yorkshirewater.com/media/mwwhpzqn/48947_yw_arfs_2026.pdf'],
   ['defra-watersure', 'Defra and DWP', 'Over half a million households to get help with water bills, 27 November 2026', 'https://www.gov.uk/government/news/over-half-a-million-households-to-get-help-with-water-bills'],
-  ['ccw-pr24', 'Consumer Council for Water', 'How much will my water and sewerage bills increase by 2030?', 'https://www.ccw.org.uk/our-work/price-review/how-much-will-my-water-and-sewerage-bills-increase-by-2030/']
+  ['ccw-pr24', 'Consumer Council for Water', 'How much will my water and sewerage bills increase by 2030?', 'https://www.ccw.org.uk/our-work/price-review/how-much-will-my-water-and-sewerage-bills-increase-by-2030/'],
+  ['plan-dec', 'Prime Minister’s Office', 'Prime Minister launches Hope for Britain: a ten-year plan to put people and places back in control, 17 December 2026', 'https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control'],
+  ['plan-water', 'HM Government', '10-year plan for Britain: water background technical note, 17 December 2026', 'https://www.gov.uk/government/publications/10-year-plan-for-britain-water-background-technical-note/10-year-plan-for-britain-water-background-technical-note']
 ];
 export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
 

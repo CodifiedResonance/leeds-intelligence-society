@@ -131,7 +131,7 @@
     },
     {
       "id": "energy-debt",
-      "claim": "Household energy debt and arrears in Great Britain reached £5bn in Q2 2026, three times the 2021 level, and £5.08bn in Q3 2026; Ofgem plans a one-off Debt Relief Scheme for 2022–24 debt totalling £2.47bn, due to launch in spring 2027.",
+      "claim": "Household energy debt and arrears in Great Britain reached £5bn in Q2 2026, three times the 2021 level, and £5.08bn in Q3 2026; Ofgem plans a one-off Debt Relief Scheme for 2022–24 debt totalling £2.47bn, due to launch in spring 2027. On 15 December 2026 Ofgem's second statutory consultation proposed widening eligibility to people on disability benefits or the state pension; it closes 29 January 2027 and still aims for spring 2027.",
       "where": [
         "Summary",
         "para 1.4"
@@ -139,10 +139,12 @@
       "sources": [
         "debt",
         "ofgem-drs",
-        "ofgem-debt"
+        "ofgem-debt",
+        "ofgem-drs2"
       ],
       "check": "Has Ofgem published a newer quarterly debt figure? Has the Debt Relief Scheme opened, and on what terms? Update the figure and status.",
-      "mode": "auto"
+      "mode": "auto",
+      "next": "2027-01-29: Ofgem's second Debt Relief Scheme consultation closes; scheme due spring 2027"
     },
     {
       "id": "warm-homes-plan",

@@ -6,7 +6,7 @@
 */
 
 export const VERSION = '0.9.3';
-export const CHECKED = '14 December 2026';
+export const CHECKED = '21 December 2026';
 
 /* What the public record shows for each system. y = shown, p = partly shown, n = not found, u = system not confirmed. */
 export const STATES = { y: 'Shown publicly', p: 'Partly shown', n: 'Not found', u: 'Not known if in use' };

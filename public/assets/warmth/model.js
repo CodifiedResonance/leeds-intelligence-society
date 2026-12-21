@@ -4,8 +4,8 @@
   and the check script (scripts/check-papers.mjs). Plain ES module, no dependencies.
 */
 
-export const VERSION = '0.9.4';
-export const CHECKED = '14 December 2026';
+export const VERSION = '0.9.5';
+export const CHECKED = '21 December 2026';
 
 /* Published and derived inputs. Every value is listed in REGISTER with its source. */
 export const D = {
@@ -70,7 +70,8 @@ export const SOURCES = [
   ['mse-hep', 'MoneySavingExpert', 'Budget 2026: millions of households in council tax bands A–D to get £100 payment next year', 'https://www.moneysavingexpert.com/news/2026/10/council-tax-100-energy-support-payment/'],
   ['whlg', 'Department for Energy Security and Net Zero', 'Warm Homes: Local Grant – successful local authorities', 'https://www.gov.uk/government/publications/warm-homes-local-grant-successful-local-authorities/warm-homes-local-grant-successful-local-authorities'],
   ['whlg-scope', 'Department for Energy Security and Net Zero', 'Warm Homes: Local Grant statistics, March 2026', 'https://www.gov.uk/government/statistics/warm-homes-local-grant-statistics-march-2026/warm-homes-local-grant-statistics-march-2026'],
-  ['whp', 'Department for Energy Security and Net Zero', 'Warm Homes Plan and Fuel Poverty Strategy: written statement, 21 January 2026', 'https://hansard.parliament.uk/html/Commons/2026-01-21/WrittenStatements']
+  ['whp', 'Department for Energy Security and Net Zero', 'Warm Homes Plan and Fuel Poverty Strategy: written statement, 21 January 2026', 'https://hansard.parliament.uk/html/Commons/2026-01-21/WrittenStatements'],
+  ['ofgem-drs2', 'Ofgem', 'Debt Relief Scheme: second statutory consultation, 15 December 2026', 'https://www.ofgem.gov.uk/sites/default/files/2026-12/DRS-statcon2-V1.2.pdf']
 ];
 export const SRC = Object.fromEntries(SOURCES.map((s, i) => [s[0], i + 1]));
 
