@@ -8,12 +8,14 @@ Plain HTML, CSS and JavaScript. No framework, no database and no logins. The `pu
 public/
   index.html          Home: the Civic Papers (generated from src/home.html; do not edit by hand)
   contact/index.html  Contact the author
+  about/index.html  About the Society
   privacy/index.html  Privacy notice
   404.html            Not-found page
   assets/civic-paper.css  All styles: the papers, the models, the home page and the other pages
   assets/home.js      The home page's "Follow the papers" form (Formspree)
   assets/contact.js   The contact form (Formspree)
   assets/leeds-in-pencil.webp  Home page drawing (made by scripts/make-pencil.py)
+  assets/leeds-park-in-pencil.webp  About page drawing (made by scripts/make-park.py)
   assets/social-card.png       Link preview image
   _headers            Security headers and caching (Cloudflare)
   robots.txt, sitemap.xml, favicon.svg

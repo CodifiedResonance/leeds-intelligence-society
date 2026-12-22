@@ -469,6 +469,18 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
 .follow .field{margin-top:16px}
 .follow .btn{margin-top:20px}
 .follow .note{margin-top:10px}
+/* about */
+.about main{overflow:hidden;border-bottom:1px solid var(--rule)}
+.about-top{position:relative;z-index:1;padding-top:76px;text-align:center}
+.about-top .k{margin-bottom:20px}
+.about-top h1{font-size:clamp(42px,5.8vw,78px);line-height:1;letter-spacing:-.028em}
+.about-top .dek{font-size:21px;line-height:1.5;color:var(--mute);margin:22px auto 0;max-width:640px}
+.about-draw{display:block;width:100%;max-width:1320px;height:auto;margin:20px auto 0;mix-blend-mode:multiply;opacity:.92;user-select:none}
+.about-text{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px;padding-top:26px;padding-bottom:88px}
+.about-text section{border-top:1px solid var(--ink);padding-top:20px}
+.home .about-text h2{font-size:25px;line-height:1.2;letter-spacing:-.005em;margin-bottom:12px}
+.about-text section p{font-size:17px;line-height:1.62}
+.about-sign{grid-column:1/-1;font:italic 24px/1.2 var(--serif);color:var(--gold);margin-top:48px}
 /* footer */
 .h-foot{background:var(--bar);color:#c9ccc1}
 .h-foot-in{display:grid;grid-template-columns:auto 1fr;gap:18px 40px;align-items:center;padding-top:36px;padding-bottom:36px}
@@ -481,6 +493,7 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
   .line{grid-template-columns:repeat(3,1fr);row-gap:34px}
 }
 @media screen and (max-width:900px){
+  .about-text{grid-template-columns:1fr;gap:30px}
   .h-wrap{padding-left:22px;padding-right:22px}
   .hero-in{min-height:0;display:block;padding-top:0;padding-bottom:48px}
   .hero-draw{position:relative;top:auto;right:auto;transform:none;display:block;width:150%;max-width:none;margin:-4% 0 0 -38%;-webkit-mask-image:none;mask-image:none}
@@ -542,6 +555,12 @@ input[type=range]{width:100%;accent-color:var(--subject);margin:8px 0 0}
   .follow{padding:22px 18px}
   .follow h3{font-size:23px}
   .follow .btn{width:100%;justify-content:center}
+  .about-top{padding-top:44px;text-align:left}
+  .about-top .k{margin-bottom:12px}
+  .about-top .dek{font-size:18px;margin-top:14px}
+  .about-draw{width:150%;max-width:none;margin:14px 0 0 -25%}
+  .about-text{padding-top:18px;padding-bottom:52px}
+  .about-sign{margin-top:4px}
   .h-foot-in{padding-top:28px;padding-bottom:28px;gap:16px}
   .h-foot nav{gap:10px 20px}
 }
