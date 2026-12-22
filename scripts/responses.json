@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "papers": [
     {
       "subject": "review",
@@ -93,7 +93,9 @@
         {
           "to": "Mayor of West Yorkshire",
           "ask": "Name an Essential Water Allowance as a priority in West Yorkshire’s proposal for the Yorkshire regional water council.",
-          "status": "published"
+          "status": "sent",
+          "sent": "2026-12-22",
+          "due": "2027-01-29"
         },
         {
           "to": "Secretary of State for Environment",
@@ -129,7 +131,9 @@
         {
           "to": "Mayor of West Yorkshire",
           "ask": "Make the case for West Yorkshire’s fair share of the Warm Homes Plan’s funding for low-income homes, spent on the worst homes first.",
-          "status": "published"
+          "status": "sent",
+          "sent": "2026-12-22",
+          "due": "2027-01-29"
         },
         {
           "to": "West Yorkshire Health and Care Partnership",
