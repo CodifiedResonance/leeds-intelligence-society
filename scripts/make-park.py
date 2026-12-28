@@ -5,16 +5,18 @@ Run: python3 scripts/make-park.py   (needs numpy, opencv-python and Pillow)"""
 import math, sys
 import numpy as np, cv2
 from PIL import Image
-OUT = 'public/assets/leeds-park-in-pencil.webp'
-W, H, F, HOR, EYE = 2048, 1100, 1500, 385, 2.4
+OUT = next((a for a in sys.argv[1:] if a.endswith('.webp')), 'public/assets/leeds-park-in-pencil.webp')
+W, H, F, HOR, EYE = 2048, 1100, 1500, 520, 2.4
+PLAY = .21   # how strongly the play park shows: 0 hides it, 1 draws it like everything else
 rng = np.random.default_rng(7)
 
-# ---------- ground: down to a valley floor at 115 m, then up the far side ----------
+# ---------- ground: down to a valley floor at 130 m, up the far side, and a grassy shoulder on the right ----------
+def ease(t): t = np.clip(t, 0, 1); return t*t*(3-2*t)
 def ground(x, d):
     d = np.asarray(d, float); x = np.asarray(x, float)
-    near = -17*(1-np.clip(1-d/115, 0, 1)**1.8)
-    t = np.clip((d-118)/125, 0, 1); far = 13.5*(t*t*(3-2*t))
-    return near + far - 0.022*x*np.clip(d/90, 0, 1) + 0.35*np.sin(x*.07+d*.05)*np.clip(d/40, 0, 1)
+    near = -9.5*(1-np.clip(1-d/130, 0, 1)**1.5); far = 10*ease((d-135)/115)
+    shoulder = 7.6*ease((x-1)/30)*ease((d-6)/46)*(1-ease((d-76)/40))
+    return near + far + shoulder + 0.25*np.sin(x*.07+d*.05)*np.clip(d/40, 0, 1)
 def proj(x, d, z=0.0):
     return W/2 + F*x/d, HOR + F*(EYE-ground(x, d)-z)/d
 def noise(h, w, cells, octs=4, seed=0, ax=1.0):
@@ -26,7 +28,7 @@ def noise(h, w, cells, octs=4, seed=0, ax=1.0):
 
 dist = np.full((H, W), np.nan, np.float32); top = np.full(W, H, int); u = (np.arange(W)-W/2)/F
 rows = np.arange(H)[:, None]
-for d in np.concatenate([np.arange(8, 60, .06), np.arange(60, 330, .2)]):
+for d in np.concatenate([np.arange(5, 60, .05), np.arange(60, 330, .2)]):
     r = np.clip(HOR+F*(EYE-ground(u*d, d))/d, 0, H).astype(int)
     m = r < top
     if m.any():
@@ -35,16 +37,16 @@ for d in np.concatenate([np.arange(8, 60, .06), np.arange(60, 330, .2)]):
 land = ~np.isnan(dist); D = np.where(land, dist, 1e3); X = u[None, :]*D
 
 # ---------- paths ----------
-kd = [6, 14, 26, 42, 60, 80, 100, 118, 140, 165, 195, 225, 260]
-kx = [-1.6, -1.2, 1.2, 5.2, 7.0, 3.0, -5.5, -10, -9, 0, 13, 22, 26]
+kd = [4, 14, 30, 50, 70, 90, 110, 130, 150, 175, 205, 240, 265]
+kx = [1.7, -.6, -4.4, -9.4, -14.5, -19.5, -23, -23, -18, -8, 4, 13, 17]
 def smooth(q, a, b):
     g = np.linspace(a[0], a[-1], 1200); v = np.interp(g, a, b)
     v = np.convolve(np.pad(v, 75, mode='edge'), np.hanning(151)/np.hanning(151).sum(), 'valid')
     return np.interp(q, g, v)
 xc = smooth(D, kd, kx); slope = np.gradient(smooth(np.arange(0, 330.), kd, kx)); sl = np.interp(D, np.arange(0, 330.), slope)
-e1 = np.abs(X-xc)/np.sqrt(1+sl**2) - 1.25
-e2 = np.abs(D-(121+4*np.sin(X/28)+.10*X)) - 1.5
-e3 = np.where(X > 8, np.abs(D-(172+.22*X+6*np.sin(X/25)))-1.6, 9)
+e1 = np.abs(X-xc)/np.sqrt(1+sl**2) - 1.75
+e2 = np.abs(D-(134+4*np.sin(X/28)+.08*X)) - 1.5
+xb = np.interp(D, [36, 40, 43.5, 47, 53, 60, 68, 76], [-5.9, -2.5, 2.5, 6.4, 9.2, 11, 12.4, 13.5]); e3 = np.where((D > 37) & (D < 75), np.abs(X-xb)/1.8-.75, 9)   # the way up to the play park
 edge = np.where(land, np.minimum(np.minimum(e1, e2), e3), 9); path = edge < 0
 
 # ---------- sky and ground tone ----------
@@ -59,9 +61,15 @@ rim = np.exp(-(edge*D**-.35*4.2)**2)*np.clip(1-D/330, .3, 1)
 im = im - np.where(land, 78*rim, 0)
 
 # ---------- trees: x, distance, height, crown width, seed, kind ----------
-T = [(-11.6, 22, 21, 14, 1), (18.4, 36, 19, 13, 2), (-17, 50, 18, 12, 3), (31, 60, 19, 14, 4), (-13, 72, 16, 10, 5), (17.5, 82, 17, 11, 6),
-     (-42, 82, 18, 13, 7), (47, 96, 18, 14, 8), (-27, 106, 17, 12, 9), (6, 131, 14, 10, 10), (-35, 136, 16, 12, 11), (27, 134, 15, 11, 12), (50, 138, 17, 13, 13),
-     (-64, 130, 17, 13, 14), (72, 142, 17, 13, 15), (-22, 168, 13, 10, 16), (42, 190, 14, 11, 17), (-50, 182, 15, 13, 18), (-80, 178, 16, 13, 20), (92, 192, 16, 13, 21)]
+T = [(-10.2, 13, 17, 15, 1), (14.4, 17, 18, 15.5, 22),                       # overhanging, trunks out of the picture
+     (4.2, 53, 21.5, 17.5, 3), (.2, 58, 17, 12, 4),                          # the big pair beside the path
+     (17.6, 67, 9.5, 8.5, 5), (10.5, 84, 12, 9, 6), (24, 92, 12, 11, 7), (39, 88, 12.5, 14, 8), (52, 100, 14, 14, 9), (64, 96, 12, 13, 10)]
+r = np.random.default_rng(5)
+for i, d in enumerate([25, 31, 37.5, 44, 51, 58, 66, 74, 83, 92, 102]):         # the line of trees down the left
+    T.append((float(np.interp(d, kd, kx))-r.uniform(5.2, 6.8), d, r.uniform(10.5, 13.5), r.uniform(7.5, 9.5), 30+i))
+for i in range(12):
+    d = r.uniform(118, 215); x = r.uniform(-.62, .5)*d
+    if abs(x-np.interp(d, kd, kx)) > 7: T.append((x, d, r.uniform(11, 16), r.uniform(9, 13), 60+i))
 r = np.random.default_rng(11)
 for i in range(64):
     d = r.uniform(236, 300); T.append((r.uniform(-.74, .74)*d, d, r.uniform(11, 18), r.uniform(10, 16), 100+i))
@@ -122,7 +130,7 @@ def tree(x, d, h, w, seed):
     ink = lambda v: int(np.clip(v+(208-v)*haze*.60, 0, 255))
     if bx+wp < -80 or bx-wp > W+80: return
     bare = r.uniform(.22, .30); cy = by-hp*(bare+(1-bare)*.50); ry = hp*(1-bare)*.52; rx = wp/2
-    ls = float(np.clip(.10*sc, 1.35, 3.6)); big = hp > 300
+    ls = float(np.clip(.10*sc, 1.35, 3.6 if d > 20 else 4.6)); big = hp > 300
     # sprays through the crown: a ragged ellipsoid, wider low down
     nC = 190 if hp > 600 else 120 if big else 62 if hp > 120 else 24
     C = []
@@ -157,7 +165,51 @@ def tree(x, d, h, w, seed):
         for _ in range(int(tw*5)):
             a = bx+r.normal(0, tw*.85); cv2.line(im, (int(a), int(by+r.uniform(-1, 9))), (int(a+r.normal(0, 3)), int(by-r.uniform(3, 13))), int(r.choice([64, 90, 200])), 1, cv2.LINE_AA)
     for k in front: spray(C[k, 0], C[k, 1], R*r.uniform(.7, 1.15), ls, tone(C[k]), ink, r, .95)
-for t in sorted(T, key=lambda t: -t[1]): tree(*t)
+def wall():
+    """The long brick wall on the brow."""
+    global wm
+    n = 60; xs = np.linspace(22.5, 56, n); ds = np.linspace(66, 58, n); r = np.random.default_rng(3)
+    lo = np.array([proj(x, d, -.2) for x, d in zip(xs, ds)]); hi = np.array([proj(x, d, 2.3) for x, d in zip(xs, ds)])
+    k = np.linspace(0, 1, n)[:, None]; hi = hi[0]+(hi[-1]-hi[0])*k
+    cv2.fillPoly(im, [np.round(np.vstack([lo, hi[::-1]])*16).astype(np.int32)], 178, cv2.LINE_AA, 4)
+    wm = np.zeros((H, W), np.float32); cv2.fillPoly(wm, [np.round(np.vstack([lo, hi[::-1]])*16).astype(np.int32)], 1.0, cv2.LINE_AA, 4)
+    for c in np.linspace(0, 1, 11):
+        L = lo+(hi-lo)*c
+        for i in range(n-1):
+            if c in (0, 1) or r.random() < .72: cv2.line(im, tuple(int(q*16) for q in L[i]), tuple(int(q*16) for q in L[i+1]), 70 if c == 1 else int(r.uniform(95, 140)), 1, cv2.LINE_AA, 4)
+    for _ in range(420):
+        i = r.integers(0, n); c = r.integers(0, 10)/10; p, q = lo[i]+(hi[i]-lo[i])*c, lo[i]+(hi[i]-lo[i])*(c+.1); j = r.uniform(-5, 5)
+        cv2.line(im, (int((p[0]+j)*16), int(p[1]*16)), (int((q[0]+j)*16), int(q[1]*16)), int(r.uniform(105, 150)), 1, cv2.LINE_AA, 4)
+    cv2.line(im, tuple(int(q) for q in lo[0]), tuple(int(q) for q in hi[0]), 90, 1, cv2.LINE_AA)
+    im[land & (D < 57)] = bare_ground[land & (D < 57)]
+done = False; bare_ground = im.copy()
+for t in sorted(T, key=lambda t: -t[1]):
+    if t[1] < 62 and not done: wall(); done = True
+    tree(*t)
+    hid = land & (D < t[1]-4); im[hid & (D < 80)] = bare_ground[hid & (D < 80)]          # nearer ground hides what stands behind it
+
+# ---------- the play park: a faint outline only, seen through the trees at the end of the wall ----------
+play = np.zeros((H, W), np.float32); PAD = 0
+def pl(*pts, w=1.5):
+    q = [proj(x, d, PAD-ground(x, d)+z) for x, d, z in pts]      # everything stands on one level pad
+    for a, b in zip(q, q[1:]): cv2.line(play, tuple(int(v*16) for v in a), tuple(int(v*16) for v in b), 1.0, 2 if w > 1.5 else 1, cv2.LINE_AA, 4)
+def net(x, d, R, h):                                       # spider web climbing frame
+    base = [(x+R*math.cos(a), d+R*math.sin(a)) for a in np.linspace(.3, .3+2*math.pi, 7)]
+    pl((x, d, 0), (x, d, h+.25), w=2)
+    for a, b in base[:-1]: pl((x, d, h), (a, b, 0))
+    for k in (.2, .4, .6, .8): pl(*[(x+(a-x)*k, d+(b-d)*k, h*(1-k)) for a, b in base])
+def swings(x, d, w, h):
+    for e in (0, w): pl((x+e-.7, d-.6, 0), (x+e, d, h), (x+e+.7, d+.6, 0), w=2)
+    pl((x, d, h), (x+w, d, h), w=2)
+    for k, sw in ((.25, .35), (.68, -.25)):
+        a = x+w*k; pl((a, d, h), (a+sw, d, .55), (a+sw+.5, d, .55), (a+.5, d, h))
+def slide(x, d, h):
+    for e in (0, 1.1): pl((x+e, d, 0), (x+e, d, h+1.0), w=2)
+    pl((x-.15, d, h+1.0), (x+.55, d, h+1.75), (x+1.25, d, h+1.0), (x-.15, d, h+1.0)); pl((x, d, h), (x+1.1, d, h))
+    for z in np.arange(.4, h, .4): pl((x, d, z), (x+1.1, d, z))
+    pl((x+1.1, d, h), (x+2.0, d, h*.62), (x+3.1, d, .35), (x+3.6, d, .3), w=2); pl((x+1.1, d, h+.35), (x+2.1, d, h*.62+.35), (x+3.6, d, .6))
+PAD = float(ground(12, 73)); swings(9.4, 73, 4.2, 2.7); PAD = float(ground(17, 74)); net(17.4, 74, 2.5, 4.6); PAD = float(ground(21, 72)); slide(20.8, 72, 1.9)
+play[land & (D < 66)] = 0
 if '--paint' in sys.argv: cv2.imwrite('/tmp/park-paint.png', im)
 
 # ---------- pencil: the hero's treatment, with a second, broader pass for the soft tone ----------
@@ -169,7 +221,9 @@ soft = cv2.GaussianBlur(dodge(90), (0, 0), 2.2); d = 1-(1-d)*(1-.42*np.clip((sof
 x = np.linspace(0, 1, W)[None, :]; y = np.linspace(0, 1, H)[:, None]; wob = (noise(H, W, 6, 4, 21)-.5)
 def fade(v, a):
     t = np.clip((v+wob*a*.9)/a, 0, 1); return t*t*(3-2*t)
-d = d*fade(x-.01, .11)*fade(.99-x, .11)*fade(y-.01, .15)*fade(.99-y, .22)
+vignette = fade(x-.01, .11)*fade(.99-x, .11)*fade(y-.01, .15)*fade(.99-y, .22); d = d*vignette
+brick = .20+.10*(noise(H, W, 160, 2, 31, 3)-.5)*2; d = np.where((wm > .5) & (im < 250), 1-(1-d)*(1-np.clip(brick, 0, 1)*wm*vignette), d)
+d = 1-(1-d)*(1-PLAY*np.clip(cv2.GaussianBlur(play, (0, 0), .6)*1.3, 0, 1)*(1-.5*d))
 ink = np.array([30, 34, 33]); out = 255*(1-d[..., None])+ink*d[..., None]
 Image.fromarray(out.astype('uint8')).save(OUT, 'WEBP', quality=72, method=6)
 print('Wrote', OUT)
