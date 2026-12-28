@@ -2,6 +2,32 @@
 
 Newest first. Written by the weekly fact watch (see `fact-watch.md`).
 
+## 28 December 2026
+
+- All three papers checked: 47 claims. Nothing changed on `main` except the "Facts checked" date on all three papers (No. 01 stays 0.9.5, No. 02 0.9.5, No. 03 0.9.3). No review branch. A quiet Christmas week: no new government, Ofgem, Ofwat or ICO publications found for any watched claim.
+
+### No. 01, The Leeds Water Guarantee (17 claims)
+
+- regional-councils: unchanged. Proposals are still due "by the end of 2026" (Planning Geek, 5 November 2026; Freeths, December 2026); no new deadline and no West Yorkshire submission found. The deadline is 31 December, so the run on 4 January must treat it as passed and put a rewording of Decision 1 on a review branch.
+- water-bill: unchanged. The government bill is still due in 2027. Tim Farron's Water Regulation Bill (https://bills.parliament.uk/bills/4343) is a private member's bill; second reading still set for 19 March 2027.
+- price-review: unchanged. Dame Angela Eagle is still Environment Secretary; no Water Industry Statement yet.
+- ten-year-plan, national-social-tariff, regulator, kelda-ownership (Ofwat's consultation closes 31 December), office-holders, tariffs, average-bill, water-poverty, social-tariff-count, average-use, yw-bill-support, yw-pr24, leeds-households: unchanged.
+
+### No. 02, The Leeds Warmth Guarantee (14 claims)
+
+- household-energy-payment: unchanged. Payments still start 4 January 2027 (gov.uk factsheet); update the tense from the next run.
+- energy-debt: unchanged. Q3 2026 (£5.08bn) is still the latest figure; the Debt Relief Scheme consultation is open until 29 January 2027.
+- electricity-margins: unchanged. No NESO notices found after 8 December; no capacity market notice found.
+- price-cap, typical-use, fuel-poverty-national, fuel-poverty-leeds, warm-home-discount, warm-homes-plan, warm-homes-local-grant, upgrade-costs, cold-deaths, health-precedent, leeds-households: unchanged.
+
+### No. 03, The Leeds Review Guarantee (17 claims)
+
+- map-sweep / nhs-leeds: uncertain, no change. A news summary (Resultsense, 23 December 2026, https://www.resultsense.com/news/2026-12-23-leeds-ai-same-day-prostate-biopsy/) reports that Leeds Teaching Hospitals announced on 21 December 2026 a same-day prostate biopsy service using Lucida Medical's Prostate Intelligence (Pi), run through Newton's Tree: scans the tool rates high risk go to the front of the radiologist's queue, and a radiologist reviews flagged scans. The trust's own page (https://www.leedsth.nhs.uk/news/prostate-cancer-patients-are-benefiting-from-cutting-edge-technology-in-a-first-for-west-yorkshire/) could not be opened this run, so the system was not added to the map. Next run: read the trust's page and, if it confirms the facts, add Pi as a new map entry on a review branch.
+- leeds-records: uncertain. The gov.uk API query could not be run (fetch not permitted); searches found only the two known Leeds records.
+- atrs-mandate, adm-law, ico-guidance, pmb, police-frt, pnd-algorithm, daat, dwp-models, council-systems, computer-evidence, jiec, police-asvat, social-care-notes, supplier-ai: unchanged.
+
+- Next dates to watch: 31 December 2026 deadline for regional water council proposals (Decision 1 in No. 01 to a review branch on 4 January); Ofwat's Kelda ownership consultation closes 31 December; Household Energy Payment from 4 January 2027; Ofgem's Debt Relief Scheme consultation closes 29 January 2027; Yorkshire Water charges and Water UK averages for 2027/28 (February–March 2027); April–June 2027 price cap (about 25 February); water private members' bills, second reading 19 March 2027; ICO consultation on the AI and ADM code (spring 2027); National Water Strategy (2027).
+
 ## 21 December 2026
 
 - All three papers checked: 47 claims. Published on `main`: No. 01 version 0.9.4 and No. 02 version 0.9.5 (status changes only, no figure moved). No. 03 stays at version 0.9.3; only the "Facts checked" date moved. Wording changes to two of No. 01's decisions sought are on `fact-watch/2026-12-21` for the author.
