@@ -15,7 +15,7 @@ public/
   assets/home.js      The home page's "Follow the papers" form (Formspree)
   assets/contact.js   The contact form (Formspree)
   assets/leeds-in-pencil.webp  Home page drawing (made by scripts/make-pencil.py)
-  assets/leeds-park-in-pencil.webp  About page drawing (made by scripts/make-park.py)
+  assets/leeds-park-in-pencil.webp  About page background, wide; -tall.webp is the phone version (both made by scripts/make-park.py)
   assets/social-card.png       Link preview image
   _headers            Security headers and caching (Cloudflare)
   robots.txt, sitemap.xml, favicon.svg
