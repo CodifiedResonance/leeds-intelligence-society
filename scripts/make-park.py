@@ -12,7 +12,6 @@ OUT = next((a for a in sys.argv[1:] if a.endswith('.webp')), 'public/assets/leed
 TALL = '--tall' in sys.argv
 W, H, F, HOR, CX = (1000, 4200, 1100, 1130, 470) if TALL else (2400, 1900, 1500, 950, 1200)   # CX: the column straight ahead
 EYE = 2.4
-PLAY = .21   # how strongly the play park shows: 0 hides it, 1 draws it like everything else
 rng = np.random.default_rng(7)
 
 # ---------- ground: down to a valley floor at 130 m, up the far side, and a grassy shoulder on the right ----------
@@ -51,7 +50,12 @@ def smooth(q, a, b):
 xc = smooth(D, kd, kx); slope = np.gradient(smooth(np.arange(0, 330.), kd, kx)); sl = np.interp(D, np.arange(0, 330.), slope)
 e1 = np.abs(X-xc)/np.sqrt(1+sl**2) - 1.75
 e2 = np.abs(D-(134+4*np.sin(X/28)+.08*X)) - 1.5
-xb = np.interp(D, [36, 40, 43.5, 47, 53, 60, 68, 76], [-5.9, -2.5, 2.5, 6.4, 9.2, 11, 12.4, 13.5]); e3 = np.where((D > 37) & (D < 75), np.abs(X-xb)/1.8-.75, 9)   # the way up to the play park
+# the path up to the end of the wall, over the brow
+up = np.array([(-6.5, 35.5), (-1, 38.5), (5, 42.5), (10.2, 48), (14.4, 55), (17.4, 62), (19.6, 69), (20.6, 80)], float)
+tq = np.linspace(0, len(up)-1, 260); ux, ud = (np.interp(tq, np.arange(len(up)), up[:, k]) for k in (0, 1))
+ker = np.hanning(41)/np.hanning(41).sum(); ux, ud = (np.convolve(np.pad(v, 20, mode='edge'), ker, 'valid') for v in (ux, ud))
+e3 = np.full((H, W), 9.0); near3 = land & (D > 32) & (D < 82) & (X > -12) & (X < 26)
+e3[near3] = np.min([np.hypot(X[near3]-a, D[near3]-b) for a, b in zip(ux, ud)], axis=0)-1.15
 edge = np.where(land, np.minimum(np.minimum(e1, e2), e3), 9); path = edge < 0
 
 # ---------- sky and ground tone ----------
@@ -87,7 +91,7 @@ for x, d, h, w, s in T:
     if d > 235: continue
     q = ((X-(x+.42*w))/(w*.72))**2 + ((D-(d-.04*w))/(w*.40))**2
     sh = np.maximum(sh, np.clip(1.25-q, 0, 1)*np.clip((dap-.36)*5, .15, 1))
-im = np.where(land, im-sh*np.where(path, 80, 84), im)
+im = np.where(land, im-sh*np.where(e3 < 0, 18, np.where(path, 80, 84)), im)
 im = np.clip(im, 30, 250).astype(np.uint8)
 
 # ---------- grass strokes ----------
@@ -193,28 +197,6 @@ for t in sorted(T, key=lambda t: -t[1]):
     tree(*t)
     hid = land & (D < t[1]-4); im[hid & (D < 80)] = bare_ground[hid & (D < 80)]          # nearer ground hides what stands behind it
 
-# ---------- the play park: a faint outline only, seen through the trees at the end of the wall ----------
-play = np.zeros((H, W), np.float32); PAD = 0
-def pl(*pts, w=1.5):
-    q = [proj(x, d, PAD-ground(x, d)+z) for x, d, z in pts]      # everything stands on one level pad
-    for a, b in zip(q, q[1:]): cv2.line(play, tuple(int(v*16) for v in a), tuple(int(v*16) for v in b), 1.0, 2 if w > 1.5 else 1, cv2.LINE_AA, 4)
-def net(x, d, R, h):                                       # spider web climbing frame
-    base = [(x+R*math.cos(a), d+R*math.sin(a)) for a in np.linspace(.3, .3+2*math.pi, 7)]
-    pl((x, d, 0), (x, d, h+.25), w=2)
-    for a, b in base[:-1]: pl((x, d, h), (a, b, 0))
-    for k in (.2, .4, .6, .8): pl(*[(x+(a-x)*k, d+(b-d)*k, h*(1-k)) for a, b in base])
-def swings(x, d, w, h):
-    for e in (0, w): pl((x+e-.7, d-.6, 0), (x+e, d, h), (x+e+.7, d+.6, 0), w=2)
-    pl((x, d, h), (x+w, d, h), w=2)
-    for k, sw in ((.25, .35), (.68, -.25)):
-        a = x+w*k; pl((a, d, h), (a+sw, d, .55), (a+sw+.5, d, .55), (a+.5, d, h))
-def slide(x, d, h):
-    for e in (0, 1.1): pl((x+e, d, 0), (x+e, d, h+1.0), w=2)
-    pl((x-.15, d, h+1.0), (x+.55, d, h+1.75), (x+1.25, d, h+1.0), (x-.15, d, h+1.0)); pl((x, d, h), (x+1.1, d, h))
-    for z in np.arange(.4, h, .4): pl((x, d, z), (x+1.1, d, z))
-    pl((x+1.1, d, h), (x+2.0, d, h*.62), (x+3.1, d, .35), (x+3.6, d, .3), w=2); pl((x+1.1, d, h+.35), (x+2.1, d, h*.62+.35), (x+3.6, d, .6))
-PAD = float(ground(12, 73)); swings(9.4, 73, 4.2, 2.7); PAD = float(ground(17, 74)); net(17.4, 74, 2.5, 4.6); PAD = float(ground(21, 72)); slide(20.8, 72, 1.9)
-play[land & (D < 66)] = 0
 if '--paint' in sys.argv: cv2.imwrite('/tmp/park-paint.png', im)
 
 # ---------- pencil: the hero's treatment, with a second, broader pass for the soft tone ----------
@@ -233,7 +215,6 @@ else:                                                     # leaves still frame t
     q = np.sqrt(((Xp-CX)/1010)**2+((Y-300)/330)**2)+wob*.35; sky = .05+.95*ease((q-.86)/.36); words = 1-.84*step(Y, 1215, 1375)
 vignette = sky*words*fade(y+.004, .03); d = d*vignette
 brick = .20+.10*(noise(H, W, 160, 2, 31, 3)-.5)*2; d = np.where((wm > .5) & (im < 250), 1-(1-d)*(1-np.clip(brick, 0, 1)*wm*vignette), d)
-d = 1-(1-d)*(1-PLAY*np.clip(cv2.GaussianBlur(play, (0, 0), .6)*1.3, 0, 1)*(1-.5*d))
 ink = np.array([30, 34, 33]); out = 255*(1-d[..., None])+ink*d[..., None]
 Image.fromarray(out.astype('uint8')).save(OUT, 'WEBP', quality=72, method=6)
 print('Wrote', OUT)
