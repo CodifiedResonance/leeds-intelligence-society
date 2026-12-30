@@ -1,12 +1,17 @@
-"""Draws the About page picture, public/assets/leeds-park-in-pencil.webp: the view down a grassy hill
-in a Leeds park. The scene is modelled (ground, paths, trees), painted in grey, then put through the
-same colour-dodge pencil treatment as the home page hero (scripts/make-pencil.py).
-Run: python3 scripts/make-park.py   (needs numpy, opencv-python and Pillow)"""
+"""Draws the About page background: the view down a grassy hill in a Leeds park. It comes in two shapes,
+wide (public/assets/leeds-park-in-pencil.webp) and tall, for phones (leeds-park-in-pencil-tall.webp).
+The headline sits in the sky and the text on the foreground, so both are drawn very lightly.
+The scene is modelled (ground, paths, trees), painted in grey, then put through the same colour-dodge
+pencil treatment as the home page hero (scripts/make-pencil.py).
+Run: python3 scripts/make-park.py && python3 scripts/make-park.py --tall
+(needs numpy, opencv-python and Pillow)"""
 import math, sys
 import numpy as np, cv2
 from PIL import Image
-OUT = next((a for a in sys.argv[1:] if a.endswith('.webp')), 'public/assets/leeds-park-in-pencil.webp')
-W, H, F, HOR, EYE = 2048, 1100, 1500, 520, 2.4
+OUT = next((a for a in sys.argv[1:] if a.endswith('.webp')), 'public/assets/leeds-park-in-pencil'+('-tall' if '--tall' in sys.argv else '')+'.webp')
+TALL = '--tall' in sys.argv
+W, H, F, HOR, CX = (1000, 4200, 1100, 1130, 470) if TALL else (2400, 1900, 1500, 950, 1200)   # CX: the column straight ahead
+EYE = 2.4
 PLAY = .21   # how strongly the play park shows: 0 hides it, 1 draws it like everything else
 rng = np.random.default_rng(7)
 
@@ -18,17 +23,17 @@ def ground(x, d):
     shoulder = 7.6*ease((x-1)/30)*ease((d-6)/46)*(1-ease((d-76)/40))
     return near + far + shoulder + 0.25*np.sin(x*.07+d*.05)*np.clip(d/40, 0, 1)
 def proj(x, d, z=0.0):
-    return W/2 + F*x/d, HOR + F*(EYE-ground(x, d)-z)/d
+    return CX + F*x/d, HOR + F*(EYE-ground(x, d)-z)/d
 def noise(h, w, cells, octs=4, seed=0, ax=1.0):
-    r = np.random.default_rng(seed); out = np.zeros((h, w), np.float32); a = 1; tot = 0
+    cells = max(2, cells*w/2048); r = np.random.default_rng(seed); out = np.zeros((h, w), np.float32); a = 1; tot = 0
     for o in range(octs):
         n = r.random((max(2, int(cells*2**o*h/w*ax))+1, int(cells*2**o)+1)).astype(np.float32)
         out += a*cv2.resize(n, (w, h), interpolation=cv2.INTER_CUBIC); tot += a; a *= .55
     return out/tot
 
-dist = np.full((H, W), np.nan, np.float32); top = np.full(W, H, int); u = (np.arange(W)-W/2)/F
+dist = np.full((H, W), np.nan, np.float32); top = np.full(W, H, int); u = (np.arange(W)-CX)/F
 rows = np.arange(H)[:, None]
-for d in np.concatenate([np.arange(5, 60, .05), np.arange(60, 330, .2)]):
+for d in np.concatenate([np.arange(.7, 5, .004), np.arange(5, 60, .05), np.arange(60, 330, .2)]):
     r = np.clip(HOR+F*(EYE-ground(u*d, d))/d, 0, H).astype(int)
     m = r < top
     if m.any():
@@ -86,10 +91,10 @@ im = np.where(land, im-sh*np.where(path, 80, 84), im)
 im = np.clip(im, 30, 250).astype(np.uint8)
 
 # ---------- grass strokes ----------
-P = 190000; px = rng.integers(0, W, P); py = rng.integers(0, H, P); ok = land[py, px] & ~path[py, px]
+P = int(190000*W*H/(2048*1100)); px = rng.integers(0, W, P); py = rng.integers(0, H, P); ok = land[py, px] & ~path[py, px]
 px, py = px[ok], py[ok]; o = np.argsort(py); px, py = px[o], py[o]
 for a, b in zip(px, py):
-    d = D[b, a]; L = min(17, 170/d)*rng.uniform(.6, 1.4)
+    d = D[b, a]; L = min(24, 170/d)*rng.uniform(.6, 1.4)
     if L < 2: L = 2
     if rng.random() > .35+.65*fine[b, a]: continue
     v = int(np.clip(int(im[b, a]) + rng.choice([-62, -40, 34]), 40, 246)); k = rng.normal(0, .28)
@@ -221,7 +226,12 @@ soft = cv2.GaussianBlur(dodge(90), (0, 0), 2.2); d = 1-(1-d)*(1-.42*np.clip((sof
 x = np.linspace(0, 1, W)[None, :]; y = np.linspace(0, 1, H)[:, None]; wob = (noise(H, W, 6, 4, 21)-.5)
 def fade(v, a):
     t = np.clip((v+wob*a*.9)/a, 0, 1); return t*t*(3-2*t)
-vignette = fade(x-.01, .11)*fade(.99-x, .11)*fade(y-.01, .15)*fade(.99-y, .22); d = d*vignette
+Y = np.arange(H)[:, None]; Xp = np.arange(W)[None, :]
+def step(v, a, b): return ease((v+wob*(b-a)*.8-a)/(b-a))
+if TALL: sky, words = .10+.90*step(Y, 640, 960), 1-.82*step(Y, 1400, 1610)
+else:                                                     # leaves still frame the corners of the sky
+    q = np.sqrt(((Xp-CX)/1010)**2+((Y-300)/330)**2)+wob*.35; sky = .05+.95*ease((q-.86)/.36); words = 1-.84*step(Y, 1215, 1375)
+vignette = sky*words*fade(y+.004, .03); d = d*vignette
 brick = .20+.10*(noise(H, W, 160, 2, 31, 3)-.5)*2; d = np.where((wm > .5) & (im < 250), 1-(1-d)*(1-np.clip(brick, 0, 1)*wm*vignette), d)
 d = 1-(1-d)*(1-PLAY*np.clip(cv2.GaussianBlur(play, (0, 0), .6)*1.3, 0, 1)*(1-.5*d))
 ink = np.array([30, 34, 33]); out = 255*(1-d[..., None])+ink*d[..., None]
